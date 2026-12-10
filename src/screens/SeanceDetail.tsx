@@ -1,22 +1,22 @@
 import { useState } from 'react';
-import { natureDe } from '../lib/nature';
+import { NATURE, natureDe } from '../lib/nature';
+import { Topo } from '../components/Decor';
+import { JaugeZones, zonesCibles } from '../components/Intensite';
 import { db, newId } from '../db/db';
 import { toast } from '../lib/toast';
 import type { Feelings } from '../db/types';
 import { formatLongDate } from '../lib/dates';
 import { formatDuration, formatNumber } from '../lib/format';
 import { kmEffort } from '../lib/calc';
-import { difficulty } from '../lib/prep';
 import { go, href } from '../lib/router';
 import { useLive } from '../lib/useLive';
-import { SessionIcon, SESSION_LOOK } from '../components/SessionIcon';
+import { SESSION_LOOK } from '../components/SessionIcon';
 import { SessionEditSheet } from '../components/SessionEditSheet';
 import { MoveSheet } from '../components/MoveSheet';
 import { CoachTip } from '../components/CoachTip';
 import { useProposals } from '../lib/useProposals';
 import { undoDecision } from '../lib/adaptApply';
 import { ZonesBar } from '../components/ZonesBar';
-import { Bolts } from '../components/Bolts';
 import { IconBack } from '../components/Icons';
 
 const FEEL: [keyof Feelings, string][] = [
@@ -84,18 +84,28 @@ export function SeanceDetail({ id }: { id: string }) {
         </span>
       </div>
 
-      <div style={{ display: 'flex', gap: 14, alignItems: 'center', padding: '0 6px' }}>
-        <SessionIcon type={s.type} nature={natureDe(s)} size={60} />
-        <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-          <span className="small" style={{ fontWeight: 700, color: done ? 'var(--teal)' : a?.skipped ? 'var(--muted)' : 'var(--coral)' }}>
-            {done ? '✓ Faite' : a?.skipped ? 'Pas faite' : 'À faire'} · {SESSION_LOOK[s.type].label}
-            {s.isKey ? ' · ★ séance clé' : ''}
+      <section className="hero-seance" style={{ ['--nature' as string]: NATURE[natureDe(s)].couleur }}>
+        <Topo graine={Number(s.date.slice(8))} />
+        <div className="hs-haut">
+          <span className="hs-quand">{done ? '✓ Faite' : a?.skipped ? 'Pas faite' : 'À faire'}</span>
+          <span className="hs-nature">
+            {s.type === 'Running' ? NATURE[natureDe(s)].label : SESSION_LOOK[s.type].label}
+            {s.isKey ? ' · ★ clé' : ''}
           </span>
-          <h1 style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.15, margin: '2px 0 0' }}>
-            {s.title}
-          </h1>
         </div>
-      </div>
+        <h1 className="hs-titre" style={{ margin: 0 }}>
+          {s.title}
+        </h1>
+        {(s.durationMin || s.distanceKm || s.elevationGain || s.intensity) && (
+          <div className="hs-chips">
+            {s.durationMin ? <span>{formatDuration(s.durationMin)}</span> : null}
+            {s.distanceKm ? <span>{formatNumber(s.distanceKm)} km</span> : null}
+            {s.elevationGain ? <span>{formatNumber(s.elevationGain, 0)} m D+</span> : null}
+            {s.intensity && !zonesCibles(s.intensity) ? <span>{s.intensity}</span> : null}
+          </div>
+        )}
+        <JaugeZones intensite={s.intensity} clair />
+      </section>
 
       {tip && tips && <CoachTip p={tip} sessions={tips.sessions} />}
       {adapted && !a && (
@@ -107,18 +117,6 @@ export function SeanceDetail({ id }: { id: string }) {
         </div>
       )}
 
-      <section className="card">
-        <span className="eyebrow">Prévu</span>
-        <div className="plan-stats" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
-          {stat('Durée', s.durationMin ? formatDuration(s.durationMin) : '—')}
-          {stat('Distance', s.distanceKm ? `${formatNumber(s.distanceKm)} km` : '—')}
-          {stat('D+', s.elevationGain ? `${formatNumber(s.elevationGain, 0)} m` : '—')}
-        </div>
-        <div className="card-row">
-          <span className="small muted">Difficulté{s.intensity ? ` · ${s.intensity}` : ''}</span>
-          <Bolts n={difficulty(s)} />
-        </div>
-      </section>
 
       {(s.instructions || s.note) && (
         <section className="card" style={{ gap: 8 }}>

@@ -2889,10 +2889,27 @@ button.row:disabled {
   width: calc(100% + 36px) !important;
 }
 .cc-prepa {
-  position: absolute;
-  left: 18px;
-  bottom: 10px;
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
   font-size: 12px;
   font-weight: 700;
-  color: #fff;
+}
+
+/* Plan : repère de couleur de chaque séance */
+.seance-ligne::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 4px;
+  border-radius: 0 3px 3px 0;
+  background: var(--c);
+}
+.nature-mot {
+  font-weight: 600;
+  color: var(--c, var(--muted));
 }
