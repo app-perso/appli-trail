@@ -3,7 +3,7 @@
 // aux séances faites / sautées / débriefées ni aux ressentis, ajoute les décisions au journal,
 // et garde l'historique pour revenir en arrière.
 import { db, getSettings, newId, updateSettings } from '../db/db';
-import type { JournalEntry, PlannedSession, PlanVersion, SessionType } from '../db/types';
+import type { JournalEntry, PlannedSession, PlanVersion, RenfoPrevu, SessionType } from '../db/types';
 import { addDays, mondayOf, todayISO } from './dates';
 import { norm } from './excel/cells';
 import { DEFAULT_RULES, RULE_LIMITS, setActiveRules, type Rules } from './rules';
@@ -20,6 +20,11 @@ export interface PlanSession {
   dplus?: number;
   intensity?: string;
   key: boolean;
+  priority?: string;
+  location?: string;
+  dmoins?: number;
+  renfo?: RenfoPrevu;
+  ref?: string;
 }
 export interface PlanWeek {
   monday: string;
@@ -126,6 +131,11 @@ export function parsePlan(text: string): ParsedPlan {
         dplus: nums.dplus,
         intensity: s.intensite ? String(s.intensite) : undefined,
         key: s.cle === true,
+        priority: s.priorite ? String(s.priorite) : undefined,
+        location: s.lieu ? String(s.lieu) : undefined,
+        dmoins: Number.isNaN(optNum(s.dmoins)) ? undefined : optNum(s.dmoins),
+        renfo: s.renfo && typeof s.renfo === 'object' && Array.isArray(s.renfo.exercices) ? (s.renfo as RenfoPrevu) : undefined,
+        ref: s.ref ? String(s.ref) : undefined,
       });
     });
     const keys = sessions.filter((s) => s.key).length;
@@ -261,6 +271,11 @@ export async function applyPlan(p: ParsedPlan, d: PlanDiff): Promise<PlanVersion
     instructions: s.description,
     source: 'plan',
     planVersion: vid,
+    priority: s.priority,
+    location: s.location,
+    elevationLoss: s.dmoins,
+    renfo: s.renfo,
+    ref: s.ref,
   }));
   const version: PlanVersion = {
     id: vid,

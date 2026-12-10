@@ -1,4 +1,5 @@
 import { db } from '../db/db';
+import { SynchroBandeau } from '../components/SynchroBandeau';
 import { useLive } from '../lib/useLive';
 import { todayISO } from '../lib/dates';
 import { href } from '../lib/router';
@@ -35,6 +36,7 @@ export function Accueil() {
       </header>
 
       <WeekStrip monday={mondayOf(today)} />
+      <SynchroBandeau />
       <IllnessCard mode="active" />
       <CheckinPrompt />
       <TodayCard />

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
+import './lib/prive/plan';
 import { synchroniser } from './lib/prive/appli';
 import { synchroniserCalendrier } from './lib/courses/calendrier';
 import { db, getSettings } from './db/db';
