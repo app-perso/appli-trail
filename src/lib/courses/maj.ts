@@ -1,5 +1,5 @@
-// Mise à jour de « mes courses » à partir d'un fichier privé (format appli-trail-courses) : ajout, modification,
-// suppression, résultats et objectifs. Le fichier reste sur le téléphone (il contient des données personnelles).
+// Mise à jour des courses (format appli-trail-courses) : ajout, modification, suppression, résultats et objectifs.
+// Utilisé par le calendrier livré dans l'appli (src/data/courses/calendrier.json).
 // Format documenté dans COURSES_FORMAT.md.
 import { db, newId } from '../../db/db';
 import type { Race } from '../../db/types';

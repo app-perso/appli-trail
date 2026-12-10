@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { MajCourses } from '../components/MajCourses';
 import { db } from '../db/db';
 import type { Race } from '../db/types';
 import { kmEffort } from '../lib/calc';
@@ -128,7 +127,6 @@ export function Courses({ initialId }: { initialId?: string }) {
 
       {editing && <RaceEditSheet race={editing === 'new' ? undefined : editing} onClose={() => setEditing(null)} onSaved={setSelId} />}
       <div className="list">
-        <MajCourses />
         <a className="row" href={href('parcours')}>
           <span className="row-main">
             <span className="row-title">Parcours GPX</span>

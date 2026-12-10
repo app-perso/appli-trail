@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
+import { synchroniserCalendrier } from './lib/courses/calendrier';
 import { db, getSettings } from './db/db';
 import { useLive } from './lib/useLive';
 import { useRoute, type RouteName } from './lib/router';
@@ -61,6 +62,8 @@ export function App() {
   useEffect(() => {
     // Demande à l'iPhone de ne pas effacer les données de l'appli pour libérer de la place
     void navigator.storage?.persist?.();
+    // Met les courses à jour avec le calendrier livré dans l'appli
+    void synchroniserCalendrier();
   }, []);
 
   return (

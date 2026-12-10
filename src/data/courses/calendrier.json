@@ -1,0 +1,83 @@
+{
+  "format": "appli-trail-courses",
+  "version": "2026-12-10",
+  "courses": [
+    {
+      "nom": "Transju'Trail 25 km",
+      "court": "Transju",
+      "date": "2026-05-15",
+      "date_texte": "mai 2026",
+      "distance_km": 26,
+      "dplus": 1227,
+      "statut": "faite",
+      "resultat": "3:01"
+    },
+    {
+      "nom": "Marathon du Mont-Blanc",
+      "distance_km": 44,
+      "dplus": 2540,
+      "statut": "faite",
+      "resultat": "7:13"
+    },
+    {
+      "nom": "5 Collines de Garches",
+      "date": "2026-11-22",
+      "distance_km": 16.2,
+      "dplus": 275,
+      "statut": "faite"
+    },
+    {
+      "nom": "TDSL",
+      "court": "TDSL",
+      "ancien_nom": "Trail du Soleil Levens",
+      "date": "2026-11-29",
+      "distance_km": 59.4,
+      "dplus": 3800,
+      "statut": "faite",
+      "resultat": "9:22"
+    },
+    {
+      "nom": "Trail d'Èze",
+      "date": "2027-02-07",
+      "distance_km": 30,
+      "dplus": 1500,
+      "statut": "a-venir",
+      "objectif": "3:00",
+      "notes": "Objectif sub 3h",
+      "fiche": "trail-eze-2027"
+    },
+    {
+      "nom": "Chianti by UTMB · 100K",
+      "ancien_nom": "Chianti by UTMB",
+      "court": "Chianti",
+      "date": "2027-03-20",
+      "distance_km": 100,
+      "dplus": 0,
+      "statut": "a-venir",
+      "objectif": "8:30",
+      "notes": "Objectif sub 8h30",
+      "fiche": "chianti-100k-2027"
+    },
+    {
+      "nom": "Val d'Aran by UTMB · TDL",
+      "date": "2027-07-07",
+      "distance_km": 75,
+      "dplus": 5100,
+      "statut": "a-venir",
+      "principale": true,
+      "notes": "Objectif principal",
+      "fiche": "val-daran-tdl-2027"
+    },
+    {
+      "nom": "SaintéLyon",
+      "date": "2027-12-04",
+      "date_texte": "fin nov. / début déc. 2027",
+      "statut": "a-venir",
+      "fiche": "saintelyon-2027"
+    },
+    {
+      "nom": "Maxi-Race · demi-tour du lac",
+      "supprimer": true
+    }
+  ]
+}
