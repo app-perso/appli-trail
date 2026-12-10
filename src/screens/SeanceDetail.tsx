@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { natureDe } from '../lib/nature';
 import { db, newId } from '../db/db';
 import { toast } from '../lib/toast';
 import type { Feelings } from '../db/types';
@@ -84,7 +85,7 @@ export function SeanceDetail({ id }: { id: string }) {
       </div>
 
       <div style={{ display: 'flex', gap: 14, alignItems: 'center', padding: '0 6px' }}>
-        <SessionIcon type={s.type} size={60} />
+        <SessionIcon type={s.type} nature={natureDe(s)} size={60} />
         <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
           <span className="small" style={{ fontWeight: 700, color: done ? 'var(--teal)' : a?.skipped ? 'var(--muted)' : 'var(--coral)' }}>
             {done ? '✓ Faite' : a?.skipped ? 'Pas faite' : 'À faire'} · {SESSION_LOOK[s.type].label}

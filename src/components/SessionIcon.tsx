@@ -1,4 +1,5 @@
 import type { SessionType } from '../db/types';
+import { NATURE, natureDe, type Nature } from '../lib/nature';
 import { IconBike, IconBoot, IconDumbbell, IconFlag, IconMoon, IconMountain } from './Icons';
 
 export const SESSION_LOOK: Record<SessionType, { label: string; bg: string; Icon: (p: { size?: number }) => React.JSX.Element }> = {
@@ -10,8 +11,10 @@ export const SESSION_LOOK: Record<SessionType, { label: string; bg: string; Icon
   Repos: { label: 'Repos', bg: 'var(--off-fill)', Icon: IconMoon },
 };
 
-export function SessionIcon({ type, size = 40 }: { type: SessionType; size?: number }) {
-  const { bg, Icon } = SESSION_LOOK[type];
+/** Pastille du type de séance, couleur de sa nature (endurance, seuil, fractionné…). */
+export function SessionIcon({ type, size = 40, nature }: { type: SessionType; size?: number; nature?: Nature }) {
+  const { Icon } = SESSION_LOOK[type];
+  const bg = NATURE[nature ?? natureDe({ type })].couleur;
   return (
     <span
       aria-hidden="true"
@@ -21,7 +24,7 @@ export function SessionIcon({ type, size = 40 }: { type: SessionType; size?: num
         height: size,
         borderRadius: size * 0.35,
         background: bg,
-        color: type === 'Repos' ? 'var(--ink)' : '#fff',
+        color: '#fff',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',

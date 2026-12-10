@@ -1,4 +1,5 @@
 import { db } from '../db/db';
+import { natureDe } from '../lib/nature';
 import type { PlannedSession } from '../db/types';
 import { useLive } from '../lib/useLive';
 import { addDays, formatDayShort, todayISO } from '../lib/dates';
@@ -33,7 +34,7 @@ export function TodayCard() {
       <section key={s.id} className="card today-card" aria-label={label}>
         <span className="today-label">{label}</span>
         <a className="today-main" href={href('seance', s.id)}>
-          <SessionIcon type={s.type} size={44} />
+          <SessionIcon type={s.type} nature={natureDe(s)} size={44} />
           <span className="row-main">
             <span className="today-title">
               {s.isKey && <span className="key-star">★ </span>}

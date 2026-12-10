@@ -16,38 +16,38 @@
   font-display: swap;
 }
 
-/* ---------- Couleurs : thème jour (inspiré iOS : fond groupé gris, cartes blanches, une couleur d'accent) ---------- */
+/* ---------- Couleurs : thème jour « outdoor » (papier sable, encre forêt, vert sapin) ---------- */
 :root {
-  --bg: #f2f2f7;
-  --ink: #1c1c1e;
-  --muted: #8a8a8e;
-  --accent: #1a9a52;
+  --bg: #f3f0e9;
+  --ink: #1b2420;
+  --muted: #7a7f77;
+  --accent: #1f7a4d;
   --glow1: transparent;
   --glow2: transparent;
   --card: #ffffff;
   --card-line: transparent;
   --shadow: none;
-  --pill: rgba(118, 118, 128, 0.12);
-  --pill-line: rgba(60, 60, 67, 0.13);
-  --soft: #f2f2f7;
-  --fill: rgba(118, 118, 128, 0.12);
-  --track: rgba(120, 120, 128, 0.16);
-  --line-off: #c7c7cc;
-  --off-fill: rgba(120, 120, 128, 0.2);
-  --nav: rgba(249, 249, 249, 0.92);
-  --nav-on: #1c1c1e;
+  --pill: rgba(60, 70, 50, 0.08);
+  --pill-line: rgba(40, 50, 35, 0.12);
+  --soft: #f0ece3;
+  --fill: rgba(60, 70, 50, 0.08);
+  --track: rgba(60, 70, 50, 0.12);
+  --line-off: #cfcbc0;
+  --off-fill: rgba(60, 70, 50, 0.16);
+  --nav: rgba(250, 248, 243, 0.92);
+  --nav-on: #1b2420;
   --nav-on-ink: #ffffff;
   --seg-on: #ffffff;
-  --coral: #1a9a52;
-  --teal: #1f9e5a;
-  --violet: #5856d6;
+  --coral: #1f7a4d;
+  --teal: #2f8f5b;
+  --violet: #6b5bd2;
   --input: #ffffff;
 
-  --grad-coral: #1a9a52;
-  --grad-teal: #34c759;
-  --grad-violet: #5856d6;
+  --grad-coral: #1f7a4d;
+  --grad-teal: #2f8f5b;
+  --grad-violet: #6b5bd2;
 
-  --font-title: ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+  --font-title: 'Archivo', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-text: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
 
   --safe-top: env(safe-area-inset-top, 0px);
@@ -56,33 +56,33 @@
   color-scheme: light;
 }
 
-/* ---------- Thème nuit ---------- */
+/* ---------- Thème nuit : forêt de nuit (pas de noir pur) ---------- */
 :root[data-theme='nuit'] {
-  --bg: #000000;
-  --ink: #ffffff;
-  --muted: #98989f;
-  --accent: #2fb862;
-  --card: #1c1c1e;
+  --bg: #0e1311;
+  --ink: #f1efe8;
+  --muted: #98a19a;
+  --accent: #3fbf7f;
+  --card: #18201c;
   --card-line: transparent;
   --shadow: none;
-  --pill: rgba(118, 118, 128, 0.24);
-  --pill-line: rgba(84, 84, 88, 0.45);
-  --soft: #2c2c2e;
-  --fill: rgba(118, 118, 128, 0.24);
-  --track: rgba(120, 120, 128, 0.32);
-  --line-off: #48484a;
-  --off-fill: rgba(120, 120, 128, 0.36);
-  --nav: rgba(22, 22, 24, 0.92);
-  --nav-on: #ffffff;
-  --nav-on-ink: #000000;
-  --seg-on: #636366;
-  --coral: #30d158;
-  --teal: #30d158;
-  --violet: #7d7aff;
-  --input: #2c2c2e;
-  --grad-coral: #2fb862;
-  --grad-teal: #30d158;
-  --grad-violet: #7d7aff;
+  --pill: rgba(220, 235, 225, 0.08);
+  --pill-line: rgba(220, 235, 225, 0.12);
+  --soft: #212b26;
+  --fill: rgba(220, 235, 225, 0.08);
+  --track: rgba(220, 235, 225, 0.14);
+  --line-off: #3d4a43;
+  --off-fill: rgba(220, 235, 225, 0.16);
+  --nav: rgba(16, 22, 19, 0.92);
+  --nav-on: #f1efe8;
+  --nav-on-ink: #0e1311;
+  --seg-on: #3a4640;
+  --coral: #3fbf7f;
+  --teal: #3fbf7f;
+  --violet: #9488ef;
+  --input: #212b26;
+  --grad-coral: #3fbf7f;
+  --grad-teal: #3fbf7f;
+  --grad-violet: #9488ef;
   color-scheme: dark;
 }
 
@@ -2595,4 +2595,27 @@ button.row:disabled {
 }
 .switch:checked::after {
   transform: translateX(20px);
+}
+
+/* ============================================================
+   Couche « outdoor » : titres et chiffres en Archivo, décors topo / montagnes
+   ============================================================ */
+.screen-title,
+.display,
+.today-title,
+.guide-titre,
+.guide-chrono,
+.wk-stat-val,
+.list-title,
+.sheet h2 {
+  font-family: var(--font-title);
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+}
+.screen-title {
+  font-weight: 800;
+}
+.list-title {
+  font-weight: 800;
+  font-size: 19px;
 }

@@ -2,7 +2,7 @@
 import { useEffect } from 'react';
 import type { ThemeChoice } from '../db/types';
 
-const BG = { jour: '#F2F2F7', nuit: '#000000' };
+const BG = { jour: '#F3F0E9', nuit: '#0E1311' };
 
 export function useApplyTheme(choice: ThemeChoice | undefined) {
   useEffect(() => {
