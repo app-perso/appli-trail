@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { db, getSettings } from './db/db';
 import { useLive } from './lib/useLive';
 import { useRoute, type RouteName } from './lib/router';
@@ -10,21 +10,23 @@ import { learnProfile } from './lib/profile';
 import { todayISO } from './lib/dates';
 import { NavBar } from './components/NavBar';
 import { Accueil } from './screens/Accueil';
-import { Reglages } from './screens/Reglages';
-import { Parcours } from './screens/Parcours';
-import { Semaine } from './screens/Semaine';
-import { SeanceDetail } from './screens/SeanceDetail';
-import { ImportSeance } from './screens/ImportSeance';
-import { Checkin } from './screens/Checkin';
-import { Debrief } from './screens/Debrief';
-import { Coach } from './screens/Coach';
-import { Renfo } from './screens/Renfo';
-import { Charge } from './screens/Charge';
-import { Progression } from './screens/Progression';
-import { Courses } from './screens/Courses';
-import { CoursePlan } from './screens/CoursePlan';
 import { ToastHost } from './lib/toast';
 import { useSwipeTabs } from './lib/useSwipeTabs';
+
+// Écrans chargés à la demande : seul l'accueil est dans le paquet de démarrage (les autres sont en cache pour le hors-ligne)
+const Reglages = lazy(() => import('./screens/Reglages').then((m) => ({ default: m.Reglages })));
+const Parcours = lazy(() => import('./screens/Parcours').then((m) => ({ default: m.Parcours })));
+const Semaine = lazy(() => import('./screens/Semaine').then((m) => ({ default: m.Semaine })));
+const SeanceDetail = lazy(() => import('./screens/SeanceDetail').then((m) => ({ default: m.SeanceDetail })));
+const ImportSeance = lazy(() => import('./screens/ImportSeance').then((m) => ({ default: m.ImportSeance })));
+const Checkin = lazy(() => import('./screens/Checkin').then((m) => ({ default: m.Checkin })));
+const Debrief = lazy(() => import('./screens/Debrief').then((m) => ({ default: m.Debrief })));
+const Coach = lazy(() => import('./screens/Coach').then((m) => ({ default: m.Coach })));
+const Renfo = lazy(() => import('./screens/Renfo').then((m) => ({ default: m.Renfo })));
+const Charge = lazy(() => import('./screens/Charge').then((m) => ({ default: m.Charge })));
+const Progression = lazy(() => import('./screens/Progression').then((m) => ({ default: m.Progression })));
+const Courses = lazy(() => import('./screens/Courses').then((m) => ({ default: m.Courses })));
+const CoursePlan = lazy(() => import('./screens/CoursePlan').then((m) => ({ default: m.CoursePlan })));
 
 // Onglet surligné pour les écrans qui ne sont pas des onglets
 const NAV_OF: Partial<Record<RouteName, RouteName>> = {
@@ -63,7 +65,7 @@ export function App() {
 
   return (
     <>
-      <div className="halos" aria-hidden="true" />
+      <Suspense fallback={<main className="screen" />}>
       {route === 'accueil' && <Accueil />}
       {route === 'reglages' && <Reglages />}
       {route === 'checkin' && <Checkin />}
@@ -79,6 +81,7 @@ export function App() {
       {route === 'renfo' && <Renfo params={params} />}
       {route === 'import' && <ImportSeance key={params[0] ?? 'nouvelle'} sessionId={params[0]} />}
       {route === 'seance' && <SeanceDetail key={params[0]} id={params[0] ?? ''} />}
+      </Suspense>
       {route !== 'debrief' && route !== 'import' && !(route === 'renfo' && params[0] === 'guide') && <NavBar route={NAV_OF[route] ?? route} />}
       <ToastHost />
     </>
