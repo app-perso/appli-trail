@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { bibliotheque, lieuParId, resoudre, seanceParId } from '../../lib/renfo/data';
+import { construireEtapes } from '../../lib/renfo/guide';
 import { resumeParams, texteMinutes, type BlocResolu, type ExoResolu, type PhaseResolue } from '../../lib/renfo/moteur';
 import { useRenfoPrefs } from '../../lib/renfo/prefs';
 import { href } from '../../lib/router';
@@ -135,6 +136,10 @@ export function DetailSeance({ id }: { id: string }) {
         <span className="small muted">Objectif</span>
         <span className="renfo-texte">{seance.objectif}</span>
       </section>
+
+      <a className="btn btn-primary" href={href('renfo', 'guide', seance.id, ...(optionId ? [optionId] : []))}>
+        Démarrer la séance · ~{construireEtapes(r).duree_min} min
+      </a>
 
       <h2 className="list-title">Où es-tu ?</h2>
       <Segmented label="Lieu" value={prefs.lieu} options={bibliotheque.lieux.map((l) => ({ value: l.id, label: l.court }))} onChange={(v) => void prefs.choisirLieu(v)} />
