@@ -34,3 +34,11 @@ Mission du 10/12/2026 (synchronisation chiffrée ordi ↔ appli, courses). Tu n'
 - **Séances déjà faites jamais touchées** : on réutilise le mécanisme d'import existant (seules les séances à venir non faites sont remplacées ; « revenir à la version précédente » marche toujours).
 - **Badge « Plan mis à jour »** sur l'accueil, avec la liste des changements calculée sur le Mac ; il disparaît avec « OK, vu ». Le tout premier plan reçu sur un téléphone n'affiche pas de badge (rien n'a « changé »).
 - **Si la synchro échoue** (jeton, mot de passe, dépôt), un encadré clair sur l'accueil renvoie aux Réglages ; l'appli reste utilisable avec ses données locales. Une simple absence de réseau ne déclenche aucun message.
+
+## Réalisé et ressentis envoyés au dépôt privé
+
+- **Envoi automatique** : chaque séance enregistrée (débrief, renfo, import .fit) et chaque check-in part chiffré dans `realise/seances/<date>_<id>.json.enc` ou `realise/checkins/<date>.json.enc` (un fichier par séance ou par jour : pas de conflit). Une modification remplace le fichier ; une suppression le retire.
+- **Hors connexion** : file d'attente dans le téléphone, vidée à la prochaine synchro (ouverture, retour du réseau). Testé avec le réseau coupé.
+- **Seulement le récent (21 jours)** : un import d'historique (Excel, Suunto) ne déclenche pas des centaines d'envois.
+- **Débrief** : ajout des curseurs **Sensations (1–5)** et **Rotule (0–10)**, les colonnes de ton Excel. Pour le renfo, saisie des **charges et répétitions réelles**, pré-remplies avec ce que prévoit le plan.
+- **Fichiers .fit** : l'appli ne garde plus que le résumé (date, sport, durée, distance, D+, D−, FC moyenne et max, temps par zone). La trace détaillée n'est plus enregistrée (elle n'était affichée nulle part) ; aucune position GPS n'a jamais été lue. Les captures d'écran ne sont jamais envoyées.

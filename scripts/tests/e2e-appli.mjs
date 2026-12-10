@@ -161,7 +161,57 @@ await etape('badge « OK, vu » le fait disparaître', async () => {
   assert.equal(await p.locator('.plan-maj').count(), 0);
 });
 
-// Les étapes suivantes (envois) s'ajoutent ici.
+// ---------- Réalisé : appli → dépôt privé ----------
+const fichiersDepot = (dossier) => [...gh.fichiers.keys()].filter((k) => k.startsWith(dossier));
+const attendre = async (cond, ms = 10000) => {
+  const fin = Date.now() + ms;
+  while (Date.now() < fin) {
+    if (await cond()) return true;
+    await p.waitForTimeout(250);
+  }
+  return false;
+};
+await etape('débrief renfo hors connexion : mis en attente, puis envoyé au retour du réseau', async () => {
+  const r = (await toutes('plannedSessions')).find((x) => x.title === 'Renfo modifié');
+  await p.goto(APPLI + '#/debrief/' + r.id);
+  await p.getByRole('button', { name: 'Enregistrer' }).waitFor();
+  await ctx.setOffline(true);
+  await p.getByLabel('Charge Presse unilatérale (kg)').fill('9,5');
+  await capture('debrief-renfo');
+  await p.getByRole('button', { name: 'Enregistrer' }).click();
+  await p.waitForTimeout(2500);
+  assert.equal(fichiersDepot('realise/seances').length, 0, 'rien n’est parti hors connexion');
+  assert.ok((await toutes('envois')).length >= 1, 'envoi en file d’attente');
+  await ctx.setOffline(false);
+  await p.evaluate(() => window.dispatchEvent(new Event('online')));
+  assert.ok(await attendre(() => fichiersDepot('realise/seances').length > 0), 'envoyé au retour du réseau');
+  const chemin = fichiersDepot('realise/seances')[0];
+  const brut = gh.fichiers.get(chemin).texte;
+  assert.ok(!brut.includes('Presse') && !brut.includes('rotule'), 'contenu chiffré');
+  const contenu = await coffre.lire(chemin);
+  assert.equal(contenu.prevu.titre, 'Renfo modifié');
+  assert.ok(contenu.prevu.ref);
+  assert.equal(contenu.renfo.find((x) => x.nom === 'Presse unilatérale').chargeKg, 9.5);
+  assert.equal(typeof contenu.rotule, 'number');
+  assert.equal(typeof contenu.ressentis.sensations, 'number');
+  assert.equal((await toutes('envois')).length, 0, 'file vidée');
+});
+await etape('check-in du matin envoyé (sommeil)', async () => {
+  await p.goto(APPLI + '#/checkin');
+  await p.locator('.btn-primary').last().click();
+  assert.ok(await attendre(() => fichiersDepot('realise/checkins').length > 0), 'check-in envoyé');
+  const c = await coffre.lire(fichiersDepot('realise/checkins')[0]);
+  assert.equal(c.format, 'appli-trail-checkin');
+  assert.ok('sommeil' in c);
+});
+await etape('aucune coordonnée GPS ni trace dans les envois', async () => {
+  for (const f of fichiersDepot('realise/')) {
+    const t = JSON.stringify(await coffre.lire(f));
+    assert.ok(!/"(lat|lon|lng|latitude|longitude|position\w*|points|screenshots)"/i.test(t), f);
+  }
+});
+
+// Les étapes suivantes s'ajoutent ici.
 const suite = process.env.SUITE ? await import(process.env.SUITE) : null;
 if (suite) await suite.default({ p, gh, coffre, etape, capture, APPLI });
 

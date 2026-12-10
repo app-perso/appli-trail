@@ -38,6 +38,9 @@ export function Debrief({ sessionId }: { sessionId: string }) {
   const [nums, setNums] = useState<Nums>({ km: '', h: '', min: '', dPlus: '', dMinus: '', hrAvg: '', hrMax: '' });
   const [feelings, setFeelings] = useState<Feelings>(DEFAULT_FEELINGS);
   const [rpe, setRpe] = useState(5);
+  const [sensations, setSensations] = useState(3);
+  const [rotule, setRotule] = useState(0);
+  const [charges, setCharges] = useState<NonNullable<Activity['renfo']>>([]);
   const [pains, setPains] = useState<PainEntry[]>([]);
   const [note, setNote] = useState('');
   const [done, setDone] = useState(true);
@@ -71,6 +74,9 @@ export function Debrief({ sessionId }: { sessionId: string }) {
         });
         setFeelings({ ...DEFAULT_FEELINGS, ...a.feelings });
         setRpe(a.rpe ?? 5);
+        setSensations(a.sensations ?? 3);
+        setRotule(a.rotule ?? 0);
+        setCharges(a.renfo ?? chargesPrevues(s));
         setPains(a.pains);
         setNote(a.note ?? '');
         setDone(!a.skipped);
@@ -87,6 +93,7 @@ export function Debrief({ sessionId }: { sessionId: string }) {
           hrAvg: '',
           hrMax: '',
         });
+        setCharges(chargesPrevues(s));
         // Les douleurs du check-in du jour sont reprises
         const ci = await db.checkIns.where('date').equals(s.date).first();
         setPains(ci?.pains.filter((p) => p.score > 0) ?? []);
@@ -122,6 +129,7 @@ export function Debrief({ sessionId }: { sessionId: string }) {
 
       pains,
       note: note.trim() || undefined,
+      rotule,
       source: 'appli' as const,
     };
     const record: Activity = isRenfo
@@ -133,6 +141,8 @@ export function Debrief({ sessionId }: { sessionId: string }) {
           elevationLoss: 0,
           feelings: done ? { plaisir: feelings.plaisir } : {},
           rpe: done ? rpe : undefined,
+          sensations: done ? sensations : undefined,
+          renfo: done && charges.length ? charges : undefined,
           skipped: done ? undefined : true,
         }
       : {
@@ -147,6 +157,7 @@ export function Debrief({ sessionId }: { sessionId: string }) {
           elapsedMin: activity?.elapsedMin,
           feelings,
           rpe,
+          sensations,
         };
     const keep = (await getSettings()).keepScreenshots !== false;
     if (keep && shots.length) record.screenshots = shots;
@@ -240,8 +251,11 @@ export function Debrief({ sessionId }: { sessionId: string }) {
               </div>
               <Slider label="Difficulté" value={rpe} min={1} onChange={setRpe} color="violet" suffix="/ 10" />
               <Slider label="Plaisir" value={feelings.plaisir} onChange={setF('plaisir')} color="teal" />
+              <Slider label="Sensations" value={sensations} min={1} max={5} onChange={setSensations} color="teal" suffix="/ 5" />
+              {charges.length > 0 && <ChargesRenfo valeur={charges} onChange={setCharges} />}
             </>
           )}
+          <Slider label="Rotule" value={rotule} onChange={setRotule} color="coral" suffix="/ 10" />
           <PainPicker value={pains} onChange={setPains} moment="seance" />
         </section>
       ) : (
@@ -334,6 +348,8 @@ export function Debrief({ sessionId }: { sessionId: string }) {
               suffix={`· ${estomacWord(feelings.estomac)}`}
             />
             <Slider label="Effort ressenti (RPE)" value={rpe} min={1} onChange={setRpe} color="coral" suffix="/ 10" />
+            <Slider label="Sensations" value={sensations} min={1} max={5} onChange={setSensations} color="teal" suffix="/ 5" />
+            <Slider label="Rotule" value={rotule} onChange={setRotule} color="coral" suffix="/ 10" />
             <PainPicker value={pains} onChange={setPains} moment="seance" />
           </section>
         </>
@@ -372,5 +388,41 @@ export function Debrief({ sessionId }: { sessionId: string }) {
         </Sheet>
       )}
     </main>
+  );
+}
+
+/** Exercices chargés du renfo prévu (charge en kg) : point de départ de la saisie des charges réelles. */
+function chargesPrevues(s: PlannedSession): NonNullable<Activity['renfo']> {
+  return (s.renfo?.exercices ?? [])
+    .filter((e) => e.series && e.series !== '—')
+    .map((e) => {
+      const kg = /(\d+(?:[.,]\d+)?)\s*kg/i.exec(e.charge ?? '');
+      return { nom: e.nom, prevu: [e.series, e.charge].filter((x) => x && x !== '—').join(' · '), reps: e.series, chargeKg: kg ? parseDecimal(kg[1]) : undefined };
+    });
+}
+
+function ChargesRenfo({ valeur, onChange }: { valeur: NonNullable<Activity['renfo']>; onChange: (v: NonNullable<Activity['renfo']>) => void }) {
+  const maj = (i: number, patch: Partial<NonNullable<Activity['renfo']>[number]>) => onChange(valeur.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  return (
+    <div className="charges-renfo">
+      <span className="small muted">Charges et répétitions réelles</span>
+      {valeur.map((x, i) => (
+        <div key={i} className="charge-ligne">
+          <span className="charge-nom">
+            {x.nom}
+            {x.prevu && <span className="small muted charge-prevu">prévu {x.prevu}</span>}
+          </span>
+          <input className="charge-champ" aria-label={`Répétitions ${x.nom}`} value={x.reps ?? ''} onChange={(e) => maj(i, { reps: e.target.value })} />
+          <input
+            className="charge-champ kg"
+            aria-label={`Charge ${x.nom} (kg)`}
+            inputMode="decimal"
+            placeholder="kg"
+            value={x.chargeKg === undefined ? '' : String(x.chargeKg).replace('.', ',')}
+            onChange={(e) => maj(i, { chargeKg: parseDecimal(e.target.value) })}
+          />
+        </div>
+      ))}
+    </div>
   );
 }
