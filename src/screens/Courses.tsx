@@ -62,7 +62,7 @@ export function Courses({ initialId }: { initialId?: string }) {
           </span>
           <span className="t-sub">{biggest ? `km-effort · ${biggest.shortName}` : ''}</span>
         </div>
-        <div className="tile" style={{ background: 'linear-gradient(135deg, #14B894, #6FDDB3)', color: '#fff', borderColor: 'transparent' }}>
+        <div className="tile" style={{ background: 'var(--accent)', color: '#fff', borderColor: 'transparent' }}>
           <span className="t-label" style={{ color: '#fff', opacity: 0.92 }}>
             Prochaine marche
           </span>
@@ -106,7 +106,7 @@ export function Courses({ initialId }: { initialId?: string }) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             >
-              <span className="race-dot" style={{ background: r.id === sel?.id ? '#ff5a36' : d ? '#34c759' : 'var(--line-off)' }} />
+              <span className="race-dot" style={{ background: r.id === sel?.id ? 'var(--accent)' : d ? '#8e8e93' : 'var(--line-off)' }} />
               <span style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, textAlign: 'left' }}>
                 <span style={{ fontSize: 14, fontWeight: 700 }}>
                   {r.isMain ? '🏁 ' : ''}
@@ -145,7 +145,7 @@ function RaceFiche({ race, today, onEdit }: { race: Race; today: string; onEdit:
   const min = hmToMin(race.resultTime);
   const keh = min ? ke(race) / (min / 60) : undefined;
   return (
-    <div className="race-fiche" style={{ background: d ? 'rgba(31,200,165,0.10)' : 'rgba(255,95,109,0.08)' }}>
+    <div className="race-fiche" style={{ background: 'var(--soft)' }}>
       <div className="card-row" style={{ alignItems: 'flex-start' }}>
         <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
           <span className="small muted" style={{ fontWeight: 600, fontSize: 12 }}>
@@ -155,7 +155,7 @@ function RaceFiche({ race, today, onEdit }: { race: Race; today: string; onEdit:
             {race.name}
           </span>
         </div>
-        <span className="status-chip" style={{ background: d ? 'var(--grad-teal)' : 'var(--grad-coral)' }}>
+        <span className="status-chip" style={{ background: d ? '#8e8e93' : 'var(--accent)' }}>
           {d ? `Fini${race.resultTime ? ` · ${race.resultTime}` : ''}` : `J-${daysUntil(race.date)}`}
         </span>
       </div>
@@ -242,7 +242,7 @@ function ProgressProfile({ races, today, selId, onPick }: { races: Race[]; today
           const d = isDone(r, today);
           return (
             <g key={r.id}>
-              <circle cx={xs[i]} cy={elev(xs[i])} r={on ? 7 : 5} fill={on ? '#ff5a36' : d ? '#34c759' : 'var(--bg)'} stroke={on || d ? '#fff' : 'var(--line-off)'} strokeWidth="2.5" />
+              <circle cx={xs[i]} cy={elev(xs[i])} r={on ? 7 : 5} fill={on ? 'var(--accent)' : d ? '#8e8e93' : 'var(--bg)'} stroke={on || d ? '#fff' : 'var(--line-off)'} strokeWidth="2.5" />
               <text x={xs[i]} y="168" textAnchor="middle" fontSize="10" fontWeight={on ? 700 : 500} fill={on ? 'var(--coral)' : 'var(--ink)'} fontFamily="Inter">
                 {r.shortName.length > 10 ? r.shortName.slice(0, 9) + '…' : r.shortName}
               </text>

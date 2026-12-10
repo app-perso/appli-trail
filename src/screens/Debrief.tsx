@@ -227,7 +227,7 @@ export function Debrief({ sessionId }: { sessionId: string }) {
             label="Séance faite ?"
             value={done ? 'oui' : 'non'}
             options={[
-              { value: 'oui', label: 'Fait 💪' },
+              { value: 'oui', label: 'Fait' },
               { value: 'non', label: 'Pas fait' },
             ]}
             onChange={(v) => setDone(v === 'oui')}

@@ -50,14 +50,15 @@ export function ExcelImportCard() {
   const skipped = preview?.activities.filter((a) => a.skipped).length ?? 0;
 
   return (
-    <section className="card">
-      <span className="eyebrow">Historique Excel</span>
-      <span className="small muted">
-        Importe ton fichier de préparation (feuille « Plan ») pour récupérer tes séances prévues et réalisées, ta forme
-        du matin et ton sommeil. Le fichier reste sur ton téléphone.
-      </span>
-      <button className="btn btn-secondary" type="button" disabled={busy} onClick={() => input.current?.click()}>
-        <IconUpload /> {busy && !preview ? 'Lecture du fichier…' : 'Importer mon fichier Excel'}
+    <>
+      <button className="row" type="button" disabled={busy} onClick={() => input.current?.click()}>
+        <span className="row-main">
+          <span className="row-title" style={{ color: 'var(--accent)' }}>
+            {busy && !preview ? 'Lecture du fichier…' : 'Importer mon fichier Excel'}
+          </span>
+          <span className="row-sub">Séances, forme et sommeil (feuille « Plan »)</span>
+        </span>
+        <IconUpload />
       </button>
       <input
         ref={input}
@@ -148,6 +149,6 @@ export function ExcelImportCard() {
           </button>
         </Sheet>
       )}
-    </section>
+    </>
   );
 }

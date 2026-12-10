@@ -28,10 +28,11 @@ export function Segmented<T extends string>(props: {
   );
 }
 
+// Une seule couleur pour tous les curseurs (les anciennes couleurs restent acceptées pour compatibilité)
 const FILLS = {
-  coral: 'linear-gradient(90deg, #ff5a36, #ff9f0a)',
-  teal: 'linear-gradient(90deg, #34c759, #30d158)',
-  violet: 'linear-gradient(90deg, #5e5ce6, #7d7aff)',
+  coral: 'linear-gradient(var(--accent), var(--accent))',
+  teal: 'linear-gradient(var(--accent), var(--accent))',
+  violet: 'linear-gradient(var(--accent), var(--accent))',
 };
 
 /** Curseur 0-10 (ou autre plage) avec la valeur affichée à droite du libellé. */

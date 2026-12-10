@@ -47,11 +47,15 @@ export function SuuntoResumeCard() {
   const w = preview?.workouts[0];
   const s = preview?.sleeps[0];
   return (
-    <section className="card">
-      <span className="eyebrow">Historique Suunto (.json)</span>
-      <span className="small muted">Import unique de ton fichier « suunto_resume.json » (séances et nuits). Il reste sur ton téléphone.</span>
-      <button className="btn btn-secondary" type="button" disabled={busy} onClick={() => input.current?.click()}>
-        <IconUpload /> {busy && !preview ? 'Lecture…' : 'Importer suunto_resume.json'}
+    <>
+      <button className="row" type="button" disabled={busy} onClick={() => input.current?.click()}>
+        <span className="row-main">
+          <span className="row-title" style={{ color: 'var(--accent)' }}>
+            {busy && !preview ? 'Lecture…' : 'Importer l’historique Suunto'}
+          </span>
+          <span className="row-sub">Fichier suunto_resume.json : séances et nuits</span>
+        </span>
+        <IconUpload />
       </button>
       <input ref={input} type="file" accept=".json,application/json" hidden onChange={(e) => void onFile(e.target.files?.[0])} />
       {preview && (
@@ -104,6 +108,6 @@ export function SuuntoResumeCard() {
           </button>
         </Sheet>
       )}
-    </section>
+    </>
   );
 }
