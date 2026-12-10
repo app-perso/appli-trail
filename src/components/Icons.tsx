@@ -14,9 +14,6 @@ export const IconPulse = ({ size = 22 }: P) => (
 export const IconBars = ({ size = 22 }: P) => (
   <svg {...base(size)} strokeWidth={2}><path d="M5 20 V13 M12 20 V6 M19 20 V10" /></svg>
 );
-export const IconMap = ({ size = 22 }: P) => (
-  <svg {...base(size)} strokeWidth={2}><path d="M9 4 L3 6 V20 L9 18 L15 20 L21 18 V4 L15 6 Z M9 4 V18 M15 6 V20" /></svg>
-);
 export const IconGear = ({ size = 22 }: P) => (
   <svg {...base(size)} strokeWidth={2}>
     <circle cx="12" cy="12" r="3" />
