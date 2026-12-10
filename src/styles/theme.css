@@ -129,35 +129,6 @@ a {
 }
 
 /* ---------- Halos flous du fond ---------- */
-.halos {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-}
-.halos::before,
-.halos::after {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-}
-.halos::before {
-  left: -80px;
-  top: -120px;
-  width: 420px;
-  height: 420px;
-  background: var(--glow1);
-  filter: blur(60px);
-}
-.halos::after {
-  right: -140px;
-  top: 120px;
-  width: 360px;
-  height: 360px;
-  background: var(--glow2);
-  filter: blur(70px);
-}
 
 /* ---------- Mise en page d'un écran ---------- */
 .screen {
@@ -754,40 +725,7 @@ input[type='time']::-webkit-calendar-picker-indicator {
 }
 
 /* Lignes de séances (Accueil) */
-.session-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 52px;
-  padding: 4px 6px;
-  border-radius: 16px;
-  text-decoration: none;
-  color: inherit;
-}
-.next-session {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 16px;
-  background: var(--soft);
-  color: inherit;
-  text-decoration: none;
-}
-.next-session:active {
-  opacity: 0.8;
-}
-.next-instr {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  line-height: 1.45;
-  white-space: pre-wrap;
-}
-.session-row:active {
-  background: var(--soft);
-}
+
 .check {
   flex-shrink: 0;
   width: 28px;
@@ -952,58 +890,7 @@ details summary {
   border-radius: 999px;
   transition: width 250ms ease;
 }
-.plan-day {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 10px;
-  border-radius: 18px;
-  background: var(--card);
-  border: 1px solid var(--card-line);
-  transition: background-color 150ms ease, box-shadow 150ms ease;
-}
-.plan-day.drop {
-  background: rgba(255, 138, 92, 0.16);
-  box-shadow: inset 0 0 0 2px #ff7a45;
-}
-.plan-day-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 4px;
-}
-.plan-date {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  font-size: 13px;
-  color: var(--muted);
-  font-weight: 600;
-}
-.plan-date b {
-  font-family: var(--font-title);
-  font-stretch: 118%;
-  font-size: 18px;
-  color: var(--ink);
-}
-.plan-date.today,
-.plan-date.today b {
-  color: var(--coral);
-}
-.plan-add {
-  width: 36px;
-  height: 36px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--soft);
-  color: var(--muted);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.plan-empty {
-  padding: 0 6px 4px;
-}
+
 .plan-session {
   display: flex;
   align-items: center;
@@ -1024,26 +911,7 @@ details summary {
   background: transparent;
   border: 1.5px dashed var(--pill-line);
 }
-.plan-session.dragging {
-  position: relative;
-  z-index: 40;
-  pointer-events: none;
-  transition: none;
-  background: var(--bg);
-  box-shadow: none;
-}
-.plan-title {
-  font-weight: 600;
-  font-size: 15px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.plan-sub {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+
 .date-input {
   -webkit-appearance: none;
   appearance: none;
@@ -1366,7 +1234,6 @@ details summary {
 /* Finitions : léger enfoncement au toucher sur tout ce qui se touche */
 .route-card,
 .sec,
-.session-row,
 .race-row,
 .plan-session,
 .banner,
@@ -1380,7 +1247,6 @@ a.card,
 }
 .route-card:active,
 .sec:active,
-.session-row:active,
 .race-row:active,
 .banner:active,
 a.card:active,
@@ -1412,16 +1278,7 @@ a.card {
   border-radius: 50%;
   flex-shrink: 0;
 }
-.head-corner {
-  position: absolute;
-  top: 0;
-  right: 4px;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
-}
+
 @media (max-width: 359px) {
   /* Très petits écrans : seul le point de couleur (le libellé reste lu par VoiceOver) */
   .feu-pill > span:last-child {
@@ -1468,58 +1325,12 @@ a.card {
 /* ============================================================
    Onglet Semaine (version compacte)
    ============================================================ */
-.week-hero {
-  display: grid;
-  grid-template-columns: 1fr 136px 1fr;
-  align-items: center;
-  margin: 0;
-}
-.hero-side {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-}
-.hero-side .small {
-  font-size: 12px;
-}
-.hero-ring {
-  position: relative;
-  width: 136px;
-  height: 136px;
-}
-.hero-center {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-.hero-center .small {
-  font-size: 12px;
-}
+
 .bolts {
   display: inline-flex;
   gap: 1px;
 }
-.day-stats {
-  display: flex;
-  gap: 16px;
-  align-items: stretch;
-}
-.day-stats > div {
-  gap: 2px !important;
-}
-.day-stats .small {
-  font-size: 11px;
-}
-.clamp2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
+
 .phase-chip {
   height: 20px;
   padding: 0 8px;
@@ -1531,75 +1342,7 @@ a.card {
   font-weight: 800;
   letter-spacing: 0.06em;
 }
-.week-goal {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 8px 10px;
-  border-radius: 12px;
-  background: rgba(52, 199, 89, 0.08);
-}
-.week-list {
-  list-style: none;
-  margin: 0;
-  padding: 0 0 0 4px;
-  border-left: 2px solid var(--soft);
-  display: flex;
-  flex-direction: column;
-}
-.week-item {
-  width: 100%;
-  min-width: 0;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  border-radius: 10px;
-}
-.wk-dot {
-  flex-shrink: 0;
-  width: 14px;
-  height: 14px;
-  margin-left: -13px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--line-off);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-}
-.wk-dot svg {
-  width: 8px;
-  height: 8px;
-}
-.wk-dot.done {
-  background: #34c759;
-  border-color: #34c759;
-}
-.wk-dot.today {
-  border-color: #ff5a36;
-}
-.wk-dot.skipped {
-  border-style: dashed;
-}
-.wk-title {
-  font-weight: 600;
-  font-size: 14px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.wk-dur {
-  flex-shrink: 0;
-  font-weight: 600;
-  color: var(--muted);
-  font-size: 13px;
-}
+
 .prep-path {
   display: flex;
   align-items: center;
@@ -1648,127 +1391,11 @@ a.card {
   align-items: center;
   justify-content: center;
 }
-.clamp3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
 
 /* ============================================================
    Coach (propositions d'adaptation + discussion)
    ============================================================ */
-.coach-banner {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: 20px;
-  background: var(--card);
-  border: 1px solid var(--card-line);
-  box-shadow: none;
-  text-decoration: none;
-  color: var(--ink);
-  border-left: 4px solid #5e5ce6;
-}
-.coach-banner.warn {
-  border-left-color: #ff9f0a;
-}
-.coach-banner.stop {
-  border-left-color: #ff5a36;
-}
-.cb-avatar {
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  background: var(--soft);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-}
-.clamp1 {
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.chat {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.bubble {
-  max-width: 88%;
-  padding: 10px 14px;
-  border-radius: 20px;
-  font-size: 14px;
-  line-height: 1.45;
-  animation: fade-in 200ms ease-out;
-}
-.bubble.coach {
-  align-self: flex-start;
-  background: var(--card);
-  border: 1px solid var(--card-line);
-  border-bottom-left-radius: 6px;
-  box-shadow: none;
-}
-.bubble.me {
-  align-self: flex-end;
-  background: var(--nav-on);
-  color: var(--nav-on-ink);
-  border-bottom-right-radius: 6px;
-  font-weight: 600;
-}
-.chat-undo {
-  margin-left: 8px;
-  border: 0;
-  background: transparent;
-  color: var(--violet);
-  font-weight: 700;
-  text-decoration: underline;
-  padding: 4px;
-  min-height: 32px;
-}
-.proposal {
-  align-self: stretch;
-  margin-left: 12px;
-  padding: 10px 12px;
-  border-radius: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  background: rgba(94, 92, 230, 0.08);
-  border-left: 4px solid #5e5ce6;
-}
-.proposal.warn {
-  background: rgba(255, 159, 10, 0.14);
-  border-left-color: #ff9f0a;
-}
-.proposal.stop {
-  background: rgba(255, 90, 54, 0.12);
-  border-left-color: #ff5a36;
-}
-.prop-row {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-size: 13px;
-}
-.prop-before {
-  color: var(--muted);
-  text-decoration: line-through;
-}
-.prop-after {
-  font-weight: 700;
-}
-.quick-replies {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 6px;
-}
+
 .qr {
   min-height: 40px;
   padding: 0 14px;
@@ -1783,16 +1410,6 @@ a.card {
   border: 0;
   background: var(--grad-coral);
   color: #fff;
-}
-.qr.ghost {
-  background: transparent;
-  color: var(--muted);
-  border-style: dashed;
-}
-.claude-card {
-  background: var(--nav-on);
-  color: var(--nav-on-ink);
-  border-color: transparent;
 }
 
 /* ============================================================
@@ -2003,75 +1620,8 @@ a.card {
   border-radius: 50%;
   background: #ff9f0a;
 }
-.journal-details > summary {
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-}
-.journal-details > summary::after {
-  content: '▾';
-}
-.journal-details[open] > summary {
-  margin-bottom: 10px;
-}
 
 /* Profil appris */
-.insight {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: var(--soft);
-}
-.ins-head {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-  font-size: 14px;
-  line-height: 1.3;
-}
-.ins-text {
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--muted);
-}
-.ins-effect {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-.ins-conf {
-  align-self: flex-start;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(255, 159, 10, 0.2);
-}
-.ins-conf.probable {
-  background: rgba(94, 92, 230, 0.15);
-}
-.ins-conf.fiable {
-  background: rgba(52, 199, 89, 0.2);
-}
-.ins-learn {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-}
-.ins-bar {
-  height: 4px;
-  border-radius: 2px;
-  background: var(--line-off);
-  overflow: hidden;
-}
-.ins-bar > span {
-  display: block;
-  height: 100%;
-  background: #34c759;
-}
 
 .ct-note {
   font-size: 12.5px;
@@ -2153,7 +1703,6 @@ a.card {
   line-height: 1.4;
 }
 
-
 /* ============================================================
    Couche « iOS » : sobriété, air, hiérarchie (remplace le style « doux & premium »)
    ============================================================ */
@@ -2161,9 +1710,7 @@ body {
   font-size: 16px;
   letter-spacing: -0.01em;
 }
-.halos {
-  display: none;
-}
+
 .screen {
   padding: calc(var(--safe-top) + 14px) 16px calc(var(--safe-bottom) + 96px);
   gap: 20px;
