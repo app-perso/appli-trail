@@ -42,3 +42,13 @@ Mission du 10/12/2026 (synchronisation chiffrée ordi ↔ appli, courses). Tu n'
 - **Seulement le récent (21 jours)** : un import d'historique (Excel, Suunto) ne déclenche pas des centaines d'envois.
 - **Débrief** : ajout des curseurs **Sensations (1–5)** et **Rotule (0–10)**, les colonnes de ton Excel. Pour le renfo, saisie des **charges et répétitions réelles**, pré-remplies avec ce que prévoit le plan.
 - **Fichiers .fit** : l'appli ne garde plus que le résumé (date, sport, durée, distance, D+, D−, FC moyenne et max, temps par zone). La trace détaillée n'est plus enregistrée (elle n'était affichée nulle part) ; aucune position GPS n'a jamais été lue. Les captures d'écran ne sont jamais envoyées.
+
+## Commandes du Mac
+
+- **Node (gratuit) + scripts du dépôt public** : `npm run synchronise-plan`, `recupere-semaine`, `synchro-complete`, `qr-telephone`, `init-donnees`, `nouveau-jeton`, `changer-mot-de-passe`. Un fichier `CLAUDE.md` indique à Claude, sur ton Mac, quelle commande lancer quand tu dis « synchronise le plan », etc.
+- **Lecture de l'Excel sans bibliothèque Excel** : la bibliothèque déjà présente (exceljs) plante sur ton fichier (il contient des graphiques). J'ai écrit un petit lecteur `.xlsx` (`scripts/mac/xlsx.ts`, avec jszip, déjà installé par exceljs). Avantage : pour remplir « Fait ? », « Sensations », « Rotule », il ne modifie **que ces cellules** dans le fichier (styles, formules, graphiques intacts).
+- **Conversion** : Endurance et Qualité → course, Sortie longue → trail, Course → compétition. Intensités : EF → Z1-Z2, VMA → Z5, Modéré → Z2-Z3. Séance clé ★ = « Indispensable » + Qualité / Sortie longue / Course (sinon presque toutes les séances seraient clés). Les objectifs km / D+ de la semaine sont recalculés (les totaux de l'onglet Semaines sont des formules sans valeur enregistrée).
+- **Chaque ligne a une clé `date|séance`** : elle relie le plan, les débriefs de l'appli et la ligne de l'Excel à remplir.
+- **Le mot de passe** est créé par `init-donnees` sur ton Mac et rangé dans le trousseau macOS ; il ne s'affiche jamais (tu peux le voir dans l'app « Trousseaux d'accès » si besoin). Le jeton GitHub est rangé au même endroit.
+- **QR code** : affiché dans le terminal et dans une page temporaire hors du dépôt, effacée au bout de 3 minutes.
+- **Format documenté** dans `FORMAT_EXCEL.md`.
