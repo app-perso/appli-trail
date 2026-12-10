@@ -31,6 +31,8 @@ public/tesseract/core/
 !tsconfig.json
 !src/data/renfo/**/*.json
 !src/data/courses/*.json
+# … et le plan Excel FACTICE des tests (aucune vraie donnée)
+!scripts/tests/fixtures/*.xlsx
 
 # --- Secrets : jamais ---
 .env

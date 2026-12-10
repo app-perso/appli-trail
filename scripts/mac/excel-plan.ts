@@ -185,7 +185,7 @@ export function lireRenfo(ws: Feuille | undefined) {
       }
       continue;
     }
-    if (entetesProg && /^s\d+$/.test(na)) {
+    if (entetesProg && /^[a-z]{0,3}\d+$/.test(na)) {
       const p: Record<string, string> = {};
       for (const [n, titre] of Object.entries(entetesProg)) {
         const v = c(Number(n));
@@ -272,7 +272,7 @@ export function convertirPlan(wb: Classeur, opts: { version: string; date: strin
     if (e)
       for (let r = e.ligne + 1; r <= wsS.nbLignes; r++) {
         const nom = texte(wsS.val(e.cols.sem ?? 1, r));
-        if (!nom || !/^s\d+/i.test(nom)) continue;
+        if (!nom || !/^[a-z]{0,3}\d+$/i.test(nom)) continue;
         const sem = e.cols.semaine ? texte(wsS.val(e.cols.semaine, r)) : undefined;
         const com = e.cols.commentaire ? texte(wsS.val(e.cols.commentaire, r)) : undefined;
         infosSemaines.set(nom.toUpperCase(), { phase: e.cols.phase ? texte(wsS.val(e.cols.phase, r)) : undefined, note: [sem && `Semaine ${sem.toLowerCase()}`, com].filter(Boolean).join(' · ') || undefined });
