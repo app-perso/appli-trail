@@ -18,7 +18,7 @@
     "synchronise-plan": "node --no-warnings --experimental-strip-types scripts/mac/synchronise-plan.ts",
     "recupere-semaine": "node --no-warnings --experimental-strip-types scripts/mac/recupere-semaine.ts",
     "synchro-complete": "node --no-warnings --experimental-strip-types scripts/mac/synchro-complete.ts",
-    "changer-mot-de-passe": "node --no-warnings --experimental-strip-types scripts/mac/changer-mot-de-passe.ts",
+    "changer-mot-de-passe": "node --no-warnings --experimental-strip-types scripts/mac/nouveau-chiffrement.ts",
     "test-mac": "node --no-warnings --experimental-strip-types scripts/tests/test-mac.mjs"
   },
   "dependencies": {
