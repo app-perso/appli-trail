@@ -1,0 +1,138 @@
+{
+  "id": "montee-pointes-marche",
+  "nom": "Montées sur pointes sur une marche",
+  "categorie": "mollets-chevilles",
+  "mouvement": "mollets",
+  "muscles": [
+    "mollets (gastrocnémiens)",
+    "soléaire",
+    "tendon d'Achille"
+  ],
+  "lieux": {
+    "dehors": {
+      "materiel": [
+        "marche"
+      ],
+      "note": "Sur le bord d'une marche ou d'un rebord stable, talons dans le vide. Appuie une main sur un mur ou une rambarde."
+    },
+    "nice": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Sur la dernière marche d'un escalier. À plat au sol, l'amplitude est réduite : ralentis la descente."
+    },
+    "saint-cloud": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Sur la dernière marche d'un escalier ; tiens un haltère ou une kettlebell dans la main du côté travaillé pour charger."
+    },
+    "edhec": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Sur le bord d'un step ou d'une marche de la salle. À défaut, à plat au sol."
+    }
+  },
+  "description": {
+    "depart": "Debout, l'avant des pieds posé sur le bord d'une marche, les talons dans le vide. Pieds à largeur de bassin, jambes tendues, une main posée sur un appui pour l'équilibre.",
+    "execution": [
+      "Monte sur la pointe des pieds le plus haut possible, en poussant sur la base du gros orteil.",
+      "Marque une pause d'une seconde tout en haut, mollets bien contractés.",
+      "Redescends lentement, en 3 secondes, jusqu'à ce que les talons passent sous le niveau de la marche.",
+      "Enchaîne sans rebondir en bas."
+    ],
+    "respiration": "Expire en montant, inspire en descendant.",
+    "tempo": "3-0-1-1"
+  },
+  "consignes": [
+    "Monte le plus haut possible, chevilles bien droites, sans les laisser rouler vers l'extérieur.",
+    "Descente lente en 3 secondes, talons sous le niveau de la marche.",
+    "Garde le poids sur la base du gros orteil, pas sur le petit orteil."
+  ],
+  "erreurs": [
+    "Rebondir en bas pour repartir.",
+    "Les chevilles qui basculent vers l'extérieur.",
+    "Amplitude trop courte en haut.",
+    "Plier les genoux pour aider la montée."
+  ],
+  "variantes": {
+    "faciles": [
+      {
+        "nom": "Sur deux pieds, sans charge",
+        "note": "Avec une main en appui."
+      },
+      {
+        "nom": "À plat au sol",
+        "note": "Amplitude réduite."
+      }
+    ],
+    "difficiles": [
+      {
+        "nom": "Sur une jambe",
+        "note": "Montée à deux, descente sur une jambe pour commencer."
+      },
+      {
+        "nom": "Avec une charge",
+        "note": "Haltère ou kettlebell dans la main."
+      },
+      {
+        "nom": "Descente en 5 secondes"
+      }
+    ]
+  },
+  "animation": {
+    "duree_ms": 5000,
+    "ancrage": {
+      "joint": "orteil_av",
+      "x": 0,
+      "y": 13
+    },
+    "arrivee": 1,
+    "decor": [
+      {
+        "type": "marche",
+        "x": -12,
+        "largeur": 60,
+        "hauteur": 12
+      }
+    ],
+    "poses": [
+      {
+        "t": 0,
+        "tronc": 0,
+        "jambes": {
+          "cuisse": 0,
+          "tibia": 0,
+          "pied": 108
+        },
+        "bras": {
+          "haut": 0,
+          "avant": 0
+        }
+      },
+      {
+        "t": 0.28,
+        "jambes": {
+          "cuisse": 0,
+          "tibia": 0,
+          "pied": 48
+        }
+      },
+      {
+        "t": 0.38
+      },
+      {
+        "t": 0.95,
+        "jambes": {
+          "cuisse": 0,
+          "tibia": 0,
+          "pied": 108
+        }
+      },
+      {
+        "t": 1
+      }
+    ]
+  }
+}

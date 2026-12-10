@@ -1,0 +1,157 @@
+{
+  "id": "leg-extension-excentrique",
+  "nom": "Leg extension excentrique",
+  "categorie": "excentrique-descente",
+  "mouvement": "excentrique-quadriceps",
+  "muscles": [
+    "quadriceps (surtout vaste médial)",
+    "tendon rotulien"
+  ],
+  "unilateral": true,
+  "lieux": {
+    "edhec": {
+      "materiel": [
+        "leg-extension"
+      ],
+      "note": "Coussin juste au-dessus des chevilles. Charge légère : c'est le contrôle de la descente qui compte."
+    }
+  },
+  "equivalences": {
+    "nice": {
+      "exercice": "step-down",
+      "note": "Sur la dernière marche d'un escalier, descente lente en 4 à 5 secondes."
+    },
+    "saint-cloud": {
+      "exercice": "step-down",
+      "note": "Sur une marche d'escalier, avec un haltère tenu contre la poitrine si besoin."
+    },
+    "dehors": {
+      "exercice": "step-down",
+      "note": "Sur une marche ou un banc bas, descente en 4 à 5 secondes."
+    }
+  },
+  "description": {
+    "depart": "Assis dans la machine, dos calé contre le dossier, le coussin posé juste au-dessus des chevilles. Genoux alignés avec l'axe de rotation de la machine. Mains sur les poignées du siège.",
+    "execution": [
+      "Tends les deux jambes ensemble, en 2 secondes, jusqu'à une dizaine de degrés du bout : ne verrouille pas les genoux.",
+      "Marque une courte pause en haut.",
+      "Relâche une jambe : tout le poids passe sur l'autre.",
+      "Descends lentement sur cette seule jambe, en 4 à 5 secondes, jusqu'à environ 90° de flexion.",
+      "Remonte à nouveau avec les deux jambes. Fais toutes les répétitions d'un côté, puis change."
+    ],
+    "respiration": "Expire en montant, inspire doucement pendant la descente.",
+    "tempo": "5-0-2-1"
+  },
+  "consignes": [
+    "Descente très lente et régulière, sans à-coup ni chute en fin de course.",
+    "Ne verrouille jamais le genou en haut.",
+    "Charge légère : le contrôle compte plus que le poids."
+  ],
+  "erreurs": [
+    "Charge trop lourde : la descente devient incontrôlée.",
+    "Verrouiller le genou en haut de la montée.",
+    "Décoller les fesses du siège pour aider.",
+    "Laisser tomber le poids dans le dernier tiers de la descente."
+  ],
+  "alerte_genou": {
+    "niveau": "forte",
+    "texte": "Exercice en chaîne ouverte : la rotule est très sollicitée près de l'extension. Charge légère, amplitude de 90° à une dizaine de degrés du bout, jamais de verrouillage. Gêne au-delà de 3/10 : arrête et passe à l'équivalent (step-down)."
+  },
+  "variantes": {
+    "faciles": [
+      {
+        "nom": "Descente sur deux jambes",
+        "note": "Même tempo lent."
+      },
+      {
+        "nom": "Amplitude réduite",
+        "note": "De 90° à 45° de flexion seulement."
+      }
+    ],
+    "difficiles": [
+      {
+        "nom": "Descente en 6 secondes"
+      },
+      {
+        "nom": "Petite charge supplémentaire",
+        "note": "Seulement si la descente reste parfaitement contrôlée."
+      }
+    ]
+  },
+  "animation": {
+    "duree_ms": 7000,
+    "ancrage": {
+      "joint": "hanche",
+      "x": 0,
+      "y": 48
+    },
+    "arrivee": 1,
+    "decor": [
+      {
+        "type": "siege",
+        "x": 4,
+        "y": 42,
+        "dossier": 8
+      },
+      {
+        "type": "coussin",
+        "joint": "cheville_av"
+      }
+    ],
+    "poses": [
+      {
+        "t": 0,
+        "tronc": -6,
+        "jambe_av": {
+          "cuisse": 90,
+          "tibia": 6,
+          "pied": 96
+        },
+        "jambe_ar": {
+          "cuisse": 90,
+          "tibia": 6,
+          "pied": 96
+        },
+        "bras": {
+          "haut": 25,
+          "avant": 55
+        }
+      },
+      {
+        "t": 0.2,
+        "jambe_av": {
+          "cuisse": 90,
+          "tibia": 78,
+          "pied": 168
+        },
+        "jambe_ar": {
+          "cuisse": 90,
+          "tibia": 78,
+          "pied": 168
+        }
+      },
+      {
+        "t": 0.3
+      },
+      {
+        "t": 0.36,
+        "jambe_ar": {
+          "cuisse": 90,
+          "tibia": 6,
+          "pied": 96
+        }
+      },
+      {
+        "t": 0.9,
+        "jambe_av": {
+          "cuisse": 90,
+          "tibia": 6,
+          "pied": 96
+        }
+      },
+      {
+        "t": 1
+      }
+    ]
+  }
+}

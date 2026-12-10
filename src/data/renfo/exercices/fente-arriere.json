@@ -1,0 +1,165 @@
+{
+  "id": "fente-arriere",
+  "nom": "Fente arrière",
+  "categorie": "jambes",
+  "mouvement": "fente",
+  "muscles": [
+    "quadriceps",
+    "fessiers",
+    "ischio-jambiers"
+  ],
+  "unilateral": true,
+  "lieux": {
+    "dehors": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Sur un sol stable, par exemple en bas de la pente."
+    },
+    "nice": {
+      "materiel": [
+        "elastique"
+      ],
+      "note": "Au poids du corps, ou avec un mini-band autour des cuisses pour solliciter le moyen fessier."
+    },
+    "saint-cloud": {
+      "materiel": [
+        "halteres"
+      ],
+      "note": "Haltères le long du corps ou une kettlebell contre la poitrine."
+    },
+    "edhec": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Au poids du corps, dans un espace dégagé de la salle."
+    }
+  },
+  "description": {
+    "depart": "Debout, pieds à largeur de bassin, buste droit, regard devant. Mains sur les hanches ou le long du corps.",
+    "execution": [
+      "Fais un grand pas en arrière avec une jambe et pose d'abord la pointe du pied.",
+      "Descends à la verticale, sans te pencher, jusqu'à ce que le genou arrière frôle le sol : les deux genoux sont à environ 90°.",
+      "Pousse dans le talon de la jambe avant pour remonter et ramène le pied arrière à côté de l'autre.",
+      "Enchaîne les répétitions du même côté, ou alterne un côté puis l'autre."
+    ],
+    "respiration": "Inspire en descendant, expire en remontant.",
+    "tempo": "2-0-1-0"
+  },
+  "consignes": [
+    "Descends à la verticale, sans pencher le buste vers l'avant.",
+    "Le genou avant reste au-dessus de la cheville, aligné sur le pied.",
+    "Pousse dans le talon avant pour remonter."
+  ],
+  "erreurs": [
+    "Pas trop court : le genou avant dépasse largement les orteils.",
+    "Buste qui bascule vers l'avant.",
+    "Genou avant qui rentre vers l'intérieur.",
+    "Pieds alignés sur une même ligne : garde la largeur de bassin pour l'équilibre."
+  ],
+  "alerte_genou": {
+    "niveau": "vigilance",
+    "texte": "La fente arrière ménage la rotule mieux que la fente avant, mais reste exigeante. Garde le genou avant au-dessus de la cheville et une profondeur confortable. Gêne au-delà de 3/10 : réduis l'amplitude."
+  },
+  "variantes": {
+    "faciles": [
+      {
+        "nom": "Amplitude réduite",
+        "note": "Descends à mi-course seulement."
+      },
+      {
+        "nom": "Une main en appui sur un mur"
+      }
+    ],
+    "difficiles": [
+      {
+        "nom": "Haltères ou kettlebell"
+      },
+      {
+        "nom": "Descente en 4 secondes"
+      },
+      {
+        "nom": "Fente sautée",
+        "note": "Niveau avancé : réception amortie, genou aligné."
+      }
+    ]
+  },
+  "animation": {
+    "duree_ms": 4000,
+    "ancrage": {
+      "joint": "cheville_av",
+      "x": 0,
+      "y": 4
+    },
+    "arrivee": 1,
+    "poses": [
+      {
+        "t": 0,
+        "tronc": 0,
+        "jambes": {
+          "cuisse": 0,
+          "tibia": 0,
+          "pied": 90
+        },
+        "bras": {
+          "haut": 0,
+          "avant": 0
+        }
+      },
+      {
+        "t": 0.22,
+        "tronc": 3,
+        "jambe_av": {
+          "cuisse": 35,
+          "tibia": 0,
+          "pied": 90
+        },
+        "jambe_ar": {
+          "cuisse": -30,
+          "tibia": -40,
+          "pied": 60
+        }
+      },
+      {
+        "t": 0.45,
+        "tronc": 6,
+        "jambe_av": {
+          "cuisse": 82,
+          "tibia": 0,
+          "pied": 90
+        },
+        "jambe_ar": {
+          "cuisse": -4,
+          "tibia": -102,
+          "pied": 40
+        }
+      },
+      {
+        "t": 0.52
+      },
+      {
+        "t": 0.78,
+        "tronc": 3,
+        "jambe_av": {
+          "cuisse": 35,
+          "tibia": 0,
+          "pied": 90
+        },
+        "jambe_ar": {
+          "cuisse": -30,
+          "tibia": -40,
+          "pied": 60
+        }
+      },
+      {
+        "t": 1,
+        "tronc": 0,
+        "jambes": {
+          "cuisse": 0,
+          "tibia": 0,
+          "pied": 90
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "id": "chaise-mur",
+  "nom": "Chaise contre un mur",
+  "categorie": "jambes",
+  "mouvement": "isometrie-quadriceps",
+  "muscles": [
+    "quadriceps",
+    "fessiers"
+  ],
+  "lieux": {
+    "edhec": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Contre un mur de la salle."
+    },
+    "nice": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Contre un mur de la maison."
+    },
+    "saint-cloud": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Contre un mur de la maison."
+    },
+    "dehors": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Dos contre un arbre, un rocher ou un mur. À défaut, sans appui, en position assise imaginaire."
+    }
+  },
+  "description": {
+    "depart": "Debout, dos plaqué contre un mur, pieds à largeur de bassin, à environ 50 centimètres du mur.",
+    "execution": [
+      "Glisse le dos le long du mur jusqu'à plier les genoux à l'angle voulu : 90° (cuisses horizontales) est le plus dur, 100 à 110° est plus doux.",
+      "Les genoux sont au-dessus des chevilles, pas devant les orteils. Bras croisés ou le long du corps, pas posés sur les cuisses.",
+      "Tiens la position le temps prévu en respirant calmement.",
+      "Remonte en glissant le long du mur."
+    ],
+    "respiration": "Respire régulièrement, sans jamais bloquer.",
+    "tempo": "Isométrique : tiens sans bouger"
+  },
+  "consignes": [
+    "Angle du genou (entre cuisse et mollet, 180° = jambe tendue) : 100 à 110° pour commencer, 90° pour durcir.",
+    "Dos entier contre le mur, bas du dos plaqué.",
+    "Poids réparti sur tout le pied, talons au sol."
+  ],
+  "erreurs": [
+    "Pieds trop près du mur : les genoux dépassent les orteils.",
+    "Mains posées sur les cuisses.",
+    "Descendre sous 90° ou y aller trop vite.",
+    "Bloquer la respiration."
+  ],
+  "alerte_genou": {
+    "niveau": "vigilance",
+    "texte": "Plus le genou est fléchi, plus la rotule est chargée : 90° est exigeant, 100 à 110° est plus doux. Commence haut, descends progressivement. Gêne au-delà de 3/10 : remonte."
+  },
+  "variantes": {
+    "faciles": [
+      {
+        "nom": "Angle de 110 à 120°",
+        "note": "Plus haut, moins de charge sur la rotule."
+      },
+      {
+        "nom": "Durée plus courte",
+        "note": "20 secondes pour commencer."
+      }
+    ],
+    "difficiles": [
+      {
+        "nom": "Angle de 90°"
+      },
+      {
+        "nom": "Une jambe tendue devant",
+        "note": "Seulement quand l'exercice à deux jambes est facile."
+      },
+      {
+        "nom": "Élastique autour des genoux",
+        "note": "Pour solliciter le moyen fessier."
+      }
+    ]
+  },
+  "animation": {
+    "duree_ms": 6000,
+    "ancrage": {
+      "joint": "hanche",
+      "x": 0
+    },
+    "arrivee": 1,
+    "decor": [
+      {
+        "type": "mur",
+        "x": -17
+      }
+    ],
+    "poses": [
+      {
+        "t": 0,
+        "tronc": 0,
+        "jambes": {
+          "cuisse": 0,
+          "tibia": 0,
+          "pied": 90
+        },
+        "bras": {
+          "haut": 0,
+          "avant": 0
+        }
+      },
+      {
+        "t": 0.3,
+        "jambes": {
+          "cuisse": 78,
+          "tibia": 0,
+          "pied": 90
+        },
+        "bras": {
+          "haut": 10,
+          "avant": 60
+        }
+      },
+      {
+        "t": 0.8
+      },
+      {
+        "t": 1,
+        "jambes": {
+          "cuisse": 0,
+          "tibia": 0,
+          "pied": 90
+        },
+        "bras": {
+          "haut": 0,
+          "avant": 0
+        }
+      }
+    ]
+  }
+}

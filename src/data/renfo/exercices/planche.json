@@ -1,0 +1,127 @@
+{
+  "id": "planche",
+  "nom": "Planche",
+  "categorie": "gainage",
+  "mouvement": "gainage-face",
+  "muscles": [
+    "transverse",
+    "grand droit de l'abdomen",
+    "fessiers",
+    "épaules"
+  ],
+  "lieux": {
+    "edhec": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Sur un tapis."
+    },
+    "nice": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Sur un tapis ou une serviette."
+    },
+    "saint-cloud": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Sur un tapis ou une serviette."
+    },
+    "dehors": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Sur un sol propre et sec, ou les mains sur un banc pour une version plus facile."
+    }
+  },
+  "description": {
+    "depart": "Allongé face au sol, avant-bras posés, coudes sous les épaules, paumes à plat ou poings serrés. Jambes tendues, pointes de pieds au sol.",
+    "execution": [
+      "Soulève le bassin et le tronc pour former une ligne droite de la tête aux talons.",
+      "Serre les abdominaux et les fessiers : imagine rentrer le nombril vers la colonne.",
+      "Regarde le sol entre tes mains, nuque dans le prolongement du dos.",
+      "Tiens la position le temps prévu en respirant calmement."
+    ],
+    "respiration": "Respire normalement, sans bloquer.",
+    "tempo": "Isométrique : tiens sans bouger"
+  },
+  "consignes": [
+    "Ligne droite de la nuque aux talons : ni bassin qui monte, ni bassin qui creuse.",
+    "Abdominaux et fessiers serrés en permanence.",
+    "Respire sans bloquer."
+  ],
+  "erreurs": [
+    "Bas du dos creusé, bassin qui s'affaisse.",
+    "Fesses en l'air.",
+    "Tête qui tombe ou nuque relevée.",
+    "Bloquer la respiration."
+  ],
+  "variantes": {
+    "faciles": [
+      {
+        "nom": "Sur les genoux",
+        "note": "Garde la ligne genoux, bassin, épaules."
+      },
+      {
+        "nom": "Mains sur un banc",
+        "note": "Plus la surface est haute, plus c'est facile."
+      }
+    ],
+    "difficiles": [
+      {
+        "nom": "Lever un pied",
+        "note": "Alterne un pied puis l'autre."
+      },
+      {
+        "nom": "Planche sur les mains"
+      },
+      {
+        "nom": "Pieds surélevés"
+      }
+    ]
+  },
+  "animation": {
+    "duree_ms": 4000,
+    "ancrage": {
+      "joint": "orteil_av",
+      "x": 0,
+      "y": 4
+    },
+    "arrivee": 1,
+    "poses": [
+      {
+        "t": 0,
+        "tronc": 84,
+        "tete": 78,
+        "jambes": {
+          "cuisse": -84,
+          "tibia": -84,
+          "pied": 10
+        },
+        "bras": {
+          "haut": 0,
+          "avant": 90
+        }
+      },
+      {
+        "t": 0.5,
+        "tronc": 82,
+        "jambes": {
+          "cuisse": -82,
+          "tibia": -82,
+          "pied": 10
+        }
+      },
+      {
+        "t": 1,
+        "tronc": 84,
+        "jambes": {
+          "cuisse": -84,
+          "tibia": -84,
+          "pied": 10
+        }
+      }
+    ]
+  }
+}

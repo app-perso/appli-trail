@@ -1,0 +1,158 @@
+{
+  "id": "step-down",
+  "nom": "Step-down",
+  "categorie": "excentrique-descente",
+  "mouvement": "excentrique-quadriceps",
+  "muscles": [
+    "quadriceps",
+    "fessiers",
+    "moyen fessier"
+  ],
+  "unilateral": true,
+  "lieux": {
+    "dehors": {
+      "materiel": [
+        "marche"
+      ],
+      "note": "Marche d'escalier, banc bas ou rocher de 15 à 20 cm."
+    },
+    "nice": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Dernière marche d'un escalier ou step de 10 à 15 cm."
+    },
+    "saint-cloud": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Marche d'escalier ou step ; un haltère contre la poitrine pour charger."
+    }
+  },
+  "equivalences": {
+    "edhec": {
+      "exercice": "leg-extension-excentrique",
+      "note": "Même travail excentrique du quadriceps : descente lente sur une jambe, charge légère."
+    }
+  },
+  "description": {
+    "depart": "Debout sur le bord d'une marche, un pied entièrement posé, l'autre jambe dans le vide à côté. Bassin à l'horizontale, mains sur les hanches ou devant toi pour l'équilibre.",
+    "execution": [
+      "Plie lentement la jambe d'appui en poussant le bassin vers l'arrière, comme pour t'asseoir.",
+      "Descends en 3 secondes, jusqu'à ce que le talon de l'autre jambe effleure le sol, sans y poser son poids.",
+      "Remonte en poussant dans le talon de la jambe d'appui, jusqu'à la jambe tendue.",
+      "Fais toutes les répétitions, puis change de jambe."
+    ],
+    "respiration": "Inspire en descendant, expire en remontant.",
+    "tempo": "3-0-1-0"
+  },
+  "consignes": [
+    "Le genou reste dans l'axe du pied : surveille qu'il ne rentre pas.",
+    "Bassin horizontal, sans le laisser tomber du côté de la jambe libre.",
+    "La descente lente est le travail utile : ne te laisse pas tomber."
+  ],
+  "erreurs": [
+    "Genou qui rentre vers l'intérieur.",
+    "Se laisser tomber sur la jambe libre.",
+    "Bassin qui bascule d'un côté.",
+    "Choisir une marche trop haute au début."
+  ],
+  "alerte_genou": {
+    "niveau": "vigilance",
+    "texte": "Très utile pour la descente, mais la rotule travaille fort. Commence avec une marche basse (10 cm) et une amplitude courte, puis augmente. Gêne au-delà de 3/10 : arrête ou baisse la marche."
+  },
+  "variantes": {
+    "faciles": [
+      {
+        "nom": "Marche plus basse",
+        "note": "8 à 10 cm."
+      },
+      {
+        "nom": "Une main en appui sur un mur"
+      }
+    ],
+    "difficiles": [
+      {
+        "nom": "Marche plus haute",
+        "note": "20 à 25 cm."
+      },
+      {
+        "nom": "Haltère contre la poitrine"
+      },
+      {
+        "nom": "Descente en 5 secondes"
+      }
+    ]
+  },
+  "animation": {
+    "duree_ms": 6000,
+    "ancrage": {
+      "joint": "cheville_av",
+      "x": 0,
+      "y": 19
+    },
+    "arrivee": 1,
+    "decor": [
+      {
+        "type": "marche",
+        "x": -70,
+        "largeur": 90,
+        "hauteur": 15
+      }
+    ],
+    "poses": [
+      {
+        "t": 0,
+        "tronc": 0,
+        "jambe_av": {
+          "cuisse": 0,
+          "tibia": 0,
+          "pied": 90
+        },
+        "jambe_ar": {
+          "cuisse": 8,
+          "tibia": 0,
+          "pied": 90
+        },
+        "bras": {
+          "haut": 30,
+          "avant": 70
+        }
+      },
+      {
+        "t": 0.45,
+        "tronc": 14,
+        "jambe_av": {
+          "cuisse": 52,
+          "tibia": -20,
+          "pied": 90
+        },
+        "jambe_ar": {
+          "cuisse": 30,
+          "tibia": 6,
+          "pied": 90
+        }
+      },
+      {
+        "t": 0.55
+      },
+      {
+        "t": 0.95,
+        "tronc": 0,
+        "jambe_av": {
+          "cuisse": 0,
+          "tibia": 0,
+          "pied": 90
+        },
+        "jambe_ar": {
+          "cuisse": 8,
+          "tibia": 0,
+          "pied": 90
+        }
+      },
+      {
+        "t": 1
+      }
+    ]
+  }
+}

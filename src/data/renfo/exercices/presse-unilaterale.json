@@ -1,0 +1,144 @@
+{
+  "id": "presse-unilaterale",
+  "nom": "Presse à cuisses unilatérale",
+  "categorie": "jambes",
+  "mouvement": "quadriceps-unilateral",
+  "muscles": [
+    "quadriceps",
+    "fessiers",
+    "ischio-jambiers"
+  ],
+  "unilateral": true,
+  "lieux": {
+    "edhec": {
+      "materiel": [
+        "presse"
+      ],
+      "note": "Règle le siège pour ne pas dépasser 90° de flexion du genou. Commence avec une charge légère."
+    }
+  },
+  "equivalences": {
+    "nice": {
+      "exercice": "squat-bulgare",
+      "note": "Au poids du corps, tempo lent (3 s à la descente), ou avec un mini-band autour des cuisses."
+    },
+    "saint-cloud": {
+      "exercice": "squat-bulgare",
+      "note": "Avec haltères tenus le long du corps, ou une kettlebell contre la poitrine."
+    },
+    "dehors": {
+      "exercice": "squat-bulgare",
+      "note": "Pied arrière sur un banc ou un rocher à hauteur de genou."
+    }
+  },
+  "description": {
+    "depart": "Assis dans la presse, dos et bassin bien calés contre le dossier. Un pied à plat au milieu de la plateforme, à largeur de hanche, le genou aligné sur le deuxième orteil. L'autre jambe est repliée, pied posé sur le côté, sans pousser. Mains sur les poignées.",
+    "execution": [
+      "Déverrouille les sécurités et fléchis lentement le genou jusqu'à environ 90°, sans décoller le bassin du siège.",
+      "Pousse sur tout le pied (talon et avant-pied) pour tendre la jambe, sans verrouiller le genou : arrête-toi à une dizaine de degrés du bout.",
+      "Marque une courte pause en haut, puis redescends en 3 secondes jusqu'au même angle de 90°.",
+      "Enchaîne toutes les répétitions avec cette jambe, puis change de jambe."
+    ],
+    "respiration": "Inspire en descendant, expire en poussant.",
+    "tempo": "3-0-1-1"
+  },
+  "consignes": [
+    "Le genou reste dans l'axe du pied, jamais vers l'intérieur.",
+    "Bassin collé au siège : si le bas du dos décolle, tu descends trop bas.",
+    "Descente contrôlée en 3 secondes, sans rebond en bas."
+  ],
+  "erreurs": [
+    "Descendre trop bas : le bassin se décolle et le bas du dos s'arrondit.",
+    "Verrouiller le genou en haut avec une charge lourde.",
+    "Laisser le genou rentrer vers l'intérieur.",
+    "Pousser seulement sur la pointe du pied."
+  ],
+  "alerte_genou": {
+    "niveau": "vigilance",
+    "texte": "La flexion profonde charge la rotule. Reste à 90° de flexion au maximum avec une charge modérée. En cas de sensibilité à la rotule, commence par des amplitudes courtes (60 à 70°) et arrête si la gêne dépasse 3/10."
+  },
+  "variantes": {
+    "faciles": [
+      {
+        "nom": "Presse à deux jambes",
+        "note": "Même amplitude, la charge est répartie."
+      },
+      {
+        "nom": "Amplitude réduite",
+        "note": "60 à 70° de flexion seulement."
+      }
+    ],
+    "difficiles": [
+      {
+        "nom": "Descente en 5 secondes"
+      },
+      {
+        "nom": "Pause de 2 secondes en bas"
+      },
+      {
+        "nom": "Charge plus lourde",
+        "note": "Avec la même descente contrôlée de 3 secondes."
+      }
+    ]
+  },
+  "animation": {
+    "duree_ms": 4500,
+    "ancrage": {
+      "joint": "hanche",
+      "x": 0,
+      "y": 34
+    },
+    "arrivee": 1,
+    "decor": [
+      {
+        "type": "siege",
+        "x": 4,
+        "y": 27,
+        "dossier": 48
+      },
+      {
+        "type": "plateau",
+        "joint": "cheville_av"
+      }
+    ],
+    "poses": [
+      {
+        "t": 0,
+        "tronc": -48,
+        "jambe_av": {
+          "cuisse": 130,
+          "tibia": 40,
+          "pied": 130
+        },
+        "jambe_ar": {
+          "cuisse": 118,
+          "tibia": 25,
+          "pied": 115
+        },
+        "bras": {
+          "haut": 25,
+          "avant": 55
+        }
+      },
+      {
+        "t": 0.4,
+        "jambe_av": {
+          "cuisse": 118,
+          "tibia": 114,
+          "pied": 204
+        }
+      },
+      {
+        "t": 0.5
+      },
+      {
+        "t": 1,
+        "jambe_av": {
+          "cuisse": 130,
+          "tibia": 40,
+          "pied": 130
+        }
+      }
+    ]
+  }
+}

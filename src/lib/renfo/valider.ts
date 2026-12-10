@@ -89,7 +89,7 @@ export function validerBibliotheque(b: Bibliotheque): Rapport {
       else if (!cible.lieux?.[lieu]) err(f, `equivalences.${lieu} : « ${eq.exercice} » ne se fait pas non plus dans ce lieu`);
       else if (cible.id === e.id) err(f, `equivalences.${lieu} : un exercice ne peut pas être son propre équivalent`);
     }
-    for (const l of lieuIds) if (!lieux[l] && !e.equivalences?.[l]) warn(f, `rien pour le lieu « ${l} » (ni exercice direct ni équivalence) : l'appli cherchera un remplaçant du même mouvement`);
+    if (!e.sans_equivalent) for (const l of lieuIds) if (!lieux[l] && !e.equivalences?.[l]) warn(f, `rien pour le lieu « ${l} » (ni exercice direct ni équivalence) : l'appli cherchera un remplaçant du même mouvement`);
 
     const d = e.description;
     if (!d || !estTexte(d.depart)) err(f, 'description.depart (position de départ) est obligatoire');
@@ -105,7 +105,7 @@ export function validerBibliotheque(b: Bibliotheque): Rapport {
     for (const sens of ['faciles', 'difficiles'] as const)
       for (const v of e.variantes?.[sens] ?? []) if (!estTexte(v.nom)) err(f, `variantes.${sens} : « nom » obligatoire`);
 
-    validerAnimation(e, f, err, warn);
+    validerAnimation(e, f, err);
   }
 
   // --- Séances ---
@@ -122,7 +122,7 @@ export function validerBibliotheque(b: Bibliotheque): Rapport {
   return { erreurs, avertissements };
 }
 
-function validerAnimation(e: Exercice, f: string, err: (f: string, m: string) => void, warn: (f: string, m: string) => void) {
+function validerAnimation(e: Exercice, f: string, err: (f: string, m: string) => void) {
   const a = e.animation;
   if (!a) return err(f, '« animation » est obligatoire');
   if (!estNombre(a.duree_ms) || a.duree_ms < 500 || a.duree_ms > 20000) err(f, 'animation.duree_ms : entre 500 et 20000');
@@ -159,7 +159,6 @@ function validerAnimation(e: Exercice, f: string, err: (f: string, m: string) =>
     const joints = 'joint' in d ? [d.joint] : 'entre' in d ? d.entre : [];
     for (const j of joints) if (!JOINTS.includes(j)) err(f, `animation.decor[${i}] : articulation « ${j} » inconnue`);
   }
-  if (e.unilateral && !a.poses.some((p) => p.jambe_av || p.jambe_ar)) warn(f, 'exercice unilatéral : pense à distinguer jambe_av (jambe de travail) et jambe_ar');
 }
 
 function validerSeance(

@@ -1,0 +1,134 @@
+{
+  "id": "gainage-lateral",
+  "nom": "Gainage latéral",
+  "categorie": "gainage",
+  "mouvement": "gainage-lateral",
+  "muscles": [
+    "obliques",
+    "carré des lombes",
+    "moyen fessier"
+  ],
+  "unilateral": true,
+  "lieux": {
+    "edhec": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Sur un tapis."
+    },
+    "nice": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Sur un tapis ou une serviette ; mini-band autour des chevilles pour durcir."
+    },
+    "saint-cloud": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Sur un tapis ou une serviette ; mini-band autour des chevilles pour durcir."
+    },
+    "dehors": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Sur un sol propre et sec."
+    }
+  },
+  "description": {
+    "depart": "Allongé sur le côté, appuyé sur l'avant-bras, le coude sous l'épaule. Jambes tendues, pieds l'un sur l'autre. L'autre bras posé sur la hanche ou levé vers le plafond.",
+    "execution": [
+      "Soulève le bassin pour aligner la tête, les hanches et les pieds.",
+      "Garde le corps dans un seul plan : sans basculer vers l'avant ni vers l'arrière.",
+      "Pousse l'avant-bras dans le sol pour éloigner l'épaule de l'oreille.",
+      "Tiens le temps prévu en respirant, puis change de côté."
+    ],
+    "respiration": "Respire normalement, sans bloquer.",
+    "tempo": "Isométrique : tiens sans bouger"
+  },
+  "consignes": [
+    "Bassin haut, corps aligné de la tête aux pieds.",
+    "Coude sous l'épaule.",
+    "Épaule loin de l'oreille : pousse dans le sol."
+  ],
+  "erreurs": [
+    "Bassin qui s'affaisse vers le sol.",
+    "Corps qui bascule vers l'avant ou vers l'arrière.",
+    "Coude trop loin de l'épaule.",
+    "Épaule qui monte vers l'oreille."
+  ],
+  "variantes": {
+    "faciles": [
+      {
+        "nom": "Genoux fléchis",
+        "note": "Appui sur le genou du dessous."
+      },
+      {
+        "nom": "Durée plus courte"
+      }
+    ],
+    "difficiles": [
+      {
+        "nom": "Lever la jambe du dessus"
+      },
+      {
+        "nom": "Mini-band autour des chevilles"
+      },
+      {
+        "nom": "Montées et descentes du bassin"
+      }
+    ]
+  },
+  "animation": {
+    "duree_ms": 5000,
+    "ancrage": {
+      "joint": "coude",
+      "x": 0,
+      "y": 4
+    },
+    "arrivee": 1,
+    "poses": [
+      {
+        "t": 0,
+        "tronc": 68,
+        "tete": 68,
+        "jambes": {
+          "cuisse": -91,
+          "tibia": -91,
+          "pied": 90
+        },
+        "bras": {
+          "haut": 0,
+          "avant": 0
+        },
+        "bras_ar": {
+          "haut": 176,
+          "avant": 176
+        }
+      },
+      {
+        "t": 0.3,
+        "tronc": 83,
+        "tete": 83,
+        "jambes": {
+          "cuisse": -82,
+          "tibia": -82,
+          "pied": 90
+        }
+      },
+      {
+        "t": 0.75
+      },
+      {
+        "t": 1,
+        "tronc": 68,
+        "tete": 68,
+        "jambes": {
+          "cuisse": -91,
+          "tibia": -91,
+          "pied": 90
+        }
+      }
+    ]
+  }
+}

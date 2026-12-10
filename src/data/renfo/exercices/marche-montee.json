@@ -1,0 +1,157 @@
+{
+  "id": "marche-montee",
+  "nom": "Montée en marchant",
+  "categorie": "jambes",
+  "mouvement": "locomotion-montee",
+  "muscles": [
+    "mollets",
+    "fessiers",
+    "quadriceps"
+  ],
+  "sans_equivalent": true,
+  "lieux": {
+    "dehors": {
+      "materiel": [
+        "pente"
+      ],
+      "note": "Sur un sentier en montée régulière."
+    }
+  },
+  "description": {
+    "depart": "Debout au pied d'une montée régulière, regard devant, bras relâchés.",
+    "execution": [
+      "Marche d'un pas soutenu mais régulier, en poussant sur l'avant du pied.",
+      "Penche légèrement tout le corps vers l'avant, depuis les chevilles, sans casser la taille.",
+      "Pose les mains sur les cuisses ou balance les bras pour t'aider.",
+      "Garde une allure à laquelle tu pourrais encore parler : c'est une récupération active entre les efforts."
+    ],
+    "respiration": "Respiration calme et régulière.",
+    "tempo": "Pas courts et rythmés"
+  },
+  "consignes": [
+    "Buste légèrement penché, dos droit.",
+    "Pas courts et rythmés, plutôt qu'un grand pas.",
+    "Récupère : respire calmement avant la reprise."
+  ],
+  "erreurs": [
+    "Courber le dos.",
+    "Faire de trop grands pas qui fatiguent les cuisses.",
+    "Partir trop vite et ne pas récupérer."
+  ],
+  "animation": {
+    "duree_ms": 1600,
+    "pente": 12,
+    "ancrage": {
+      "joint": "hanche",
+      "x": 0
+    },
+    "poses": [
+      {
+        "t": 0,
+        "tronc": 22,
+        "jambe_av": {
+          "cuisse": 26,
+          "tibia": 10,
+          "pied": 100
+        },
+        "jambe_ar": {
+          "cuisse": -22,
+          "tibia": -38,
+          "pied": 60
+        },
+        "bras": {
+          "haut": -18,
+          "avant": 10
+        },
+        "bras_ar": {
+          "haut": 22,
+          "avant": 40
+        }
+      },
+      {
+        "t": 0.25,
+        "jambe_av": {
+          "cuisse": 2,
+          "tibia": 0,
+          "pied": 90
+        },
+        "jambe_ar": {
+          "cuisse": 24,
+          "tibia": -28,
+          "pied": 80
+        },
+        "bras": {
+          "haut": 0,
+          "avant": 20
+        },
+        "bras_ar": {
+          "haut": 0,
+          "avant": 25
+        }
+      },
+      {
+        "t": 0.5,
+        "jambe_av": {
+          "cuisse": -22,
+          "tibia": -38,
+          "pied": 60
+        },
+        "jambe_ar": {
+          "cuisse": 26,
+          "tibia": 10,
+          "pied": 100
+        },
+        "bras": {
+          "haut": 22,
+          "avant": 40
+        },
+        "bras_ar": {
+          "haut": -18,
+          "avant": 10
+        }
+      },
+      {
+        "t": 0.75,
+        "jambe_av": {
+          "cuisse": 24,
+          "tibia": -28,
+          "pied": 80
+        },
+        "jambe_ar": {
+          "cuisse": 2,
+          "tibia": 0,
+          "pied": 90
+        },
+        "bras": {
+          "haut": 0,
+          "avant": 25
+        },
+        "bras_ar": {
+          "haut": 0,
+          "avant": 20
+        }
+      },
+      {
+        "t": 1,
+        "jambe_av": {
+          "cuisse": 26,
+          "tibia": 10,
+          "pied": 100
+        },
+        "jambe_ar": {
+          "cuisse": -22,
+          "tibia": -38,
+          "pied": 60
+        },
+        "bras": {
+          "haut": -18,
+          "avant": 10
+        },
+        "bras_ar": {
+          "haut": 22,
+          "avant": 40
+        }
+      }
+    ]
+  }
+}

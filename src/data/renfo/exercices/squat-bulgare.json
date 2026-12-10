@@ -1,0 +1,156 @@
+{
+  "id": "squat-bulgare",
+  "nom": "Squat bulgare",
+  "categorie": "jambes",
+  "mouvement": "quadriceps-unilateral",
+  "muscles": [
+    "quadriceps",
+    "fessiers",
+    "adducteurs"
+  ],
+  "unilateral": true,
+  "lieux": {
+    "nice": {
+      "materiel": [
+        "elastique"
+      ],
+      "note": "Au poids du corps, pied arrière sur une chaise ou un canapé. Tempo lent (3 s à la descente), ou mini-band autour des cuisses."
+    },
+    "saint-cloud": {
+      "materiel": [
+        "halteres",
+        "kettlebell"
+      ],
+      "note": "Haltères le long du corps ou kettlebell contre la poitrine, pied arrière sur une chaise."
+    },
+    "dehors": {
+      "materiel": [
+        "banc"
+      ],
+      "note": "Pied arrière sur un banc ou un rocher à hauteur de genou."
+    }
+  },
+  "equivalences": {
+    "edhec": {
+      "exercice": "presse-unilaterale",
+      "note": "Même travail du quadriceps sur une jambe, avec le soutien de la machine."
+    }
+  },
+  "description": {
+    "depart": "Debout dos à un banc ou une chaise, à environ un grand pas devant. Pose le dessus du pied arrière sur le support. Pied avant à plat, genou aligné sur le deuxième orteil, buste droit.",
+    "execution": [
+      "Plie la jambe avant pour descendre à la verticale, buste légèrement penché, jusqu'à ce que la cuisse avant soit presque horizontale.",
+      "Le genou avant reste au-dessus de la cheville, aligné sur le pied.",
+      "Pousse dans le talon avant pour remonter sans verrouiller le genou.",
+      "Fais toutes les répétitions, puis change de jambe."
+    ],
+    "respiration": "Inspire en descendant, expire en remontant.",
+    "tempo": "3-0-1-0"
+  },
+  "consignes": [
+    "Un grand pas devant le support : le genou avant doit rester au-dessus de la cheville.",
+    "Descends à la verticale, buste stable.",
+    "Pousse avec la jambe avant : la jambe arrière ne fait que stabiliser."
+  ],
+  "erreurs": [
+    "Pied avant trop près du support : le genou part loin devant.",
+    "Genou avant qui rentre.",
+    "Pousser avec la jambe arrière.",
+    "Perdre l'équilibre en se penchant sur le côté."
+  ],
+  "alerte_genou": {
+    "niveau": "vigilance",
+    "texte": "Charge la rotule de la jambe avant : fais un grand pas, descends à 90° au maximum et garde une descente lente (3 s). Gêne au-delà de 3/10 : réduis l'amplitude ou passe à la fente arrière."
+  },
+  "variantes": {
+    "faciles": [
+      {
+        "nom": "Fente arrière",
+        "note": "Sans support, amplitude réduite."
+      },
+      {
+        "nom": "Amplitude réduite",
+        "note": "Descends à mi-course."
+      }
+    ],
+    "difficiles": [
+      {
+        "nom": "Haltères ou kettlebell"
+      },
+      {
+        "nom": "Descente en 5 secondes"
+      },
+      {
+        "nom": "Pause de 2 secondes en bas"
+      }
+    ]
+  },
+  "animation": {
+    "duree_ms": 5000,
+    "ancrage": {
+      "joint": "cheville_av",
+      "x": 0,
+      "y": 4
+    },
+    "arrivee": 1,
+    "decor": [
+      {
+        "type": "banc",
+        "x": -105,
+        "largeur": 40,
+        "hauteur": 34
+      }
+    ],
+    "poses": [
+      {
+        "t": 0,
+        "tronc": 6,
+        "jambe_av": {
+          "cuisse": 10,
+          "tibia": 0,
+          "pied": 90
+        },
+        "jambe_ar": {
+          "cuisse": -50,
+          "tibia": -54,
+          "pied": -80
+        },
+        "bras": {
+          "haut": 0,
+          "avant": 0
+        }
+      },
+      {
+        "t": 0.45,
+        "tronc": 18,
+        "jambe_av": {
+          "cuisse": 75,
+          "tibia": -15,
+          "pied": 90
+        },
+        "jambe_ar": {
+          "cuisse": -6,
+          "tibia": -120,
+          "pied": -80
+        }
+      },
+      {
+        "t": 0.52
+      },
+      {
+        "t": 1,
+        "tronc": 6,
+        "jambe_av": {
+          "cuisse": 10,
+          "tibia": 0,
+          "pied": 90
+        },
+        "jambe_ar": {
+          "cuisse": -50,
+          "tibia": -54,
+          "pied": -80
+        }
+      }
+    ]
+  }
+}
