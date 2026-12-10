@@ -1,0 +1,9 @@
+[
+  { "id": "jambes", "nom": "Jambes" },
+  { "id": "mollets-chevilles", "nom": "Mollets et chevilles" },
+  { "id": "gainage", "nom": "Gainage" },
+  { "id": "excentrique-descente", "nom": "Excentrique et descente" },
+  { "id": "pliometrie", "nom": "Pliométrie" },
+  { "id": "hanches-fessiers", "nom": "Hanches et fessiers" },
+  { "id": "mobilite", "nom": "Mobilité" }
+]

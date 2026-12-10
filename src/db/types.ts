@@ -187,6 +187,8 @@ export interface Settings {
   rules?: Partial<import('../lib/rules').Rules>;
   /** Maladies déclarées (mode maladie) */
   illnesses?: Illness[];
+  /** Module Renfo : lieu choisi et niveau de chaque séance (gardés sur ce téléphone) */
+  renfo?: { lieu?: string; niveaux?: Record<string, number> };
 }
 
 /** Maladie déclarée : le plan passe en repos, puis en reprise progressive. */

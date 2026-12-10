@@ -1,0 +1,11 @@
+[
+  { "id": "aucun", "nom": "Poids du corps" },
+  { "id": "presse", "nom": "Presse à cuisses" },
+  { "id": "leg-extension", "nom": "Leg extension" },
+  { "id": "elastique", "nom": "Élastique / mini-band" },
+  { "id": "halteres", "nom": "Haltères" },
+  { "id": "kettlebell", "nom": "Kettlebell" },
+  { "id": "marche", "nom": "Marche" },
+  { "id": "banc", "nom": "Banc" },
+  { "id": "pente", "nom": "Pente" }
+]
