@@ -84,8 +84,8 @@ export function RaceEditSheet(props: { race?: Race; onClose: () => void; onSaved
 
   return (
     <Sheet title={r ? 'Modifier la course' : 'Nouvelle course'} onClose={props.onClose}>
-      <input className="text-input" placeholder="Nom (ex. Chianti by UTMB)" aria-label="Nom de la course" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
-      <input className="text-input" placeholder="Nom court (ex. Chianti)" aria-label="Nom court" value={f.shortName} onChange={(e) => setF({ ...f, shortName: e.target.value })} />
+      <input className="text-input" placeholder="Nom (ex. Trail des Crêtes)" aria-label="Nom de la course" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
+      <input className="text-input" placeholder="Nom court (ex. Crêtes)" aria-label="Nom court" value={f.shortName} onChange={(e) => setF({ ...f, shortName: e.target.value })} />
       <label className="time-box">
         <span className="small muted">Date</span>
         <input type="date" className="date-input" value={f.date} onChange={(e) => e.target.value && setF({ ...f, date: e.target.value })} />

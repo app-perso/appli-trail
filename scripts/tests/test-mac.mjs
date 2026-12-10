@@ -35,13 +35,18 @@ const test = async (nom, f) => {
 const secrets = () => JSON.parse(readFileSync(env.APPLI_TRAIL_SECRETS, 'utf8'));
 const coffre = () => Coffre.ouvrir({ depot: 'app-perso/appli-trail-data', jeton: 'jeton-factice', api: gh.url }, secrets()['mot-de-passe']);
 
-await test('init-donnees : jeton, mot de passe, plan envoyé chiffré', async () => {
+await test('init-donnees : jeton, mot de passe, données de départ et plan envoyés chiffrés', async () => {
+  const initial = join(dossier, 'appli-trail-donnees-initiales.json');
+  writeFileSync(initial, JSON.stringify({ format: 'appli-trail-donnees-initiales', fichiers: { 'profil/profil.json.enc': { format: 'appli-trail-profil', version: 'factice', villes: ['Ville factice'] } } }));
   const r = await npm('init-donnees', '--sans-qr');
   assert.equal(r.code, 0, r.sortie);
   assert.match(r.sortie, /Plan envoyé/);
   assert.ok(gh.fichiers.has('cle.json') && gh.fichiers.has('plan/plan.json.enc'));
   assert.ok(!gh.fichiers.get('plan/plan.json.enc').texte.includes('factice'), 'plan chiffré');
   assert.match(secrets()['mot-de-passe'], /^[\w-]{32}$/);
+  assert.ok(!existsSync(initial), 'fichier de départ effacé du Mac après envoi');
+  assert.ok(!gh.fichiers.get('profil/profil.json.enc').texte.includes('Ville factice'), 'profil chiffré');
+  assert.deepEqual((await (await coffre()).lire('profil/profil.json.enc')).villes, ['Ville factice']);
   const plan = await (await coffre()).lire('plan/plan.json.enc');
   assert.equal(plan.semaines.length, 2);
   const renfo = plan.semaines[0].seances.find((s) => s.type === 'renfo' && s.renfo.fiche === 'Renfo salle factice');
