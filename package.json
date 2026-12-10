@@ -9,7 +9,8 @@
     "prebuild": "node scripts/copy-tesseract.mjs && npm run verifier-renfo",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "verifier-renfo": "node --no-warnings --experimental-strip-types scripts/verifier-renfo.mjs"
+    "verifier-renfo": "node --no-warnings --experimental-strip-types scripts/verifier-renfo.mjs",
+    "test-prive": "node --no-warnings --experimental-strip-types scripts/tests/test-prive.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.7",
