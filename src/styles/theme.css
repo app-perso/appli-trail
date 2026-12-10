@@ -2619,3 +2619,280 @@ button.row:disabled {
   font-weight: 800;
   font-size: 19px;
 }
+
+/* Bande de la semaine */
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  padding: 10px 6px;
+  border-radius: 18px;
+  background: var(--card);
+}
+.ws-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  color: var(--ink);
+  min-height: 56px;
+  -webkit-tap-highlight-color: transparent;
+}
+.ws-lettre {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.ws-jour {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-title);
+  font-stretch: 110%;
+  font-weight: 700;
+  font-size: 15px;
+}
+.ws-jour.auj {
+  background: var(--ink);
+  color: var(--bg);
+}
+.ws-marque {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2.5px solid var(--c, var(--line-off));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.ws-marque.fait {
+  background: var(--c);
+}
+.ws-marque.saute {
+  border-style: dashed;
+  opacity: 0.6;
+}
+.ws-marque.vide {
+  border: 0;
+  width: 4px;
+  height: 4px;
+  margin: 6px 0;
+  background: var(--line-off);
+}
+
+/* Séance du jour en grand */
+.hero-seance {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 18px 14px;
+  border-radius: 22px;
+  background: var(--nature);
+  color: #fff;
+}
+.hero-seance.squelette {
+  min-height: 240px;
+  background: var(--fill);
+}
+.hero-seance > * {
+  position: relative;
+}
+.hs-haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.hs-quand {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.9;
+}
+.hs-nature {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  white-space: nowrap;
+}
+.hs-titre {
+  font-family: var(--font-title);
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: 25px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-decoration: none;
+}
+.hs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hs-chips span {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.16);
+}
+.hs-bouton {
+  margin-top: 4px;
+  min-height: 50px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--nature);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
+}
+.hs-bouton:active {
+  transform: scale(0.98);
+}
+.hs-liens {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+}
+.hs-liens a,
+.hs-liens button {
+  border: 0;
+  background: none;
+  color: #fff;
+  opacity: 0.92;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 6px 2px;
+  text-decoration: none;
+}
+.repos-du-jour {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 6px;
+}
+
+/* Jauge des zones Z1-Z5 */
+.jauge-zones {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+.jauge-zones span {
+  position: relative;
+  width: 30px;
+  border-radius: 4px;
+  background: var(--track);
+}
+.jauge-zones span.on {
+  background: var(--accent);
+}
+.jauge-zones i {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 600;
+  margin-top: 2px;
+  color: var(--muted);
+}
+.jauge-zones.clair span {
+  background: rgba(255, 255, 255, 0.25);
+}
+.jauge-zones.clair span.on {
+  background: #fff;
+}
+.jauge-zones.clair i {
+  color: rgba(255, 255, 255, 0.85);
+}
+.jauge-zones {
+  margin-bottom: 14px;
+}
+
+/* Compte à rebours de course */
+.course-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  padding: 16px 18px 0;
+  border-radius: 22px;
+  background: #24405e;
+  color: #fff;
+  text-decoration: none;
+}
+:root[data-theme='nuit'] .course-card {
+  background: #1d3349;
+}
+.cc-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cc-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+.cc-nom {
+  font-family: var(--font-title);
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: 21px;
+  line-height: 1.15;
+}
+.cc-info {
+  font-size: 13px;
+  opacity: 0.85;
+}
+.cc-j {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1;
+}
+.cc-j b {
+  font-family: var(--font-title);
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: 44px;
+}
+.cc-j span {
+  font-size: 13px;
+  opacity: 0.85;
+}
+.cc-montagnes {
+  grid-column: 1 / -1;
+  color: #9fc3e6;
+  margin: 2px -18px 0;
+  width: calc(100% + 36px) !important;
+}
+.cc-prepa {
+  position: absolute;
+  left: 18px;
+  bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
