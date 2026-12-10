@@ -33,7 +33,7 @@ export function RaceEditSheet(props: { race?: Race; onClose: () => void; onSaved
     const dPlus = parseDecimal(f.dPlus);
     if (!f.name.trim()) return setError('Donne un nom à la course.');
     if (!km || dPlus === undefined) return setError('Distance et D+ sont nécessaires (pour le km-effort).');
-    if (f.result.trim() && hmToMin(f.result) === undefined) return setError('Temps réalisé au format h:mm, ex. 7:13.');
+    if (f.result.trim() && hmToMin(f.result) === undefined) return setError('Temps réalisé au format h:mm, ex. 5:30.');
     if (f.goal.trim() && hmToMin(f.goal) === undefined) return setError('Objectif au format h:mm, ex. 9:30.');
     const id = r?.id ?? newId();
     const data: Race = {

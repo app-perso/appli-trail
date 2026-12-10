@@ -10,7 +10,7 @@
   ],
   "unilateral": true,
   "lieux": {
-    "edhec": {
+    "salle": {
       "materiel": [
         "presse"
       ],
@@ -18,11 +18,11 @@
     }
   },
   "equivalences": {
-    "nice": {
+    "maison": {
       "exercice": "squat-bulgare",
       "note": "Au poids du corps, tempo lent (3 s à la descente), ou avec un mini-band autour des cuisses."
     },
-    "saint-cloud": {
+    "maison-equipee": {
       "exercice": "squat-bulgare",
       "note": "Avec haltères tenus le long du corps, ou une kettlebell contre la poitrine."
     },

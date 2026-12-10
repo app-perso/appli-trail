@@ -9,7 +9,7 @@
   ],
   "unilateral": true,
   "lieux": {
-    "edhec": {
+    "salle": {
       "materiel": [
         "leg-extension"
       ],
@@ -17,11 +17,11 @@
     }
   },
   "equivalences": {
-    "nice": {
+    "maison": {
       "exercice": "step-down",
       "note": "Sur la dernière marche d'un escalier, descente lente en 4 à 5 secondes."
     },
-    "saint-cloud": {
+    "maison-equipee": {
       "exercice": "step-down",
       "note": "Sur une marche d'escalier, avec un haltère tenu contre la poitrine si besoin."
     },

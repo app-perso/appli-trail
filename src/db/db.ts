@@ -2,7 +2,6 @@
 import Dexie, { type EntityTable } from 'dexie';
 import type { PriveEnvoi, PriveEnregistrement } from '../lib/prive/types';
 import type { Activity, CheckIn, CoachDecision, JournalEntry, PlannedSession, PlanVersion, Race, Route, Settings, Sleep, Track } from './types';
-import { seedRaces, seedRoutes } from './seed';
 import { karvonenZones } from '../lib/calc';
 
 export const db = new Dexie('appli-trail') as Dexie & {
@@ -52,18 +51,12 @@ db.version(5).stores({
 
 export const DEFAULT_SETTINGS: Settings = {
   id: 'main',
-  hrRest: 65,
-  hrMax: 198,
-  zones: karvonenZones(65, 198),
+  hrRest: 60,
+  hrMax: 190,
+  zones: karvonenZones(60, 190),
   theme: 'auto',
 };
 
-// Au tout premier lancement : on remplit les courses, les parcours et les réglages par défaut.
-db.on('populate', async (tx) => {
-  await tx.table('races').bulkAdd(seedRaces());
-  await tx.table('routes').bulkAdd(seedRoutes());
-  await tx.table('settings').add(DEFAULT_SETTINGS);
-});
 
 export async function getSettings(): Promise<Settings> {
   return (await db.settings.get('main')) ?? DEFAULT_SETTINGS;

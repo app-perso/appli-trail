@@ -1,30 +1,43 @@
 [
   {
-    "id": "edhec",
-    "nom": "Salle EDHEC",
+    "id": "salle",
+    "nom": "Salle de sport",
     "court": "Salle",
     "description": "Salle de sport : presse à cuisses et leg extension, pas d'haltères.",
-    "materiel": ["presse", "leg-extension"]
+    "materiel": [
+      "presse",
+      "leg-extension"
+    ]
   },
   {
-    "id": "nice",
-    "nom": "Maison Nice",
-    "court": "Nice",
+    "id": "maison",
+    "nom": "Maison (élastiques)",
+    "court": "Maison",
     "description": "À la maison : élastiques et mini-bands uniquement.",
-    "materiel": ["elastique"]
+    "materiel": [
+      "elastique"
+    ]
   },
   {
-    "id": "saint-cloud",
-    "nom": "Maison Saint-Cloud",
-    "court": "St-Cloud",
+    "id": "maison-equipee",
+    "nom": "Maison équipée",
+    "court": "Maison +",
     "description": "À la maison : élastiques et mini-bands, haltères ou kettlebell.",
-    "materiel": ["elastique", "halteres", "kettlebell"]
+    "materiel": [
+      "elastique",
+      "halteres",
+      "kettlebell"
+    ]
   },
   {
     "id": "dehors",
     "nom": "Dehors",
     "court": "Dehors",
     "description": "Sur les sentiers : une pente, une marche ou un banc.",
-    "materiel": ["pente", "marche", "banc"]
+    "materiel": [
+      "pente",
+      "marche",
+      "banc"
+    ]
   }
 ]

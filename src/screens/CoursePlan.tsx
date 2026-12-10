@@ -19,6 +19,7 @@ import { Sheet } from "../components/Controls";
 import { IconBack, IconPlus, IconUpload } from "../components/Icons";
 import { GpxMap } from "../components/GpxMap";
 import { ElevationProfile } from "../components/ElevationProfile";
+import { useProfilPrive } from "../lib/prive/profilLocal";
 
 const longDay = (iso: string) => {
   const s = new Date(iso + "T12:00").toLocaleDateString("fr-FR", {
@@ -37,6 +38,7 @@ export function CoursePlan({ raceId }: { raceId: string }) {
     null,
   );
   const [cursorKm, setCursorKm] = useState<number | null>(null);
+  const profil = useProfilPrive();
 
   const track = useMemo<Track | null>(() => {
     if (!race?.gpx) return null;
@@ -428,23 +430,23 @@ export function CoursePlan({ raceId }: { raceId: string }) {
         />
       ))}
 
-      <div
-        className="card"
-        style={{
-          background: "var(--nav-on)",
-          color: "var(--nav-on-ink)",
-          gap: 4,
-        }}
-      >
-        <span className="eyebrow" style={{ color: "#7d7aff" }}>
-          Ravito testé
-        </span>
-        <span style={{ fontSize: 13, lineHeight: 1.45, opacity: 0.9 }}>
-          Iso 34 g / dose · compote Decathlon 22-28 g · gel coca caféiné 24 g.
-          Toutes les 20-30 min, 60-80 g/h. À éviter : barre Overstims
-          citron-gingembre. Nausée : eau plate et ralentir 10 min.
-        </span>
-      </div>
+      {profil?.nutrition && (
+        <div
+          className="card"
+          style={{
+            background: "var(--nav-on)",
+            color: "var(--nav-on-ink)",
+            gap: 4,
+          }}
+        >
+          <span className="eyebrow" style={{ color: "#7d7aff" }}>
+            Ravito testé
+          </span>
+          <span style={{ fontSize: 13, lineHeight: 1.45, opacity: 0.9 }}>
+            {profil.nutrition}
+          </span>
+        </div>
+      )}
 
       {aidEdit && (
         <AidSheet race={race} aid={aidEdit} onClose={() => setAidEdit(null)} />

@@ -10,19 +10,19 @@
     "épaules"
   ],
   "lieux": {
-    "edhec": {
+    "salle": {
       "materiel": [
         "aucun"
       ],
       "note": "Sur un tapis."
     },
-    "nice": {
+    "maison": {
       "materiel": [
         "aucun"
       ],
       "note": "Sur un tapis ou une serviette."
     },
-    "saint-cloud": {
+    "maison-equipee": {
       "materiel": [
         "aucun"
       ],

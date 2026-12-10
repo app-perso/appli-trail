@@ -5,7 +5,7 @@ Appli personnelle de suivi d'entraînement trail (PWA, 100 % gratuite).
 👉 **Appli en ligne : https://app-perso.github.io/appli-trail/**
 
 - `CAHIER_DES_CHARGES.md` : tout ce que l'appli doit faire. **Claude Code : lis-le en entier avant de commencer.**
-- `maquettes/` : maquettes visuelles validées (direction « Doux & premium », police Archivo). Ce sont des références de design, pas du code à réutiliser.
+- Les maquettes visuelles d’origine contenaient des données personnelles : elles sont rangées, chiffrées, dans le dépôt privé (`archives/`).
 - `src/` : le code de l'appli (React + TypeScript).
 - `.github/workflows/deploy.yml` : publie l'appli automatiquement sur GitHub Pages à chaque envoi sur `main`.
 
@@ -17,7 +17,7 @@ Appli personnelle de suivi d'entraînement trail (PWA, 100 % gratuite).
 - [x] Étape 4 — Plan & Excel (import de l'historique v18, écran Plan, export pour l'analyse)
 - [x] Étape 5 — Analyse (Charge & alertes, Progression et couloir, anneaux de la semaine, feu du jour)
 - [x] Étape 6 — Courses (profil de saison, Mes courses, plan de course GPX) + navigation par balayage
-- [x] Étape 7 — Parcours et finitions (parcours Nice / Saint-Cloud, curseurs du sommeil, finitions)
+- [x] Étape 7 — Parcours et finitions (parcours, curseurs du sommeil, finitions)
 
 ## Ajouts après les 7 étapes
 
@@ -26,7 +26,7 @@ Appli personnelle de suivi d'entraînement trail (PWA, 100 % gratuite).
 - Coach : propositions d'adaptation du plan (règles de prudence) + résumé à discuter avec Claude
 - Import des séances Suunto (.fit) et de l'historique `suunto_resume.json`
 - Plan piloté par fichier JSON (voir **[PLAN_FORMAT.md](PLAN_FORMAT.md)**), règles d'alerte paramétrables, journal du coach, historique des versions
-- Courses : fiches parcours + calendrier appliqué automatiquement (voir **[COURSES_FORMAT.md](COURSES_FORMAT.md)**)
+- Courses : fiches parcours publiques + calendrier personnel reçu chiffré du dépôt privé (voir **[COURSES_FORMAT.md](COURSES_FORMAT.md)**)
 - Module **Renfo** : exercices et séances décrits dans des fichiers JSON, animations, mode guidé (voir [Module Renfo](#module-renfo))
 
 ## Pour un développeur
@@ -60,7 +60,7 @@ src/data/renfo/
 `lieux.json` : une liste de lieux. Le **poids du corps (`aucun`) est toujours disponible**, il n'est pas à lister.
 
 ```json
-{ "id": "saint-cloud", "nom": "Maison Saint-Cloud", "court": "St-Cloud",
+{ "id": "maison-equipee", "nom": "Maison équipée", "court": "Maison +",
   "description": "À la maison : élastiques et mini-bands, haltères ou kettlebell.",
   "materiel": ["elastique", "halteres", "kettlebell"] }
 ```
@@ -91,7 +91,7 @@ Les **ids** sont en minuscules, chiffres et tirets (`mollets-chevilles`). Pour a
 
 ```json
 "lieux": {
-  "edhec":  { "materiel": ["presse"], "note": "Règle le siège pour ne pas dépasser 90° de flexion." },
+  "salle":  { "materiel": ["presse"], "note": "Règle le siège pour ne pas dépasser 90° de flexion." },
   "dehors": { "materiel": ["marche"] }
 }
 ```
@@ -100,8 +100,8 @@ Les **ids** sont en minuscules, chiffres et tirets (`mollets-chevilles`). Pour a
 
 ```json
 "equivalences": {
-  "nice":        { "exercice": "squat-bulgare", "note": "Au poids du corps, tempo lent, ou mini-band autour des cuisses." },
-  "saint-cloud": { "exercice": "squat-bulgare", "note": "Avec haltères ou kettlebell." }
+  "maison":         { "exercice": "squat-bulgare", "note": "Au poids du corps, tempo lent, ou mini-band autour des cuisses." },
+  "maison-equipee": { "exercice": "squat-bulgare", "note": "Avec haltères ou kettlebell." }
 }
 ```
 

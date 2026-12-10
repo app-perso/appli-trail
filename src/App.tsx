@@ -1,8 +1,9 @@
 import { lazy, Suspense, useEffect } from 'react';
 import './lib/prive/envois';
 import './lib/prive/plan';
+import './lib/prive/profil';
 import { synchroniser } from './lib/prive/appli';
-import { synchroniserCalendrier } from './lib/courses/calendrier';
+import { chargerProfilLocal } from './lib/prive/profilLocal';
 import { db, getSettings } from './db/db';
 import { useLive } from './lib/useLive';
 import { useRoute, type RouteName } from './lib/router';
@@ -65,8 +66,8 @@ export function App() {
   useEffect(() => {
     // Demande à l'iPhone de ne pas effacer les données de l'appli pour libérer de la place
     void navigator.storage?.persist?.();
-    // Met les courses à jour avec le calendrier livré dans l'appli
-    void synchroniserCalendrier();
+    // Noms personnels déjà reçus du dépôt privé (lieux de renfo)
+    void chargerProfilLocal();
     // Synchro chiffrée avec le dépôt privé : à l'ouverture, au retour du réseau et au retour dans l'appli
     void synchroniser();
     const visible = () => document.visibilityState === 'visible' && void synchroniser();

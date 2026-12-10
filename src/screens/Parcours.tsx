@@ -15,6 +15,7 @@ import { RouteMap } from '../components/RouteMap';
 import { GpxMap } from '../components/GpxMap';
 import { ElevationProfile } from '../components/ElevationProfile';
 import { IconPlus } from '../components/Icons';
+import { useProfilPrive, villesDe } from '../lib/prive/profilLocal';
 
 export const TAG_BG: Record<RouteTag, string> = {
   'WE choc': '#e8590c',
@@ -23,7 +24,6 @@ export const TAG_BG: Record<RouteTag, string> = {
   Qualité: '#5856d6',
 };
 const TAGS: RouteTag[] = ['WE choc', 'Plaisir', 'Repérage', 'Qualité'];
-const BASE_LOCATIONS = ['Nice', 'Saint-Cloud'];
 
 export function Parcours() {
   const today = todayISO();
@@ -35,6 +35,7 @@ export function Parcours() {
   const [selId, setSelId] = useState<string | null>(null);
   const [editing, setEditing] = useState<Route | 'new' | null>(null);
   const [cursorKm, setCursorKm] = useState<number | null>(null);
+  const villes = villesDe(useProfilPrive());
 
   // Ta vitesse habituelle à l'entraînement, en km-effort/h (médiane de tes sorties à pied)
   const keh = useMemo(() => {
@@ -46,8 +47,8 @@ export function Parcours() {
   }, [data?.acts]);
 
   if (!data) return <main className="screen" />;
-  const locations = [...new Set([...BASE_LOCATIONS, ...data.routes.map((r) => r.location)])];
-  const current = loc ?? (data.checkIn?.location && locations.includes(data.checkIn.location) ? data.checkIn.location : 'Nice');
+  const locations = [...new Set([...villes, ...data.routes.map((r) => r.location)])];
+  const current = loc ?? (data.checkIn?.location && locations.includes(data.checkIn.location) ? data.checkIn.location : locations[0]);
   const routes = data.routes.filter((r) => r.location === current).sort((a, b) => a.distanceKm - b.distanceKm);
   const sel = routes.find((r) => r.id === selId) ?? routes[0];
   const avail = data.checkIn?.availableMin;
@@ -179,14 +180,14 @@ export function Parcours() {
         Durées estimées avec ta vitesse habituelle à l'entraînement ({formatNumber(keh, 1)} km-effort/h).
       </span>
 
-      {editing && <RouteEditSheet route={editing === 'new' ? undefined : editing} defaultLocation={current} onClose={() => setEditing(null)} onSaved={(id, l) => (setLoc(l), setSelId(id))} />}
+      {editing && <RouteEditSheet route={editing === 'new' ? undefined : editing} defaultLocation={current} villes={villes} onClose={() => setEditing(null)} onSaved={(id, l) => (setLoc(l), setSelId(id))} />}
     </main>
   );
 }
 
 const str = (n: number | undefined) => (n === undefined ? '' : String(n).replace('.', ','));
 
-function RouteEditSheet(props: { route?: Route; defaultLocation: string; onClose: () => void; onSaved: (id: string, location: string) => void }) {
+function RouteEditSheet(props: { route?: Route; defaultLocation: string; villes: string[]; onClose: () => void; onSaved: (id: string, location: string) => void }) {
   const r = props.route;
   const [f, setF] = useState({
     name: r?.name ?? '',
@@ -201,7 +202,7 @@ function RouteEditSheet(props: { route?: Route; defaultLocation: string; onClose
   const [err, setErr] = useState('');
   const [confirm, setConfirm] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
-  const other = !BASE_LOCATIONS.includes(f.location);
+  const other = !props.villes.includes(f.location);
 
   async function onGpx(file?: File) {
     if (!file) return;
@@ -262,14 +263,14 @@ function RouteEditSheet(props: { route?: Route; defaultLocation: string; onClose
 
   return (
     <Sheet title={r ? 'Modifier le parcours' : 'Nouveau parcours'} onClose={props.onClose}>
-      <input className="text-input" placeholder="Nom (ex. Boucle de Menton)" aria-label="Nom du parcours" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
+      <input className="text-input" placeholder="Nom (ex. Boucle des crêtes)" aria-label="Nom du parcours" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
       <Choice
         label="Lieu"
         value={other ? 'Autre' : f.location}
-        options={[...BASE_LOCATIONS, 'Autre'].map((l) => ({ value: l, label: l }))}
+        options={[...props.villes, 'Autre'].map((l) => ({ value: l, label: l }))}
         onChange={(l) => setF({ ...f, location: l === 'Autre' ? '' : l })}
       />
-      {other && <input className="text-input" placeholder="Lieu (ex. Lausanne)" aria-label="Autre lieu" value={f.location} onChange={(e) => setF({ ...f, location: e.target.value })} />}
+      {other && <input className="text-input" placeholder="Lieu (ex. Annecy)" aria-label="Autre lieu" value={f.location} onChange={(e) => setF({ ...f, location: e.target.value })} />}
       <div className="choice-wrap choice-tags">
         <Choice label="Étiquette" value={f.tag} options={TAGS.map((t) => ({ value: t, label: t }))} onChange={(tag) => setF({ ...f, tag })} />
       </div>
@@ -277,7 +278,7 @@ function RouteEditSheet(props: { route?: Route; defaultLocation: string; onClose
         <NumField label="Distance" unit="km" decimal value={f.km} onChange={(km) => setF({ ...f, km })} />
         <NumField label="D+" unit="m" value={f.dPlus} onChange={(dPlus) => setF({ ...f, dPlus })} />
       </div>
-      <input className="text-input" placeholder="Accès (ex. TER Èze, bus 602)" aria-label="Accès" value={f.access} onChange={(e) => setF({ ...f, access: e.target.value })} />
+      <input className="text-input" placeholder="Accès (ex. train, bus)" aria-label="Accès" value={f.access} onChange={(e) => setF({ ...f, access: e.target.value })} />
       <textarea className="textarea" placeholder="Note (ex. Ta boucle étalon, record 1h44)" aria-label="Note" value={f.note} onChange={(e) => setF({ ...f, note: e.target.value })} />
       <button className="btn btn-secondary btn-small" type="button" onClick={() => fileRef.current?.click()}>
         {f.gpx ? 'Remplacer le tracé GPX' : 'Ajouter un tracé GPX (carte + profil)'}

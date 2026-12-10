@@ -137,17 +137,17 @@ Après l'import, chaque séance reste **modifiable à la main** dans l'appli (d�
 ```json
 {
   "format": "appli-trail-plan",
-  "version": "2026-12 v1",
-  "date": "2026-11-30",
-  "resume": "Après le Trail du Soleil Levens, deux semaines de récupération active puis reprise progressive du volume vers Chianti. Priorité : genou gauche (pas de descentes rapides avant mi-décembre) et sommeil.",
+  "version": "2027-01 v1",
+  "date": "2027-01-04",
+  "resume": "Après un trail long, deux semaines de récupération active puis reprise progressive du volume vers la prochaine course. Priorités : descentes prudentes au début et sommeil.",
   "semaines": [
     {
-      "debut": "2026-11-30",
+      "debut": "2027-01-04",
       "nom": "R1",
       "phase": "Récupération",
       "objectif_km": 20,
       "objectif_dplus": 300,
-      "note": "Récupérer de Levens : que du facile, aucune séance difficile.",
+      "note": "Récupérer de la course : que du facile, aucune séance difficile.",
       "seances": [
         { "jour": "mardi", "type": "velo", "titre": "Vélo très facile", "description": "45 min à plat, cadence souple, sans forcer.", "duree_min": 45, "intensite": "Z1" },
         { "jour": "jeudi", "type": "course", "titre": "Footing de déblocage", "description": "Plat strict. Stop si douleur genou ≥ 2.", "duree_min": 35, "km": 5.5, "dplus": 20, "intensite": "Z1" },
@@ -156,20 +156,20 @@ Après l'import, chaque séance reste **modifiable à la main** dans l'appli (d�
       ]
     },
     {
-      "debut": "2026-12-07",
+      "debut": "2027-01-11",
       "nom": "R2",
       "phase": "Récupération",
       "objectif_km": 28,
       "objectif_dplus": 600,
       "seances": [
-        { "jour": "lundi", "type": "renfo", "titre": "Renfo genou", "description": "Chaise 5×45'', step-downs lents, mollets, gainage.", "duree_min": 35 },
+        { "jour": "lundi", "type": "renfo", "titre": "Renfo jambes", "description": "Chaise 5×45'', step-downs lents, mollets, gainage.", "duree_min": 35 },
         { "jour": "mercredi", "type": "course", "titre": "Footing EF", "duree_min": 45, "km": 7.5, "dplus": 60, "intensite": "Z1-Z2" },
         { "jour": "vendredi", "type": "course", "titre": "Footing EF + lignes droites", "description": "45 min Z2 puis 5×20'' relâchées.", "duree_min": 50, "km": 8.5, "dplus": 60, "intensite": "Z2", "cle": true },
         { "jour": "dimanche", "type": "trail", "titre": "Trail vallonné tranquille", "description": "Montées en marche rapide, descentes au trot, FC < 155.", "duree_min": 90, "km": 12, "dplus": 450, "intensite": "Z1-Z2", "cle": true }
       ]
     },
     {
-      "debut": "2026-12-14",
+      "debut": "2027-01-18",
       "nom": "S1",
       "phase": "Construction",
       "objectif_km": 34,
@@ -182,12 +182,12 @@ Après l'import, chaque séance reste **modifiable à la main** dans l'appli (d�
       ]
     },
     {
-      "debut": "2026-12-21",
+      "debut": "2027-01-25",
       "nom": "S2",
       "phase": "Construction",
       "objectif_km": 38,
       "objectif_dplus": 1100,
-      "note": "Semaine de Noël : garder les deux séances clés, le reste est facultatif.",
+      "note": "Semaine chargée au travail : garder les deux séances clés, le reste est facultatif.",
       "seances": [
         { "jour": "mardi", "type": "course", "titre": "Footing EF", "duree_min": 50, "km": 8.5, "dplus": 80, "intensite": "Z1-Z2" },
         { "jour": "mercredi", "type": "renfo", "titre": "Renfo léger", "duree_min": 30 },
@@ -205,10 +205,10 @@ Après l'import, chaque séance reste **modifiable à la main** dans l'appli (d�
     "douleur_adapter": 2
   },
   "decisions": [
-    { "date": "2026-11-30", "texte": "Levens bouclé : descentes finales subies, quadriceps à renforcer (step-downs, chaise) avant de remonter le D−.", "categorie": "technique" },
-    { "date": "2026-11-30", "texte": "Genou gauche : pas de descente rapide avant le 14/12, puis réintroduction progressive.", "categorie": "blessure" },
-    { "date": "2026-11-30", "texte": "Nutrition validée : 70 g/h (iso + compote + gel caféiné), aucun souci gastrique sur 3 sorties longues.", "categorie": "nutrition" },
-    { "date": "2026-11-30", "texte": "Couloir plus prudent (+12 % sur 4 semaines) jusqu'à fin décembre.", "categorie": "charge" }
+    { "date": "2027-01-04", "texte": "Course bouclée : descentes finales subies, quadriceps à renforcer (step-downs, chaise) avant de remonter le D−.", "categorie": "technique" },
+    { "date": "2027-01-04", "texte": "Pas de descente rapide pendant deux semaines, puis réintroduction progressive.", "categorie": "blessure" },
+    { "date": "2027-01-04", "texte": "Nutrition : viser 60-80 g/h, à tester sur les sorties longues.", "categorie": "nutrition" },
+    { "date": "2027-01-04", "texte": "Couloir plus prudent (+12 % sur 4 semaines) jusqu'à fin décembre.", "categorie": "charge" }
   ]
 }
 ```
@@ -229,7 +229,7 @@ Le dossier copié par « 1 · Copier mon dossier et ouvrir Claude » contient d�
     { "action": "modifier", "date": "2026-11-14", "seance": "Hamster", "km": 9, "dplus": 250, "duree_min": 60, "intensite": "Z2" },
     { "action": "deplacer", "date": "2026-11-15", "vers": "2026-11-16" },
     { "action": "supprimer", "date": "2026-11-18", "seance": "Sortie vallonnée" },
-    { "action": "ajouter", "date": "2026-11-17", "type": "renfo", "titre": "Renfo genou", "duree_min": 25 }
+    { "action": "ajouter", "date": "2026-11-17", "type": "renfo", "titre": "Renfo jambes", "duree_min": 25 }
   ],
   "enseignements": [
     { "texte": "Mon genou supporte mal 2 jours de descente d'affilée.", "categorie": "blessure" }

@@ -89,7 +89,7 @@ const CHECKIN_COLS: Column[] = [
   { key: 'moral_0_10', description: 'Moral au réveil, 0 à 10. Vide pour l’historique importé.' },
   { key: 'douleurs', description: 'Douleurs au réveil : « zone:score » séparés par « ; » (score 0-10).' },
   { key: 'douleur_max_0_10', description: 'Score de douleur le plus élevé au réveil (0-10).' },
-  { key: 'lieu', description: 'Lieu du jour (Nice, Saint-Cloud…).' },
+  { key: 'lieu', description: 'Lieu du jour (lieux de vie du profil privé).' },
   { key: 'temps_dispo_min', description: 'Temps disponible pour s’entraîner ce jour-là, en minutes (180 = 3 h ou plus).' },
   { key: 'source', description: 'appli ou excel-v18.' },
 ];
@@ -360,7 +360,7 @@ function buildReadme(tables: Table[]) {
     rule('Sommeil', 'Durée = lever − coucher (passage de minuit géré). Coucher visé : 23h.'),
     rule('Règles douleur genou / cheville', '0-2 et disparue le lendemain → on suit le plan. 3-4, encore là au réveil ou gêne en descente → séance suivante sans dénivelé ou vélo, pas de hausse de volume. ≥ 5, gonflement ou boiterie → arrêt de la course, avis kiné / médecin.'),
     rule('Alertes', 'Descente : D− cumulé sur 2 jours > 2 000 m, ou D− de la semaine > 1,3 × moyenne des 4 semaines précédentes. Forme : forme ≤ 2/10 deux matins de suite, ou qualité de sommeil ≤ 2/5 trois nuits sur 7.'),
-    rule('Nutrition', 'Cible 60-80 g de glucides par heure. Produits validés : iso 34 g/dose, compote Decathlon 22-28 g, gel coca caféiné 24 g. À éviter : barre Overstims citron-gingembre.'),
+    rule('Nutrition', 'Cible 60-80 g de glucides par heure, toutes les 20-30 min. Les produits testés sont dans le profil privé.'),
     ...tables.flatMap((t) => [
       { section: t.name, item: '(onglet)', description: t.description },
       ...t.columns.map((c) => ({ section: t.name, item: c.key, description: c.description })),

@@ -15,19 +15,19 @@
       ],
       "note": "Sur le bord d'une marche ou d'un rebord stable, talons dans le vide. Appuie une main sur un mur ou une rambarde."
     },
-    "nice": {
+    "maison": {
       "materiel": [
         "aucun"
       ],
       "note": "Sur la dernière marche d'un escalier. À plat au sol, l'amplitude est réduite : ralentis la descente."
     },
-    "saint-cloud": {
+    "maison-equipee": {
       "materiel": [
         "aucun"
       ],
       "note": "Sur la dernière marche d'un escalier ; tiens un haltère ou une kettlebell dans la main du côté travaillé pour charger."
     },
-    "edhec": {
+    "salle": {
       "materiel": [
         "aucun"
       ],

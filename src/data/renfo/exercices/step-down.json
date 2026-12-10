@@ -16,13 +16,13 @@
       ],
       "note": "Marche d'escalier, banc bas ou rocher de 15 à 20 cm."
     },
-    "nice": {
+    "maison": {
       "materiel": [
         "aucun"
       ],
       "note": "Dernière marche d'un escalier ou step de 10 à 15 cm."
     },
-    "saint-cloud": {
+    "maison-equipee": {
       "materiel": [
         "aucun"
       ],
@@ -30,7 +30,7 @@
     }
   },
   "equivalences": {
-    "edhec": {
+    "salle": {
       "exercice": "leg-extension-excentrique",
       "note": "Même travail excentrique du quadriceps : descente lente sur une jambe, charge légère."
     }

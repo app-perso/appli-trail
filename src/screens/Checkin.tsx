@@ -10,6 +10,7 @@ import { haptic } from '../lib/theme';
 import { Segmented, Slider } from '../components/Controls';
 import { Choice } from '../components/Choice';
 import { PainPicker } from '../components/PainPicker';
+import { useProfilPrive, villesDe } from '../lib/prive/profilLocal';
 
 const TARGET_BED = '23:00';
 const QUALITY_WORDS = ['', 'Très mauvaise', 'Mauvaise', 'Moyenne', 'Bonne', 'Excellente'];
@@ -29,6 +30,7 @@ export function Checkin() {
   const today = todayISO();
   const [draft, setDraft] = useState<Draft | null>(null);
   const [existing, setExisting] = useState(false);
+  const villes = villesDe(useProfilPrive());
 
   // Charge le check-in du jour s'il existe, sinon reprend les habitudes du dernier
   useEffect(() => {
@@ -43,7 +45,7 @@ export function Checkin() {
           moral: mine.moral ?? 5,
           sleepQuality: mine.sleepQuality ?? 3,
           forme: mine.forme ?? 5,
-          location: mine.location || 'Nice',
+          location: mine.location || '',
         });
         return;
       }
@@ -56,7 +58,7 @@ export function Checkin() {
         moral: 5,
         // Les douleurs d'hier sont reproposées pour les réévaluer
         pains: last?.pains.filter((p) => p.score > 0) ?? [],
-        location: last?.location || 'Nice',
+        location: last?.location || '',
         availableMin: undefined,
       });
     })();
@@ -67,7 +69,7 @@ export function Checkin() {
 
   async function save() {
     if (!draft) return;
-    const record: CheckIn = { ...draft, id: draft.id ?? newId(), date: today, source: 'appli' };
+    const record: CheckIn = { ...draft, location: draft.location || villes[0], id: draft.id ?? newId(), date: today, source: 'appli' };
     await db.checkIns.put(record);
     haptic(20);
     toast(existing ? 'Check-in modifié ✓' : 'Check-in enregistré ✓');
@@ -119,11 +121,8 @@ export function Checkin() {
       <section className="card" aria-label="Lieu et temps disponible">
         <Segmented
           label="Où es-tu aujourd'hui ?"
-          value={draft.location}
-          options={[
-            { value: 'Nice', label: 'Nice' },
-            { value: 'Saint-Cloud', label: 'Saint-Cloud' },
-          ]}
+          value={draft.location || villes[0]}
+          options={[...new Set([...villes, ...(draft.location ? [draft.location] : [])])].map((v) => ({ value: v, label: v }))}
           onChange={(location) => set({ location })}
         />
         <span style={{ fontSize: 14 }}>Temps dispo pour courir</span>

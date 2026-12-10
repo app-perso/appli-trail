@@ -10,19 +10,19 @@
   ],
   "unilateral": true,
   "lieux": {
-    "edhec": {
+    "salle": {
       "materiel": [
         "aucun"
       ],
       "note": "Sur un tapis."
     },
-    "nice": {
+    "maison": {
       "materiel": [
         "aucun"
       ],
       "note": "Sur un tapis ou une serviette ; mini-band autour des chevilles pour durcir."
     },
-    "saint-cloud": {
+    "maison-equipee": {
       "materiel": [
         "aucun"
       ],

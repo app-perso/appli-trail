@@ -4,7 +4,7 @@ Mission du 10/12/2026 (synchronisation chiffrée ordi ↔ appli, courses). Tu n'
 
 ## Accès et prérequis
 
-- **Dossier « Plan trail Claude » du Mac** : pas accessible depuis cette session (le Mac ne le partage pas aux sessions dans le cloud). J'ai travaillé avec les fichiers que tu as envoyés dans la conversation : le plan Excel `Plan_trail_dec-mars_2027.xlsx`, le GPX de Chianti, le PDF du matériel du Val d'Aran et les captures (Chianti et Val d'Aran). Les commandes Mac lisent et écrivent bien dans `~/Desktop/Plan trail Claude`.
+- **Dossier « Plan trail Claude » du Mac** : pas accessible depuis cette session (le Mac ne le partage pas aux sessions dans le cloud). J'ai travaillé avec les fichiers que tu as envoyés dans la conversation : ton plan Excel, le GPX de Chianti, le PDF du matériel du Val d'Aran et les captures (Chianti et Val d'Aran). Les commandes Mac lisent et écrivent bien dans `~/Desktop/Plan trail Claude`.
 - **Module Renfo** : déjà terminé et vérifié (7 étapes, testé sur iPhone simulé). Rien à reprendre.
 - **Dépôt privé `app-perso/appli-trail-data`** : je ne peux pas le créer depuis cette session (GitHub n'autorise ici que le dépôt public). Sa création est dans `A_FAIRE_PAR_MOI.md` (2 minutes sur github.com).
 - **100 % gratuit** : dépôt privé GitHub (gratuit), chiffrement intégré au navigateur et à Node (Web Crypto), aucun service payant.
@@ -60,3 +60,14 @@ Mission du 10/12/2026 (synchronisation chiffrée ordi ↔ appli, courses). Tu n'
 - **Excel** : seules les cellules « Fait ? » (Oui / Non), « Sensations » et « Rotule » des séances débriefées sont écrites ; une séance pas encore débriefée reste vide. Copie de sauvegarde `… sauvegarde <date>.xlsx` avant chaque écriture. Les formules (onglet Semaines) se recalculent à l'ouverture.
 - **Signal** du bilan (même règle que ton Excel) : ALERTE si rotule ≥ 3, sensations ≤ 2 ou sommeil ≤ 2.
 - **Tests** : `npm run test-mac` rejoue tout (init, plan, semaine, synchro complète, erreurs, changement de mot de passe) avec un Excel factice (`scripts/tests/fixtures/`) et un faux GitHub. Vérifié aussi sur une copie de ton vrai fichier : il reste lisible, graphiques compris.
+
+## Données personnelles sorties du dépôt public (étape 8)
+
+- **Profil privé** (`profil/profil.json.enc`, chiffré) : tes courses (chronos, objectifs, course principale), tes lieux de vie, les vrais noms de tes lieux de renfo, tes parcours, ta FC repos / max et ton ravito testé. L'appli l'applique à chaque nouvelle `version` du profil. Sans profil, elle affiche des valeurs génériques (« Maison » / « Ailleurs », FC 60 / 190, aucune course).
+- **Plus aucune donnée de départ dans le code** : les courses et parcours pré-remplis (`seed.ts`) et le calendrier (`calendrier.json`) sont supprimés. Ils sont dans le fichier de départ `appli-trail-donnees-initiales.json` (voir A_FAIRE_PAR_MOI.md), qui part chiffré dans le dépôt privé.
+- **Lieux de renfo** : les identifiants publics deviennent génériques (`salle`, `maison`, `maison-equipee`, `dehors`). Les vrais noms arrivent par le profil. Pour ne pas écrire les anciens identifiants dans le code, il n'y a pas de conversion automatique : le lieu choisi dans le Renfo revient une fois sur le premier lieu, il suffit de le rechoisir.
+- **Parcours** : ceux du profil ont un identifiant `profil:…` et sont remplacés à chaque nouvelle version du profil ; ceux que tu crées sur le téléphone ne sont jamais touchés. Un parcours identique déjà présent (même lieu, même nom) est remplacé sans doublon, en gardant son tracé GPX.
+- **Ravito testé** : n'apparaît dans le plan de course que s'il est dans le profil.
+- **Documents** : le cahier des charges public est nettoyé (prénom, courses, lieux, FC, produits retirés) ; l'original et les maquettes (qui contenaient des données) sont archivés chiffrés dans le dépôt privé (`archives/`) et retirés du dépôt public. Ils restent dans l'**historique** git : voir A_FAIRE_PAR_MOI.md (rien n'a été purgé).
+- **Tracé GPX de Chianti** : simplifié (un point sur deux, sans heures) et chiffré dans `courses/gpx/chianti-100k-2027.gpx.enc` ; l'appli le relie à la course.
+- **Déconnecter le téléphone** efface aussi le profil du téléphone (les courses déjà enregistrées restent dans l'historique local).

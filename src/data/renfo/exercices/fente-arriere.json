@@ -16,19 +16,19 @@
       ],
       "note": "Sur un sol stable, par exemple en bas de la pente."
     },
-    "nice": {
+    "maison": {
       "materiel": [
         "elastique"
       ],
       "note": "Au poids du corps, ou avec un mini-band autour des cuisses pour solliciter le moyen fessier."
     },
-    "saint-cloud": {
+    "maison-equipee": {
       "materiel": [
         "halteres"
       ],
       "note": "Haltères le long du corps ou une kettlebell contre la poitrine."
     },
-    "edhec": {
+    "salle": {
       "materiel": [
         "aucun"
       ],

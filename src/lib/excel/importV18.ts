@@ -1,4 +1,4 @@
-// Import de l'historique depuis le fichier Excel « Prepa_Trail_Soleil_Levens » (v18).
+// Import de l'historique depuis l'ancien fichier Excel de préparation (v18).
 // Seule la feuille « Plan » est lue (+ FC repos / max de « Zones & règles »).
 // Le fichier n'est jamais envoyé nulle part : tout se passe sur le téléphone.
 import type { Workbook, Worksheet } from 'exceljs';

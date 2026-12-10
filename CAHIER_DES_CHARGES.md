@@ -1,13 +1,13 @@
 # Appli Trail — cahier des charges
 
 > Document de référence pour Claude Code. À lire en entier avant d'écrire la moindre ligne de code.
-> Propriétaire : Timothée, traileur, **débutant complet en code et en GitHub**.
+> Propriétaire : un traileur, **débutant complet en code et en GitHub**.
 
 ---
 
 ## 0. Règles de travail pour Claude Code
 
-1. **Explique simplement.** Timothée ne sait pas coder. À chaque étape, dis en 2-3 phrases ce que tu as fait et ce qu'il doit vérifier, sans jargon (ou en l'expliquant).
+1. **Explique simplement.** Le propriétaire ne sait pas coder. À chaque étape, dis en 2-3 phrases ce que tu as fait et ce qu'il doit vérifier, sans jargon (ou en l'expliquant).
 2. **100 % gratuit.** Aucun service payant, aucune clé d'API payante, aucun abonnement. Si une fonctionnalité semble l'exiger, propose une alternative gratuite et demande avant.
 3. **Petites étapes.** Une fonctionnalité à la fois, testable sur iPhone, puis commit avec un message clair en français.
 4. **Pas de données personnelles dans le dépôt.** Le dépôt GitHub est public (hébergement gratuit). Les séances, sensations, sommeil, douleurs restent **uniquement sur l'appareil** (voir §3). Aucun fichier Excel personnel commité.
@@ -21,11 +21,7 @@
 
 Une appli personnelle de suivi d'entraînement trail, **très visuelle, esthétique et intuitive**, pour préparer la saison 2027 sans se blesser :
 
-- Chianti by UTMB (20 mars 2027, 74 km / 3 000 m D+)
-- Maxi-Race demi-tour du lac (30 mai 2027, ~56 km / ~3 300 m D+)
-- **Val d'Aran by UTMB, course TDL (7 juillet 2027, 75 km / 5 100 m D+) — objectif principal**
-
-Historique à afficher aussi : Marathon du Mont-Blanc (juin 2026, 44 km / 2 540 m, 7h13), 5 Collines de Garches (22 nov. 2026, 16,2 km / 275 m), Trail du Soleil Levens (29 nov. 2026, 61,7 km / 3 870 m).
+- les courses de la saison (dates, distances, objectifs) et l'historique des courses passées sont **personnels** : ils sont dans le profil chiffré du dépôt privé, pas ici.
 
 Le cœur de l'appli :
 - un **check-in du matin** (sommeil, forme, moral, douleurs, lieu, temps dispo) ;
@@ -61,7 +57,7 @@ Toutes les données vivent dans IndexedDB sur le téléphone. Pour ne rien perdr
 - **Sauvegarde** : bouton « Exporter une sauvegarde » → fichier `.json` complet (via le partage iOS / téléchargement).
 - **Restauration** : bouton « Importer une sauvegarde » → remplace ou fusionne (demander).
 - **Rappel** : bannière discrète si la dernière sauvegarde date de plus de 7 jours.
-- **Import Excel initial** : importer le fichier existant `Prepa_Trail_Soleil_Levens_v18.xlsx` (format décrit au §8) pour récupérer l'historique des séances depuis le 29/09/2026.
+- **Import Excel initial** : importer l'ancien fichier Excel (v18) (format décrit au §8) pour récupérer l'historique des séances de la saison.
 
 ### Modèle de données (Dexie)
 
@@ -76,10 +72,10 @@ Activity    { id, plannedSessionId?, date, type, durationMin, distanceKm, elevat
               pains: { zone: string, score: 0-10 }[], rpe?: 1-10, note?: string,
               nutrition?: { carbsG?: number, notes?: string } }
 CheckIn     { id, date, bedTime: 'HH:MM', wakeTime: 'HH:MM', sleepQuality: 1-5, forme: 0-10, moral: 0-10,
-              pains: { zone, score }[], location: 'Nice'|'Saint-Cloud'|string, availableMin?: number }
+              pains: { zone, score }[], location: string, availableMin?: number }
 Route       { id, location, name, tag: 'WE choc'|'Plaisir'|'Repérage'|'Qualité', distanceKm, elevationGain,
               access?, note? }
-Settings    { hrRest: 65, hrMax: 198, zones (calculées Karvonen), theme: 'auto'|'jour'|'nuit',
+Settings    { hrRest: 60, hrMax: 190 (par défaut ; les vraies valeurs viennent du profil privé), zones (calculées Karvonen), theme: 'auto'|'jour'|'nuit',
               lastBackupAt? }
 ```
 
@@ -89,7 +85,7 @@ Settings    { hrRest: 65, hrMax: 198, zones (calculées Karvonen), theme: 'auto'
 
 - **km-effort** = km + D+ / 100.
 - **Durée de sommeil** = lever − coucher (gère le passage de minuit). Coucher cible : 23h.
-- **Zones FC (Karvonen)** : FC repos 65, FC max 198 → Z1 132-145, Z2 145-158, Z3 158-171, Z4 171-185, Z5 185-198. Modifiables dans Réglages.
+- **Zones FC (Karvonen)** : calculées à partir de la FC repos et de la FC max (valeurs personnelles dans le profil privé). Modifiables dans Réglages.
 - **Volume hebdo** : semaines du lundi au dimanche ; km à pied = course + rando ; idem D+, D−, temps.
 - **Couloir de sécurité** (progression) : plafond de la semaine N = moyenne des 3 semaines précédentes × 1,15 (s'il y en a moins de 3, prendre celles disponibles). Une semaine au-dessus = barre corail + alerte.
 - **Récupération** : suggérer 1 semaine allégée (−25 à −35 %) toutes les 4 semaines.
@@ -101,16 +97,16 @@ Settings    { hrRest: 65, hrMax: 198, zones (calculées Karvonen), theme: 'auto'
   - 3-4, ou encore là au réveil, ou gêne en descente → séance suivante sans dénivelé / vélo, pas de hausse de volume.
   - ≥ 5, gonflement, boiterie → arrêt de la course, avis kiné / médecin.
 - **Feu vert du jour** (accueil) : vert / ambre / rouge à partir du check-in (sommeil, forme, douleur max) et du ratio de charge.
-- **Nutrition** : cible 60-80 g de glucides / h ; produits validés : iso 34 g/dose, compote Decathlon 22-28 g, gel coca caféiné 24 g. À éviter : barre Overstims citron-gingembre.
+- **Nutrition** : cible 60-80 g de glucides / h ; les produits testés sont personnels (profil privé).
 
-### Plan piloté par fichier (ajouté à la demande de Timothée)
+### Plan piloté par fichier (ajouté à la demande du propriétaire)
 
 - Le plan d'entraînement est chargé depuis un **fichier JSON « plan »** (Réglages → Importer un nouveau plan), généré chaque mois avec Claude. Format complet : **`PLAN_FORMAT.md`**.
 - Le fichier contient `version`, `date`, `resume`, `semaines` (objectifs km / D+, séances avec jour, type, description, km, D+, intensité, `cle`), `regles` (seuils d'alerte paramétrables, utilisés par les alertes, le feu du jour, la Progression et le coach à la place des valeurs fixes) et `decisions` (journal du coach).
 - Import : aperçu ancien → nouveau avant confirmation ; seules les semaines à venir couvertes par le fichier sont remplacées ; jamais de séance faite / sautée / débriefée ni de ressenti touchés ; décisions ajoutées au journal ; historique des versions avec retour à la version précédente.
 - Les séances restent modifiables à la main (déplacer, raccourcir, supprimer, « Je saute cette séance »). Le fichier plan personnel n'est jamais commité.
 
-### Coach : propositions d'adaptation (ajouté à la demande de Timothée)
+### Coach : propositions d'adaptation (ajouté à la demande du propriétaire)
 
 - Écran **Coach** (bandeau sur l'Accueil, Charge et Semaine dès qu'il y a une proposition) : conversation guidée. Le coach propose une adaptation à la fois (séance avant → après, raison chiffrée), réponses par boutons : « D'accord », alternative, « Pourquoi ? » (la règle), « Je garde ma séance », « Plus tard ».
 - **Sécurité** : le coach ne propose **jamais** d'augmenter la charge (seulement alléger, aplatir, remplacer par du vélo ou du repos) et ne touche jamais une séance prévue un jour de course. Toute adaptation acceptée est **annulable** (séances d'origine gardées). Une proposition refusée n'est pas reproposée.
@@ -121,7 +117,7 @@ Settings    { hrRest: 65, hrMax: 198, zones (calculées Karvonen), theme: 'auto'
 
 ## 5. Design system
 
-Référence visuelle : les maquettes dans `maquettes/` (fichiers `P_*.dc.html`, direction « Doux & premium »). Ce sont des maquettes statiques : **s'en inspirer fidèlement pour les couleurs, typos, formes et mises en page**, pas pour le code.
+Référence visuelle : les maquettes d’origine (fichiers `P_*.dc.html`, direction « Doux & premium », archivées chiffrées dans le dépôt privé). Ce sont des maquettes statiques : **s'en inspirer fidèlement pour les couleurs, typos, formes et mises en page**, pas pour le code.
 
 ### Couleurs — thème jour
 
@@ -150,14 +146,14 @@ Fond `#0E0C1F`, texte `#F3F0FF`, secondaire `#A49FC4`, cartes `rgba(255,255,255,
 - Barre de navigation **flottante en pilule** en bas (4 icônes : Objectif, Charge, Semaine, Parcours ; on passe aussi de l'une à l'autre en balayant l'écran). Le check-in n'est plus un onglet : il apparaît en haut de l'Accueil le matin tant qu'il n'est pas fait ; son évolution est dans Charge, onglet actif = pastille sombre.
 - Boutons d'action principaux : pilule pleine largeur, hauteur 56 px, dégradé corail.
 - **Curseurs** : piste 6 px arrondie, remplissage en dégradé, poignée blanche 24 px avec ombre ; valeur affichée à droite du libellé.
-- Contrôles segmentés en pilule (Nice / Saint-Cloud, km / D+ / D− / Temps).
+- Contrôles segmentés en pilule (lieux, km / D+ / D− / Temps).
 - Animations sobres (150-250 ms), retour haptique si disponible.
 
 ---
 
 ## 6. Écrans
 
-Voir les maquettes correspondantes dans `maquettes/`.
+Les maquettes d’origine sont archivées, chiffrées, dans le dépôt privé.
 
 1. **Accueil** (`P_Accueil`)
    - En haut : date de la course sélectionnée, grand nombre de **jours restants**, nom de la course, pastilles distance · D+ · km-effort. Pas de date du jour, pas de « Bonjour », pas de localisation.
@@ -176,7 +172,7 @@ Voir les maquettes correspondantes dans `maquettes/`.
    - **Débrief renfo** simplifié : fait / pas fait, durée, curseurs difficulté et plaisir, douleur.
 5. **Charge & alertes** (`P_Charge`) : ratio de charge sur jauge dégradée, tuiles km-effort / D+ / D− (avec écart à la moyenne), barres jour par jour (fait plein, prévu en pointillé, renfo en point violet), cartes d'alerte.
 6. **Progression** (`P_Progression`) : barres par semaine (vert dans le couloir, corail au-dessus, prévu en pointillé), bande du couloir de sécurité, onglets km / D+ / D− / Temps, carte d'alerte, rappels « +10 à 15 %/sem » et « 1 semaine allégée sur 4 ».
-7. **Parcours** (`P_Parcours`) : bascule Nice / Saint-Cloud, carte stylisée du parcours sélectionné, liste d'idées de sorties avec étiquette colorée (WE choc corail, Plaisir vert, Repérage / Qualité violet). Modifiable (ajout de ses propres parcours).
+7. **Parcours** (`P_Parcours`) : bascule entre les lieux de vie, carte stylisée du parcours sélectionné, liste d'idées de sorties avec étiquette colorée (WE choc corail, Plaisir vert, Repérage / Qualité violet). Modifiable (ajout de ses propres parcours).
 8. **Plan de course** (`P_Course`) : import d'un **GPX** → profil en dégradé, découpage en sections (aux ravitos saisis), pour chaque section km, D+/D−, heure de passage selon un objectif de temps, consignes, glucides ; tuiles objectif / arrivée / marge barrière.
 9. **Plan d'entraînement** (*pas de maquette : à concevoir dans le même style*) : vue semaine (lundi → dimanche) avec cartes de séances, ⭐ séance clé, glisser pour déplacer une séance, toucher pour modifier ; totaux prévus vs faits. Import / export (§8) dans Réglages.
 10. **Réglages** : FC repos / max, thème, sauvegarde / restauration, import Excel, à propos.
@@ -195,9 +191,9 @@ Voir les maquettes correspondantes dans `maquettes/`.
 
 ## 8. Import Excel (historique) et export pour l'analyse
 
-> Mis à jour pendant l'étape 4, à la demande de Timothée : l'export **ne copie pas** le format v18.
+> Mis à jour pendant l'étape 4, à la demande du propriétaire : l'export **ne copie pas** le format v18.
 
-**Import** (pour amorcer l'historique) : lecture de la feuille `Plan` du fichier `Prepa_Trail_Soleil_Levens_v18.xlsx` (une ligne par séance, en-têtes ligne 4 : Semaine, Phase, Date, Jour, Type, Clé ⭐, Séance, Durée / Distance / D+ prévus, Intensité, Consignes, Durée / Distance / D+ réalisés, FC moy / max, % zones 1-5, RPE, Douleur genou, Forme matin 1-5, Sommeil 1-5, Commentaire) et de FC repos / max dans `Zones & règles`. Colonnes reconnues d'après leur titre ; réimport sans doublon ; un check-in saisi dans l'appli n'est jamais écrasé ; données marquées `excel-v18`. Le fichier n'est **jamais** dans le dépôt.
+**Import** (pour amorcer l'historique) : lecture de la feuille `Plan` de l'ancien fichier Excel (v18) (une ligne par séance, en-têtes ligne 4 : Semaine, Phase, Date, Jour, Type, Clé ⭐, Séance, Durée / Distance / D+ prévus, Intensité, Consignes, Durée / Distance / D+ réalisés, FC moy / max, % zones 1-5, RPE, Douleur genou, Forme matin 1-5, Sommeil 1-5, Commentaire) et de FC repos / max dans `Zones & règles`. Colonnes reconnues d'après leur titre ; réimport sans doublon ; un check-in saisi dans l'appli n'est jamais écrasé ; données marquées `excel-v18`. Le fichier n'est **jamais** dans le dépôt.
 
 **Export pour l'analyse** (usage ponctuel : donner tout l'historique à une IA) — Excel `historique-trail-AAAA-MM-JJ.xlsx`, + mêmes données en CSV (un fichier par table) et JSON (un fichier) :
 
@@ -205,18 +201,15 @@ Voir les maquettes correspondantes dans `maquettes/`.
 - une ligne par élément, dates `AAAA-MM-JJ`, unités dans les en-têtes (`_km`, `_m`, `_min`, `_bpm`, `_pct`), aucune cellule fusionnée, aucune formule, pas de mise en page décorative ; cellule vide = inconnu ;
 - un onglet `Lisez-moi` qui décrit chaque colonne et les règles de calcul (km-effort, couloir, ratio de charge…).
 
-## 9. Données initiales (seed, non personnelles)
+## 9. Données initiales
 
-- Courses du §1 avec dates, distances, D+.
-- Parcours :
-  - Nice : Boucle Mont Bastide (11,5 km / 810 m, TER ou bus Zou 602 Èze), Boucle de Menton (19 km / 1 230 m), Levens ↔ Mont Férion (15 km / 700 m), Beaulieu → Nice (15 km / 670 m), Tourrette-Levens → Èze bord de mer (21,3 km / 1 134 m).
-  - Saint-Cloud : Côtes du parc (~18 km / ~800 m, répétitions), Butte hamster (10 km / 400-600 m), Parc vallonné (16 km / 330 m), Bords de Seine (18-20 km, plat).
+Aucune donnée initiale personnelle dans le code. Les courses, parcours, lieux de vie, FC et ravitos testés arrivent du profil chiffré du dépôt privé (voir README, section Architecture).
 
 ---
 
 ## 10. Étapes de développement
 
-Chaque étape se termine par : déploiement sur GitHub Pages, test sur l'iPhone de Timothée, petit récapitulatif en français.
+Chaque étape se termine par : déploiement sur GitHub Pages, test sur l'iPhone du propriétaire, petit récapitulatif en français.
 
 1. **Fondations** — projet Vite + React + TS, PWA installable, déploiement GitHub Pages, thème (couleurs, polices, halos, cartes), navigation flottante, base Dexie, Réglages avec sauvegarde / restauration JSON.
 2. **Saisie quotidienne** — Check-in du matin, Débrief (curseurs + douleurs + note), débrief renfo, liste des séances du jour sur l'Accueil.

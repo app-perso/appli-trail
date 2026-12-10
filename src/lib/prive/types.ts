@@ -20,7 +20,19 @@ export interface PriveEtat {
   profilVersion?: string;
 }
 
-export type PriveEnregistrement = PriveConfig | PriveEtat;
+/** Profil personnel reçu du dépôt privé (déchiffré, gardé seulement sur ce téléphone). */
+export interface PriveProfil {
+  id: 'profil';
+  version: string;
+  /** Lieux de vie proposés dans « Où es-tu aujourd'hui ? » et dans Parcours */
+  villes?: string[];
+  /** Noms affichés des lieux du module Renfo (les ids restent génériques : salle, maison…) */
+  lieuxRenfo?: Record<string, { nom?: string; court?: string }>;
+  /** Ravito testé, affiché dans le plan de course */
+  nutrition?: string;
+}
+
+export type PriveEnregistrement = PriveConfig | PriveEtat | PriveProfil;
 
 /** Élément en attente d'envoi (hors connexion) : on garde seulement la référence, le contenu est relu à l'envoi. */
 export interface PriveEnvoi {

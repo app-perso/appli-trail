@@ -10,13 +10,13 @@
   ],
   "unilateral": true,
   "lieux": {
-    "nice": {
+    "maison": {
       "materiel": [
         "elastique"
       ],
       "note": "Au poids du corps, pied arrière sur une chaise ou un canapé. Tempo lent (3 s à la descente), ou mini-band autour des cuisses."
     },
-    "saint-cloud": {
+    "maison-equipee": {
       "materiel": [
         "halteres",
         "kettlebell"
@@ -31,7 +31,7 @@
     }
   },
   "equivalences": {
-    "edhec": {
+    "salle": {
       "exercice": "presse-unilaterale",
       "note": "Même travail du quadriceps sur une jambe, avec le soutien de la machine."
     }

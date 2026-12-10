@@ -8,19 +8,19 @@
     "fessiers"
   ],
   "lieux": {
-    "edhec": {
+    "salle": {
       "materiel": [
         "aucun"
       ],
       "note": "Contre un mur de la salle."
     },
-    "nice": {
+    "maison": {
       "materiel": [
         "aucun"
       ],
       "note": "Contre un mur de la maison."
     },
-    "saint-cloud": {
+    "maison-equipee": {
       "materiel": [
         "aucun"
       ],

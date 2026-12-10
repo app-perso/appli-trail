@@ -31,7 +31,7 @@ export function validerBibliotheque(b: Bibliotheque): Rapport {
   const idsUniques = (nom: string, ids: string[]) => {
     const vus = new Set<string>();
     for (const id of ids) {
-      if (typeof id !== 'string' || !ID.test(id)) err(nom, `id « ${id} » invalide (minuscules, chiffres et tirets, ex. « saint-cloud »)`);
+      if (typeof id !== 'string' || !ID.test(id)) err(nom, `id « ${id} » invalide (minuscules, chiffres et tirets, ex. « maison-equipee »)`);
       if (vus.has(id)) err(nom, `id « ${id} » en double`);
       vus.add(id);
     }
