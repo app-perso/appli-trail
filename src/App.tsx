@@ -79,7 +79,7 @@ export function App() {
       {route === 'renfo' && <Renfo params={params} />}
       {route === 'import' && <ImportSeance key={params[0] ?? 'nouvelle'} sessionId={params[0]} />}
       {route === 'seance' && <SeanceDetail key={params[0]} id={params[0] ?? ''} />}
-      {route !== 'debrief' && route !== 'import' && <NavBar route={NAV_OF[route] ?? route} />}
+      {route !== 'debrief' && route !== 'import' && !(route === 'renfo' && params[0] === 'guide') && <NavBar route={NAV_OF[route] ?? route} />}
       <ToastHost />
     </>
   );
