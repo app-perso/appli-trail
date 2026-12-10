@@ -3,15 +3,19 @@ import { db } from '../db/db';
 import type { Activity, PlannedSession } from '../db/types';
 import { addDays, formatDayShort, mondayOf, todayISO, weekDays } from '../lib/dates';
 import { formatDuration, formatNumber } from '../lib/format';
-import { computePrep, phaseGoal, type Prep } from '../lib/prep';
+import { computePrep, phaseGoal } from '../lib/prep';
 import { href } from '../lib/router';
 import { useLive } from '../lib/useLive';
 import { weekTotals } from '../lib/week';
 import { sortVersions } from '../lib/planFile';
 import { useProposals } from '../lib/useProposals';
 import { CoachTip } from '../components/CoachTip';
+import { WeekStrip } from '../components/WeekStrip';
+import { CourseCard } from '../components/CourseCard';
+import { SESSION_LOOK } from '../components/SessionIcon';
+import { NATURE, couleurDe, natureDe } from '../lib/nature';
 import { AddSessionSheet } from '../components/AddSessionSheet';
-import { IconBack, IconCheck, IconFlag, IconPlus } from '../components/Icons';
+import { IconBack, IconCheck, IconPlus } from '../components/Icons';
 
 const range = (monday: string) => {
   const a = new Date(monday + 'T12:00');
@@ -90,6 +94,8 @@ export function Semaine({ weekParam }: { weekParam?: string }) {
         </a>
       </div>
 
+      <WeekStrip monday={monday} />
+
       {weekTips.map((p) => (
         <CoachTip key={p.id} p={p} sessions={tips!.sessions} />
       ))}
@@ -128,18 +134,24 @@ export function Semaine({ weekParam }: { weekParam?: string }) {
             const done = a && !a.skipped;
             const rest = s.type === 'Repos';
             return (
-              <a key={s.id} className="row" href={href('seance', s.id)}>
+              <a key={s.id} className="row seance-ligne" href={href('seance', s.id)} style={{ ['--c' as string]: rest ? 'transparent' : couleurDe(s) } as React.CSSProperties}>
                 {i === 0 ? dayCol : <span className="day-col" />}
                 <span className="row-main">
                   <span className="row-title" style={{ color: rest ? 'var(--muted)' : undefined, textDecoration: a?.skipped ? 'line-through' : undefined }}>
                     {s.isKey && !rest ? '★ ' : ''}
                     {s.title}
                   </span>
-                  {!rest && <span className="row-sub">{done ? `Fait · ${facts(a!)}` : a?.skipped ? 'Pas faite' : facts(s) || s.intensity}</span>}
+                  {!rest && (
+                    <span className="row-sub">
+                      <b className="nature-mot">{s.type === 'Running' ? NATURE[natureDe(s)].label : SESSION_LOOK[s.type].label}</b>
+                      {' · '}
+                      {done ? `Fait · ${facts(a!)}` : a?.skipped ? 'Pas faite' : facts(s) || s.intensity}
+                    </span>
+                  )}
                 </span>
                 {!a && tips?.bySession.has(s.id) && <span className="wk-tipdot" aria-label="conseil du coach" />}
                 {!rest && (
-                  <span className={`check${a ? (a.skipped ? ' skipped' : ' done') : ''}`} aria-hidden="true">
+                  <span className={`check${a ? (a.skipped ? ' skipped' : ' done') : ''}`} aria-hidden="true" style={done ? { background: couleurDe(s), borderColor: couleurDe(s) } : undefined}>
                     {done && <IconCheck />}
                   </span>
                 )}
@@ -159,55 +171,9 @@ export function Semaine({ weekParam }: { weekParam?: string }) {
         </a>
       </div>
 
-      {prep.weeks.length > 0 && (
-        <a className="card" href={prep.target ? href('course', prep.target.id) : href('courses')} style={{ textDecoration: 'none', gap: 10 }}>
-          <div className="card-row">
-            <span className="eyebrow">Préparation{prep.target ? ` · ${prep.target.shortName || prep.target.name}` : ''}</span>
-            <span className="row-chev" aria-hidden="true" />
-          </div>
-          <PrepPath prep={prep} />
-        </a>
-      )}
+      <CourseCard />
 
       {adding && <AddSessionSheet date={monday === current ? today : monday} onClose={() => setAdding(false)} />}
     </main>
-  );
-}
-
-/** Chemin de la prépa : un trait par semaine (espacé à chaque changement de phase), la semaine en cours se remplit, drapeau au bout. */
-function PrepPath({ prep }: { prep: Prep }) {
-  const cur = prep.current;
-  const left = cur >= 0 ? prep.weeks.length - cur - 1 : prep.weeks.length;
-  const desc = `Prépa de ${prep.weeks.length} semaines${prep.target ? ` jusqu'à ${prep.target.name}` : ''}${cur >= 0 ? `, semaine ${cur + 1} en cours` : ''}`;
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <div className="prep-path" role="img" aria-label={desc}>
-        {prep.weeks.map((w, i) => {
-          const newPhase = i > 0 && w.phase !== prep.weeks[i - 1].phase;
-          const fill = w.status === 'current' && w.planned ? Math.round((w.done / w.planned) * 100) : 0;
-          return (
-            <span
-              key={w.monday}
-              className={`pp-seg ${w.status}`}
-              title={`${w.label ?? ''} ${w.phase ?? ''}`.trim()}
-              style={{
-                marginLeft: newPhase ? 6 : 0,
-                background: w.status === 'current' ? `linear-gradient(90deg, #34c759 ${fill}%, var(--line-off) ${fill}%)` : undefined,
-              }}
-            />
-          );
-        })}
-        <span className="pp-flag" aria-hidden="true">
-          <IconFlag size={11} />
-        </span>
-      </div>
-      {cur >= 0 && (
-        <span className="small muted" style={{ fontSize: 12 }}>
-          Semaine {cur + 1} sur {prep.weeks.length}
-          {prep.weeks[cur].phase ? ` · ${prep.weeks[cur].phase}` : ''}
-          {prep.target ? ` · ${left === 0 ? 'semaine de course' : `encore ${left} semaine${left > 1 ? 's' : ''} avant ${prep.target.shortName}`}` : ''}
-        </span>
-      )}
-    </div>
   );
 }

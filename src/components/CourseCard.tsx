@@ -30,18 +30,18 @@ export function CourseCard() {
         <span className="cc-info">
           {formatLongDate(cible.date)} · {formatNumber(cible.distanceKm)} km · {formatNumber(cible.elevationGain, 0)} m D+
         </span>
+        {prep.current >= 0 && (
+          <span className="cc-prepa">
+            Semaine {prep.current + 1} sur {prep.weeks.length}
+            {prep.weeks[prep.current]?.phase ? ` · ${prep.weeks[prep.current].phase}` : ''}
+          </span>
+        )}
       </div>
       <div className="cc-j">
         <b>{j <= 0 ? 'Jour J' : j}</b>
         {j > 0 && <span>{j > 1 ? 'jours' : 'jour'}</span>}
       </div>
       <Montagnes progres={avance} hauteur={92} className="cc-montagnes" />
-      {prep.current >= 0 && (
-        <span className="cc-prepa">
-          Semaine {prep.current + 1} sur {prep.weeks.length}
-          {prep.weeks[prep.current]?.phase ? ` · ${prep.weeks[prep.current].phase}` : ''}
-        </span>
-      )}
     </a>
   );
 }
