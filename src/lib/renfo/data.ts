@@ -34,3 +34,8 @@ export const seanceParId = (id: string) => seances.find((s) => s.id === id);
 export const lieuParId = (id: string) => bibliotheque.lieux.find((l) => l.id === id);
 export const materielParId = (id: string) => bibliotheque.materiel.find((m) => m.id === id);
 export const categorieParId = (id: string) => bibliotheque.categories.find((c) => c.id === id);
+
+import { resoudreSeance, exerciceDansLieu } from './moteur';
+/** La séance prête à afficher ou à guider, pour un lieu et un niveau (avec les équivalences automatiques). */
+export const resoudre = (s: Seance, lieu: string, niveau: number, option?: string) => resoudreSeance(exercices, s, lieu, niveau, option);
+export const exerciceIci = (id: string, lieu: string) => exerciceDansLieu(exercices, id, lieu);

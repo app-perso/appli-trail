@@ -1,0 +1,124 @@
+{
+  "id": "qualite-descente",
+  "titre": "Qualité descente",
+  "objectif": "Préparer les quadriceps et le genou à encaisser les longues descentes : travail excentrique et isométrique en circuit, alterné avec de la récupération active en montée. À faire plutôt sur sentier, jambes déjà un peu échauffées.",
+  "duree_min": "25-40",
+  "version_reference": "dehors",
+  "regle_passage": "Le lendemain, regarde ta rotule : aucune douleur → passe au niveau suivant. Gêne jusqu'à 3/10 → reste au même niveau. Au-delà de 3/10, ou gêne qui dure 48 h → redescends d'un niveau.",
+  "versions": {
+    "dehors": {
+      "echauffement": {
+        "duree_min": 5,
+        "consigne": "Monte progressivement en intensité : la dernière minute doit déjà ressembler au circuit.",
+        "etapes": [
+          { "ref": "echauf-marche", "libre": { "nom": "Marche active", "description": "Marche d'un bon pas, en balançant les bras, pour réveiller les jambes et élever la fréquence cardiaque." }, "duree_s": 180 },
+          { "ref": "echauf-pointes", "exercice": "montee-pointes-marche", "series": 1, "reps": 10, "tempo": "2-0-1-0", "note": "À deux jambes, sans forcer : tu réveilles les mollets et les chevilles." },
+          { "ref": "echauf-fentes", "exercice": "fente-arriere", "series": 1, "reps": 6, "unilateral": false, "note": "Amplitude réduite, en alternant les jambes : tu prépares les genoux." }
+        ]
+      },
+      "blocs": [
+        {
+          "type": "circuit",
+          "id": "circuit",
+          "titre": "Circuit descente",
+          "consigne": "Enchaîne les quatre étapes sans t'arrêter, puis recommence jusqu'à la fin du temps prévu.",
+          "duree_min": 30,
+          "repos_entre_exos_s": 0,
+          "repos_tour_s": 30,
+          "exercices": [
+            { "ref": "fentes", "exercice": "fente-arriere", "reps": "10-15", "unilateral": false, "tempo": "2-0-1-0", "note": "En bas de la pente. Alterne une jambe puis l'autre : 10 à 15 fentes au total." },
+            { "ref": "montee", "exercice": "marche-montee", "note": "Remonte la pente en marchant : c'est ta récupération. Respire calmement." },
+            { "ref": "chaise", "exercice": "chaise-mur", "duree_s": "30-45", "note": "En haut de la pente, dos contre un arbre, un rocher ou un mur. Genoux à 100–110°." },
+            { "ref": "descente", "exercice": "descente-engagee", "note": "Descente engagée sur un sentier roulant, en gardant le contrôle. Reviens en bas pour la fente suivante." }
+          ]
+        }
+      ],
+      "retour_calme": {
+        "duree_min": 3,
+        "consigne": "Redescends doucement en intensité avant de t'arrêter.",
+        "etapes": [
+          { "ref": "rc-marche", "libre": { "nom": "Marche tranquille", "description": "Marche à allure facile jusqu'à retrouver une respiration normale." }, "duree_s": 120 },
+          { "ref": "rc-souplesse", "libre": { "nom": "Étirements doux", "description": "Quadriceps, mollets et fessiers, 20 secondes par côté, sans chercher la douleur." }, "duree_s": 60 }
+        ]
+      }
+    }
+  },
+  "niveaux": [
+    {
+      "niveau": 1,
+      "titre": "Prise en main",
+      "resume": "25 à 30 minutes. Chaise haute : genoux à 100–110°. Idéal pour reprendre ou après une gêne.",
+      "duree_min": "25-30",
+      "blocs": { "circuit": { "duree_min": 18 } },
+      "surcharges": {
+        "fentes": { "reps": 10 },
+        "chaise": { "duree_s": 30, "note": "Genoux à 100–110° : assis haut, c'est le niveau doux." }
+      }
+    },
+    {
+      "niveau": 2,
+      "titre": "Standard",
+      "resume": "40 minutes, 15 fentes et 45 secondes de chaise par tour.",
+      "duree_min": 40,
+      "blocs": { "circuit": { "duree_min": 30 } },
+      "surcharges": {
+        "fentes": { "reps": 15 },
+        "chaise": { "duree_s": 45, "note": "Genoux à 100–110°, comme au niveau 1." }
+      }
+    },
+    {
+      "niveau": 3,
+      "titre": "Une variante plus dure",
+      "resume": "Comme le niveau 2, avec une seule variante plus dure à la fois. Change de variante d'une séance à l'autre, jamais plusieurs ensemble.",
+      "duree_min": 40,
+      "blocs": { "circuit": { "duree_min": 30 } },
+      "surcharges": {
+        "fentes": { "reps": 15 },
+        "chaise": { "duree_s": 45, "note": "Genoux à 100–110°." }
+      },
+      "option_unique": {
+        "libelle": "Choisis UNE seule variante plus dure pour cette séance",
+        "options": [
+          {
+            "id": "descente-technique",
+            "libelle": "Descente technique",
+            "consigne": "Choisis un sentier plus irrégulier (cailloux, racines, virages) et descends en restant parfaitement maître de tes appuis.",
+            "surcharges": { "descente": { "note": "Descente technique : sentier irrégulier, appuis précis, allure contrôlée." } }
+          },
+          {
+            "id": "chaise-90",
+            "libelle": "Chaise genoux à 90°",
+            "consigne": "Descends d'un cran : cuisses à l'horizontale. Remonte à 100° dès que la gêne apparaît.",
+            "surcharges": { "chaise": { "note": "Genoux à 90° (cuisses horizontales). Stop si la rotule proteste." } }
+          },
+          {
+            "id": "fentes-sautees",
+            "libelle": "Fentes sautées",
+            "consigne": "Fentes sautées en alternant les jambes, réception souple et genou aligné. Réduis à 8-10 répétitions.",
+            "surcharges": { "fentes": { "reps": "8-10", "note": "Fentes sautées : réception amortie, genou dans l'axe du pied." } }
+          },
+          {
+            "id": "descente-rapide",
+            "libelle": "Descente plus rapide",
+            "consigne": "Même sentier roulant, allure un cran plus vive, toujours avec des pas courts et le contrôle des appuis.",
+            "surcharges": { "descente": { "note": "Descente plus rapide : pas courts, buste dans l'axe, jamais à la limite." } }
+          }
+        ]
+      }
+    },
+    {
+      "niveau": 4,
+      "titre": "En fin de sortie longue",
+      "resume": "À enchaîner à la fin d'une sortie longue, quand les jambes sont déjà fatiguées : 2 à 3 tours seulement.",
+      "duree_min": "15-20",
+      "contexte": "À la fin d'une sortie longue",
+      "blocs": { "circuit": { "duree_min": 15 } },
+      "surcharges": {
+        "fentes": { "reps": 15 },
+        "chaise": { "duree_s": 45, "note": "Genoux à 100–110° : les jambes sont déjà fatiguées." },
+        "descente": { "note": "Pas courts, genoux souples : tes quadriceps sont déjà fatigués, reste très attentif." }
+      },
+      "regle_passage": "Niveau maximum : garde-le tant que tout va bien. Gêne jusqu'à 3/10 → reste ici. Au-delà de 3/10, ou gêne qui dure 48 h → redescends d'un niveau."
+    }
+  ]
+}
