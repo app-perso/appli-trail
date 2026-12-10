@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { natureDe } from '../lib/nature';
 import { db, getSettings, newId } from '../db/db';
 import type { Activity, Feelings, PainEntry, PlannedSession } from '../db/types';
 import { formatWeekday } from '../lib/dates';
@@ -209,7 +210,7 @@ export function Debrief({ sessionId }: { sessionId: string }) {
         <a className="icon-btn" href={href('accueil')} aria-label="Retour">
           <IconBack />
         </a>
-        <SessionIcon type={session.type} size={44} />
+        <SessionIcon type={session.type} nature={natureDe(session)} size={44} />
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
           <span className="small" style={{ fontWeight: 600, color: activity ? 'var(--teal)' : 'var(--muted)' }}>
             {activity ? (activity.skipped ? 'Pas faite' : '✓ Séance faite') : `Débrief · ${formatWeekday(session.date)}`}
