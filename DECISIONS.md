@@ -71,3 +71,12 @@ Mission du 10/12/2026 (synchronisation chiffrée ordi ↔ appli, courses). Tu n'
 - **Documents** : le cahier des charges public est nettoyé (prénom, courses, lieux, FC, produits retirés) ; l'original et les maquettes (qui contenaient des données) sont archivés chiffrés dans le dépôt privé (`archives/`) et retirés du dépôt public. Ils restent dans l'**historique** git : voir A_FAIRE_PAR_MOI.md (rien n'a été purgé).
 - **Tracé GPX de Chianti** : simplifié (un point sur deux, sans heures) et chiffré dans `courses/gpx/chianti-100k-2027.gpx.enc` ; l'appli le relie à la course.
 - **Déconnecter le téléphone** efface aussi le profil du téléphone (les courses déjà enregistrées restent dans l'historique local).
+
+## Fiches des courses (étape 9)
+
+- **Chianti** : ton tableau officiel donne **73,9 km / 2 900 m D+ / 2 900 m D−** (Radda → Radda, départ samedi 7h00), et non 100 km. J'ai gardé le nom « 100K » mais mis les vrais chiffres du tableau. Le matériel vient de la colonne « 100K » du tableau UTMB que tu as envoyé (je suppose que c'est celui de Chianti) : **à revérifier**.
+- **Val d'Aran TDL** : 74,8 km / 5 111 m D+ / 4 853 m D−, départ Bossòst mercredi 7h30, barrières jusqu'au jeudi 4h00 ; matériel d'après le PDF officiel.
+- Les barrières du jeudi (« jeu. 02:00 ») s'affichent dans la fiche mais ne sont pas reprises automatiquement dans le plan de course (qui ne gère qu'une heure du même jour).
+- **Profils et cartes** : images réduites et rangées dans `public/courses/<id>/` (infos publiques de la course, rien de personnel).
+- **Èze et SaintéLyon** : fiches simples (lieu, distance connue) ; ravitos et matériel « à compléter » quand les règlements 2027 sortent.
+- **Objectifs et chronos** : uniquement dans le profil privé chiffré. Le tracé GPX de Chianti est chiffré dans le dépôt privé et relié tout seul à la course.

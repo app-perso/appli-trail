@@ -34,6 +34,8 @@ export interface CourseFiche {
   site?: string;
   /** Image du profil : chemin dans public/courses/<id>/ */
   profil_image?: string;
+  /** Image de la carte du parcours : chemin dans public/courses/<id>/ */
+  carte_image?: string;
   ravitos?: RavitoOfficiel[];
   materiel_obligatoire?: string[];
   materiel_conseille?: string[];
