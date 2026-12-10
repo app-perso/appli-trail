@@ -108,7 +108,10 @@ export interface Animation {
   duree_ms: number;
   /** Point fixe (par défaut : cheville avant, posée au sol) */
   ancrage?: Ancrage;
-  /** Inclinaison du sol en degrés (sentier en pente), figurée par le sol et le décor */
+  /**
+   * Inclinaison du sol en degrés (positif = montée vers la droite). La scène est écrite dans le repère du sol :
+   * les angles du tronc se mesurent par rapport à la perpendiculaire au sol, puis tout est incliné.
+   */
   pente?: number;
   poses: Pose[];
   decor?: Decor[];
@@ -158,6 +161,8 @@ export interface Exercice {
   muscles: string[];
   /** Se fait une jambe (ou un côté) à la fois */
   unilateral?: boolean;
+  /** true = exercice propre à un lieu (ex. montée sur sentier) : pas d'équivalent ailleurs, on l'omet simplement */
+  sans_equivalent?: boolean;
   /** Où l'exercice se fait directement, et avec quoi */
   lieux: Record<string, ExerciceLieu>;
   /** Où il ne se fait pas : par quoi le remplacer */

@@ -1,0 +1,163 @@
+{
+  "id": "descente-engagee",
+  "nom": "Descente engagée",
+  "categorie": "excentrique-descente",
+  "mouvement": "locomotion-descente",
+  "muscles": [
+    "quadriceps (excentrique)",
+    "fessiers",
+    "mollets"
+  ],
+  "sans_equivalent": true,
+  "lieux": {
+    "dehors": {
+      "materiel": [
+        "pente"
+      ],
+      "note": "Sur un sentier roulant : régulier, sans obstacle technique."
+    }
+  },
+  "description": {
+    "depart": "Debout en haut d'un sentier de descente roulant, sans racines ni cailloux instables. Buste dans l'axe de la pente, regard 5 à 10 mètres devant.",
+    "execution": [
+      "Lance-toi à petite foulée, buste légèrement penché dans le sens de la pente.",
+      "Pose chaque pied sous le bassin, pas devant, pour freiner le moins possible.",
+      "Garde les genoux souples et les pas courts et rapides.",
+      "Bras légèrement écartés pour l'équilibre.",
+      "Garde une allure engagée mais maîtrisée, jamais à la limite de la chute."
+    ],
+    "respiration": "Respire librement et profondément.",
+    "tempo": "Pas courts et rapides"
+  },
+  "consignes": [
+    "Pas courts et rapides, pieds sous le bassin.",
+    "Buste dans l'axe de la pente, jamais penché en arrière.",
+    "Genoux souples : amortis chaque appui."
+  ],
+  "erreurs": [
+    "Se pencher en arrière et freiner à chaque pas.",
+    "Foulées trop grandes, pieds loin devant.",
+    "Raidir les genoux à chaque appui.",
+    "Courir au-delà de ce que tu maîtrises."
+  ],
+  "alerte_genou": {
+    "niveau": "forte",
+    "texte": "Les impacts répétés en descente sollicitent fortement les quadriceps et la rotule. Choisis un sentier roulant, monte en allure progressivement et reste à une vitesse que tu maîtrises. Gêne au-delà de 3/10 : passe en marche."
+  },
+  "animation": {
+    "duree_ms": 900,
+    "pente": -10,
+    "ancrage": {
+      "joint": "hanche",
+      "x": 0
+    },
+    "poses": [
+      {
+        "t": 0,
+        "tronc": 10,
+        "jambe_av": {
+          "cuisse": 32,
+          "tibia": 22,
+          "pied": 100
+        },
+        "jambe_ar": {
+          "cuisse": -30,
+          "tibia": -70,
+          "pied": 40
+        },
+        "bras": {
+          "haut": -30,
+          "avant": 20
+        },
+        "bras_ar": {
+          "haut": 40,
+          "avant": 70
+        }
+      },
+      {
+        "t": 0.25,
+        "jambe_av": {
+          "cuisse": 4,
+          "tibia": -22,
+          "pied": 90
+        },
+        "jambe_ar": {
+          "cuisse": 36,
+          "tibia": -78,
+          "pied": 40
+        },
+        "bras": {
+          "haut": 5,
+          "avant": 40
+        },
+        "bras_ar": {
+          "haut": 5,
+          "avant": 40
+        }
+      },
+      {
+        "t": 0.5,
+        "jambe_av": {
+          "cuisse": -30,
+          "tibia": -70,
+          "pied": 40
+        },
+        "jambe_ar": {
+          "cuisse": 32,
+          "tibia": 22,
+          "pied": 100
+        },
+        "bras": {
+          "haut": 40,
+          "avant": 70
+        },
+        "bras_ar": {
+          "haut": -30,
+          "avant": 20
+        }
+      },
+      {
+        "t": 0.75,
+        "jambe_av": {
+          "cuisse": 36,
+          "tibia": -78,
+          "pied": 40
+        },
+        "jambe_ar": {
+          "cuisse": 4,
+          "tibia": -22,
+          "pied": 90
+        },
+        "bras": {
+          "haut": 5,
+          "avant": 40
+        },
+        "bras_ar": {
+          "haut": 5,
+          "avant": 40
+        }
+      },
+      {
+        "t": 1,
+        "jambe_av": {
+          "cuisse": 32,
+          "tibia": 22,
+          "pied": 100
+        },
+        "jambe_ar": {
+          "cuisse": -30,
+          "tibia": -70,
+          "pied": 40
+        },
+        "bras": {
+          "haut": -30,
+          "avant": 20
+        },
+        "bras_ar": {
+          "haut": 40,
+          "avant": 70
+        }
+      }
+    ]
+  }
+}

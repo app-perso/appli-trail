@@ -141,26 +141,27 @@ export function Silhouette({ animation, t, accentJambe, anime, label, className 
   return (
     <svg ref={ref} className={className} viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`} role="img" aria-label={label ?? 'Animation de l’exercice'} style={{ width: '100%', height: 'auto', display: 'block' }}>
       <g transform={`translate(${cx.toFixed(2)} ${SOL}) scale(${echelle.toFixed(4)} ${(-echelle).toFixed(4)})`}>
+        {/* Sol en pente : toute la scène (sol, décor, silhouette) est dessinée dans le repère du sol puis inclinée */}
         <g transform={`rotate(${animation.pente ?? 0})`}>
           <path d="M-1000 0 L1000 0" stroke="var(--line-off)" strokeWidth={2} />
           {(animation.decor ?? []).filter((d) => ['marche', 'banc', 'mur', 'siege'].includes(d.type)).map((d, i) => (
             <Matos key={`b${i}`} d={d} s={s} />
           ))}
+          {/* membres éloignés */}
+          <path d={ligne(s.epauleAr, s.coudeAr, s.poignetAr)} {...trait(loin, 6, 0.6)} />
+          <path d={ligne(s.hancheAr, s.j.genou_ar, s.j.cheville_ar, s.j.orteil_ar)} {...trait(loin, 8, 0.6)} />
+          {/* tronc, épaules, tête */}
+          <path d={ligne(s.j.hanche, epauleC)} {...trait(proche, 11)} />
+          {face && <path d={ligne(s.epauleAr, s.j.epaule)} {...trait(proche, 8)} />}
+          {face && <path d={ligne(s.hancheAr, s.hancheAv)} {...trait(proche, 8)} />}
+          <circle cx={s.j.tete.x} cy={s.j.tete.y} r={L.tete} fill="var(--ink)" />
+          {/* membres proches */}
+          <path d={ligne(s.hancheAv, s.j.genou_av, s.j.cheville_av, s.j.orteil_av)} {...trait(jambeProche, 9)} />
+          <path d={ligne(s.j.epaule, s.j.coude, s.j.poignet)} {...trait(proche, 6.5)} />
+          {(animation.decor ?? []).filter((d) => !['marche', 'banc', 'mur', 'siege'].includes(d.type)).map((d, i) => (
+            <Matos key={`f${i}`} d={d} s={s} />
+          ))}
         </g>
-        {/* membres éloignés */}
-        <path d={ligne(s.epauleAr, s.coudeAr, s.poignetAr)} {...trait(loin, 6, 0.6)} />
-        <path d={ligne(s.hancheAr, s.j.genou_ar, s.j.cheville_ar, s.j.orteil_ar)} {...trait(loin, 8, 0.6)} />
-        {/* tronc, épaules, tête */}
-        <path d={ligne(s.j.hanche, epauleC)} {...trait(proche, 11)} />
-        {face && <path d={ligne(s.epauleAr, s.j.epaule)} {...trait(proche, 8)} />}
-        {face && <path d={ligne(s.hancheAr, s.hancheAv)} {...trait(proche, 8)} />}
-        <circle cx={s.j.tete.x} cy={s.j.tete.y} r={L.tete} fill="var(--ink)" />
-        {/* membres proches */}
-        <path d={ligne(s.hancheAv, s.j.genou_av, s.j.cheville_av, s.j.orteil_av)} {...trait(jambeProche, 9)} />
-        <path d={ligne(s.j.epaule, s.j.coude, s.j.poignet)} {...trait(proche, 6.5)} />
-        {(animation.decor ?? []).filter((d) => !['marche', 'banc', 'mur', 'siege'].includes(d.type)).map((d, i) => (
-          <Matos key={`f${i}`} d={d} s={s} />
-        ))}
       </g>
     </svg>
   );
