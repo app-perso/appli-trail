@@ -1,5 +1,5 @@
 // Mise à jour des courses (format appli-trail-courses) : ajout, modification, suppression, résultats et objectifs.
-// Utilisé par le calendrier livré dans l'appli (src/data/courses/calendrier.json).
+// Utilisé par le profil privé (profil/profil.json.enc, voir src/lib/prive/profil.ts).
 // Format documenté dans COURSES_FORMAT.md.
 import { db, newId } from '../../db/db';
 import type { Race } from '../../db/types';

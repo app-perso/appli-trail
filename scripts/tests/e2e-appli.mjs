@@ -211,6 +211,59 @@ await etape('aucune coordonnée GPS ni trace dans les envois', async () => {
   }
 });
 
+// ---------- Profil personnel (courses, lieux, FC) : dépôt privé → appli ----------
+await etape('sans profil : aucune course ni parcours, lieux génériques', async () => {
+  assert.equal((await toutes('races')).length, 0, 'aucune course livrée dans le code public');
+  assert.equal((await toutes('routes')).length, 0, 'aucun parcours livré dans le code public');
+});
+await etape('profil chiffré reçu : courses, lieux de vie, lieux de renfo, FC, ravito', async () => {
+  await coffre.ecrire(
+    'profil/profil.json.enc',
+    {
+      format: 'appli-trail-profil',
+      version: 'profil-test-1',
+      courses: [
+        { nom: 'Course passée factice', date: '2026-06-01', distance_km: 20, dplus: 900, statut: 'faite', resultat: '2:30' },
+        { nom: 'Ultra factice', date: '2027-06-01', distance_km: 70, dplus: 4000, statut: 'a-venir', objectif: '11:00', principale: true, fiche: 'chianti-100k-2027' },
+      ],
+      villes: ['Ville A', 'Ville B'],
+      lieuxRenfo: { salle: { nom: 'Ma salle factice', court: 'SalleX' } },
+      parcours: [{ ville: 'Ville A', nom: 'Boucle factice', tag: 'Plaisir', distance_km: 10, dplus: 200 }],
+      fc: { repos: 50, max: 185 },
+      nutrition: 'Ravito factice testé',
+    },
+    'profil',
+  );
+  await coffre.ecrire('courses/gpx/chianti-100k-2027.gpx.enc', { gpx: '<gpx><trk><trkseg><trkpt lat="43.5" lon="11.4"><ele>500</ele></trkpt><trkpt lat="43.51" lon="11.41"><ele>520</ele></trkpt></trkseg></trk></gpx>' }, 'gpx');
+  assert.match(await synchroDepuisReglages(), /Synchronisé/);
+  const races = await toutes('races');
+  assert.equal(races.length, 2);
+  const u = races.find((r) => r.name === 'Ultra factice');
+  assert.equal(u.goalTime, '11:00');
+  assert.ok(u.gpx?.includes('trkpt'), 'GPX déchiffré et relié à la course');
+  const routes = await toutes('routes');
+  assert.ok(routes.some((r) => r.location === 'Ville A' && r.name === 'Boucle factice'));
+  const st = (await toutes('settings'))[0];
+  assert.equal(st.hrRest, 50);
+  assert.equal(st.hrMax, 185);
+  await p.goto(APPLI + '#/checkin');
+  await p.getByText('Ville B').waitFor();
+  await p.goto(APPLI + '#/renfo/exercices');
+  await p.reload();
+  await p.getByText('SalleX').first().waitFor();
+});
+await etape('déconnexion : profil effacé du téléphone, noms génériques', async () => {
+  await p.goto(APPLI + '#/reglages');
+  p.once('dialog', (d) => d.accept());
+  await p.getByRole('button', { name: 'Déconnecter ce téléphone' }).click();
+  await p.waitForTimeout(500);
+  const prive = await toutes('prive');
+  assert.equal(prive.length, 0, 'config, état et profil effacés');
+  await p.goto(APPLI + '#/renfo/exercices');
+  await p.reload();
+  await p.getByText('Salle', { exact: true }).first().waitFor();
+});
+
 // Les étapes suivantes s'ajoutent ici.
 const suite = process.env.SUITE ? await import(process.env.SUITE) : null;
 if (suite) await suite.default({ p, gh, coffre, etape, capture, APPLI });
