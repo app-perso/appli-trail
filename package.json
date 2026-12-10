@@ -10,12 +10,14 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "verifier-renfo": "node --no-warnings --experimental-strip-types scripts/verifier-renfo.mjs",
-    "test-prive": "node --no-warnings --experimental-strip-types scripts/tests/test-prive.mjs"
+    "test-prive": "node --no-warnings --experimental-strip-types scripts/tests/test-prive.mjs",
+    "test-e2e": "node --no-warnings --experimental-strip-types scripts/tests/e2e-appli.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.7",
     "exceljs": "^4.4.0",
     "fit-file-parser": "^6.2.7",
+    "jsqr": "^1.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tesseract.js": "^7.0.0"
