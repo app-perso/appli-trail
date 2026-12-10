@@ -200,7 +200,7 @@ function validerSeance(
       if (it.libre && !estTexte(it.libre.nom)) err(w, `${ou} (${it.ref}) : libre.nom est obligatoire`);
       for (const k of ['reps', 'duree_s'] as const) if (it[k] !== undefined && !estNombreOuFourchette(it[k])) err(w, `${ou} (${it.ref}) : « ${k} » = un nombre ou une fourchette « 10-15 »`);
       for (const k of ['series', 'repos_s'] as const) if (it[k] !== undefined && !(estNombre(it[k]) && (it[k] as number) >= 0)) err(w, `${ou} (${it.ref}) : « ${k} » = un nombre`);
-      if (it.reps === undefined && it.duree_s === undefined && !it.libre) warn(w, `${ou} (${it.ref}) : ni « reps » ni « duree_s »`);
+      if (it.reps === undefined && it.duree_s === undefined && !it.note && !it.libre) warn(w, `${ou} (${it.ref}) : ni « reps », ni « duree_s », ni « note » : que doit faire l'utilisateur ?`);
     };
     for (const [nom, ph] of [['echauffement', v.echauffement], ['retour_calme', v.retour_calme]] as const) {
       if (!ph) continue;
