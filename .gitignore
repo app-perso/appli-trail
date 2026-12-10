@@ -1,25 +1,58 @@
+# ============================================================
+# Dépôt PUBLIC : aucune donnée personnelle ne doit y entrer.
+# Les données perso vont dans le dépôt privé app-perso/appli-trail-data, chiffrées.
+# ============================================================
+
+# --- Outils ---
 node_modules
 dist
 dev-dist
 *.local
 .DS_Store
-# Données personnelles : ne jamais commiter
-*.xlsx
-*.xls
-sauvegarde-*.json
 *.tsbuildinfo
-
-# Copié automatiquement depuis node_modules (voir scripts/copy-tesseract.mjs)
 public/tesseract/worker.min.js
 public/tesseract/core/
 
-# Données personnelles Suunto : ne jamais commiter (dépôt public)
+# --- Données : tout est refusé par défaut ---
+*.xlsx
+*.xlsm
+*.xls
+*.csv
 *.fit
 *.FIT
-suunto*.json
-*suunto*.json
+*.gpx
+*.GPX
+*.tcx
+*.enc
+*.json
+# … sauf la configuration du projet et les infos PUBLIQUES (exercices, fiches des courses)
+!package.json
+!package-lock.json
+!tsconfig.json
+!src/data/renfo/**/*.json
+!src/data/courses/*.json
+
+# --- Secrets : jamais ---
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*mot-de-passe*
+*motdepasse*
+*password*
+*token*
+*jeton*
+config-telephone*
+*.qr.png
+qr-*.png
+qr-*.html
+
+# --- Dossiers de travail perso (au cas où ils seraient copiés ici) ---
+Plan trail Claude/
+donnees/
+donnees-privees/
+appli-trail-data/
+appli-trail-donnees-initiales*
+sauvegarde-*
 historique-trail-*
-# Fichiers plan personnels (générés avec Claude) : ne jamais commiter
-plan-*.json
-plan_*.json
-mon-plan*.json
