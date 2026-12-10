@@ -42,6 +42,12 @@ export interface Race {
   aidStations?: AidStation[];
   /** Consignes de la dernière section (dernier ravito → arrivée) */
   finishNotes?: string;
+  /** Fiche publique de la course (src/data/courses/<fiche>.json) */
+  fiche?: string;
+  /** Date approximative affichée à la place de la date (ex. « fin nov. / début déc. 2027 ») */
+  dateTexte?: string;
+  /** Matériel obligatoire déjà préparé (cases cochées dans la fiche) */
+  materielCoche?: string[];
 }
 
 export type SessionType = 'Running' | 'Renfo' | 'Vélo' | 'Rando' | 'Repos' | 'Course';

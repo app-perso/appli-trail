@@ -28,7 +28,9 @@ export function CourseCard() {
         <span className="cc-label">{prep.target ? 'Objectif de la prépa' : 'Prochaine course'}</span>
         <span className="cc-nom">{cible.name}</span>
         <span className="cc-info">
-          {formatLongDate(cible.date)} · {formatNumber(cible.distanceKm)} km · {formatNumber(cible.elevationGain, 0)} m D+
+          {cible.dateTexte ?? formatLongDate(cible.date)}
+          {cible.distanceKm ? ` · ${formatNumber(cible.distanceKm)} km` : ''}
+          {cible.elevationGain ? ` · ${formatNumber(cible.elevationGain, 0)} m D+` : ''}
         </span>
         {prep.current >= 0 && (
           <span className="cc-prepa">
