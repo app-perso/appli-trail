@@ -11,13 +11,22 @@
     "preview": "vite preview",
     "verifier-renfo": "node --no-warnings --experimental-strip-types scripts/verifier-renfo.mjs",
     "test-prive": "node --no-warnings --experimental-strip-types scripts/tests/test-prive.mjs",
-    "test-e2e": "node --no-warnings --experimental-strip-types scripts/tests/e2e-appli.mjs"
+    "test-e2e": "node --no-warnings --experimental-strip-types scripts/tests/e2e-appli.mjs",
+    "init-donnees": "node --no-warnings --experimental-strip-types scripts/mac/init-donnees.ts",
+    "nouveau-jeton": "node --no-warnings --experimental-strip-types scripts/mac/init-donnees.ts --nouveau-jeton",
+    "qr-telephone": "node --no-warnings --experimental-strip-types scripts/mac/qr-telephone.ts",
+    "synchronise-plan": "node --no-warnings --experimental-strip-types scripts/mac/synchronise-plan.ts",
+    "recupere-semaine": "node --no-warnings --experimental-strip-types scripts/mac/recupere-semaine.ts",
+    "synchro-complete": "node --no-warnings --experimental-strip-types scripts/mac/synchro-complete.ts",
+    "changer-mot-de-passe": "node --no-warnings --experimental-strip-types scripts/mac/changer-mot-de-passe.ts",
+    "test-mac": "node --no-warnings --experimental-strip-types scripts/tests/test-mac.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.7",
     "exceljs": "^4.4.0",
     "fit-file-parser": "^6.2.7",
     "jsqr": "^1.4.0",
+    "jszip": "^3.10.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tesseract.js": "^7.0.0"
@@ -26,6 +35,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "qrcode": "^1.5.4",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
     "vite-plugin-pwa": "^2.0.0"
