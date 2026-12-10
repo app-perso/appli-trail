@@ -2913,3 +2913,21 @@ button.row:disabled {
   font-weight: 600;
   color: var(--c, var(--muted));
 }
+
+/* Fiche officielle d'une course */
+.ravito-km {
+  flex-shrink: 0;
+  min-width: 44px;
+  font-family: var(--font-title);
+  font-stretch: 110%;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--accent);
+}
+.coche {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--accent);
+}

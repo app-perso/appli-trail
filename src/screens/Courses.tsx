@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { MajCourses } from '../components/MajCourses';
 import { db } from '../db/db';
 import type { Race } from '../db/types';
 import { kmEffort } from '../lib/calc';
@@ -14,6 +15,8 @@ import { IconBack, IconPlus } from '../components/Icons';
 
 const isDone = (r: Race, today: string) => r.status === 'done' || r.date < today;
 const ke = (r: Race) => kmEffort(r.distanceKm, r.elevationGain);
+/** « 26 km · 1 227 m D+ », en signalant ce qui reste à préciser */
+const chiffres = (r: Race) => [r.distanceKm ? km(r.distanceKm) : 'distance à préciser', r.elevationGain ? `${meters(r.elevationGain)} D+` : r.distanceKm ? 'D+ à préciser' : ''].filter(Boolean).join(' · ');
 const shortDate = (iso: string) => new Date(iso + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
 const monthYear = (iso: string) => new Date(iso + 'T12:00').toLocaleDateString('fr-FR', { month: 'short', year: '2-digit' }).replace(' ', ' ');
 
@@ -109,11 +112,11 @@ export function Courses({ initialId }: { initialId?: string }) {
               <span className="race-dot" style={{ background: r.id === sel?.id ? 'var(--accent)' : d ? '#8e8e93' : 'var(--line-off)' }} />
               <span style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, textAlign: 'left' }}>
                 <span style={{ fontSize: 14, fontWeight: 700 }}>
-                  {r.isMain ? '🏁 ' : ''}
+                  {r.isMain ? '★ ' : ''}
                   {r.name}
                 </span>
                 <span className="small muted" style={{ fontSize: 12 }}>
-                  {shortDate(r.date)} {r.date.slice(0, 4)} · {km(r.distanceKm)} · {meters(r.elevationGain)} D+
+                  {r.dateTexte ?? `${shortDate(r.date)} ${r.date.slice(0, 4)}`} · {chiffres(r)}
                 </span>
               </span>
               <span style={{ flexShrink: 0, fontSize: 13, fontWeight: 700, color: d ? 'var(--teal)' : 'var(--muted)' }}>{d ? r.resultTime ?? 'Fini' : `J-${daysUntil(r.date)}`}</span>
@@ -125,6 +128,7 @@ export function Courses({ initialId }: { initialId?: string }) {
 
       {editing && <RaceEditSheet race={editing === 'new' ? undefined : editing} onClose={() => setEditing(null)} onSaved={setSelId} />}
       <div className="list">
+        <MajCourses />
         <a className="row" href={href('parcours')}>
           <span className="row-main">
             <span className="row-title">Parcours GPX</span>
@@ -149,22 +153,22 @@ function RaceFiche({ race, today, onEdit }: { race: Race; today: string; onEdit:
       <div className="card-row" style={{ alignItems: 'flex-start' }}>
         <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
           <span className="small muted" style={{ fontWeight: 600, fontSize: 12 }}>
-            {formatLongDate(race.date)}
+            {race.dateTexte ?? formatLongDate(race.date)}
           </span>
           <span className="display" style={{ fontSize: 20, lineHeight: 1.1 }}>
             {race.name}
           </span>
         </div>
         <span className="status-chip" style={{ background: d ? '#8e8e93' : 'var(--accent)' }}>
-          {d ? `Fini${race.resultTime ? ` · ${race.resultTime}` : ''}` : `J-${daysUntil(race.date)}`}
+          {d ? `Fini${race.resultTime ? ` · ${race.resultTime}` : ''}` : race.dateTexte ? 'À venir' : `J-${daysUntil(race.date)}`}
         </span>
       </div>
       <div className="pills">
         <span className="pill" style={{ background: 'var(--card)' }}>
-          {km(race.distanceKm)}
+          {race.distanceKm ? km(race.distanceKm) : 'distance à préciser'}
         </span>
         <span className="pill" style={{ background: 'var(--card)' }}>
-          {meters(race.elevationGain)} D+
+          {race.elevationGain ? `${meters(race.elevationGain)} D+` : 'D+ à préciser'}
         </span>
         <span className="pill" style={{ background: 'var(--card)' }}>
           {formatNumber(ke(race), 0)} km-effort
