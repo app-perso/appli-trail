@@ -26,7 +26,7 @@ Appli personnelle de suivi d'entraînement trail (PWA, 100 % gratuite).
 - Coach : propositions d'adaptation du plan (règles de prudence) + résumé à discuter avec Claude
 - Import des séances Suunto (.fit) et de l'historique `suunto_resume.json`
 - Plan piloté par fichier JSON (voir **[PLAN_FORMAT.md](PLAN_FORMAT.md)**), règles d'alerte paramétrables, journal du coach, historique des versions
-- Courses : fiches parcours publiques + mise à jour perso par fichier privé (voir **[COURSES_FORMAT.md](COURSES_FORMAT.md)**)
+- Courses : fiches parcours + calendrier appliqué automatiquement (voir **[COURSES_FORMAT.md](COURSES_FORMAT.md)**)
 - Module **Renfo** : exercices et séances décrits dans des fichiers JSON, animations, mode guidé (voir [Module Renfo](#module-renfo))
 
 ## Pour un développeur

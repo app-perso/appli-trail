@@ -195,6 +195,8 @@ export interface Settings {
   illnesses?: Illness[];
   /** Module Renfo : lieu choisi et niveau de chaque séance (gardés sur ce téléphone) */
   renfo?: { lieu?: string; niveaux?: Record<string, number> };
+  /** Version du calendrier des courses déjà appliquée */
+  coursesVersion?: string;
 }
 
 /** Maladie déclarée : le plan passe en repos, puis en reprise progressive. */

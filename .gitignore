@@ -23,6 +23,3 @@ historique-trail-*
 plan-*.json
 plan_*.json
 mon-plan*.json
-# Mises à jour personnelles des courses (résultats, objectifs) : ne jamais commiter
-mes-courses*.json
-courses-perso*.json
