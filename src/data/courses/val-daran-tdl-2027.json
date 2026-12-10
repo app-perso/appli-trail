@@ -7,10 +7,86 @@
     "TDL"
   ],
   "date": "2027-07-07",
-  "distance_km": 75,
-  "dplus": 5100,
-  "ravitos": [],
-  "materiel_obligatoire": [],
+  "distance_km": 74.8,
+  "dplus": 5111,
+  "dmoins": 4853,
+  "lieu": "Val d'Aran (Pyrénées, Espagne)",
+  "depart": "Bossòst (713 m)",
+  "heure_depart": "07:30",
+  "profil_image": "profil.webp",
+  "carte_image": "carte.webp",
+  "ravitos": [
+    {
+      "nom": "Portilhon",
+      "km": 7.6,
+      "type": "solide + liquide",
+      "barriere": "10:00"
+    },
+    {
+      "nom": "Poilanèr",
+      "km": 17.6,
+      "type": "eau"
+    },
+    {
+      "nom": "Artiga de Lin",
+      "km": 30,
+      "type": "repas chaud",
+      "barriere": "15:45"
+    },
+    {
+      "nom": "Bassa d'Oles",
+      "km": 40.4,
+      "barriere": "18:20",
+      "type": "solide + liquide"
+    },
+    {
+      "nom": "Horno",
+      "km": 53,
+      "barriere": "21:30",
+      "type": "solide + liquide"
+    },
+    {
+      "nom": "Santet Escunhau",
+      "km": 66.5,
+      "barriere": "jeu. 02:00",
+      "type": "solide + liquide"
+    },
+    {
+      "nom": "Arrivée · Vielha",
+      "km": 74.8,
+      "barriere": "jeu. 04:00",
+      "type": "solide + liquide"
+    }
+  ],
+  "materiel_obligatoire": [
+    "Chaussures fermées adaptées au trail",
+    "Sac de course pour porter le matériel",
+    "Smartphone avec l'appli LiveTrail, chargé, toujours allumé",
+    "Gobelet personnel 15 cl minimum",
+    "Réserve d'eau 1,5 L minimum",
+    "Deux lampes frontales en état de marche avec piles / batteries de rechange",
+    "Feu rouge arrière fixe",
+    "Sac de survie / bivouac 2,0 × 0,9 m minimum (la couverture de survie n'est pas acceptée)",
+    "Sifflet",
+    "Réserve alimentaire 800 kcal minimum",
+    "Veste imperméable et respirante à capuche",
+    "Deuxième couche chaude à manches longues (180 g minimum)",
+    "Pantalon ou collant long",
+    "Surpantalon imperméable",
+    "Casquette, bandana ou buff"
+  ],
+  "materiel_conseille": [
+    "Vêtements chauds de rechange",
+    "Bâtons",
+    "Pastilles de purification ou flasque filtrante",
+    "Vaisselle (bol, couverts)",
+    "Vaseline / crème anti-frottements",
+    "Crème solaire",
+    "Montre GPS",
+    "Bande élastique",
+    "Lunettes de soleil"
+  ],
   "documents": [],
+  "notes": "Départ le mercredi, arrivée possible jusqu'au jeudi 04:00. Ravitos et barrières d'après le tableau officiel ; matériel d'après le PDF officiel « Matériel obligatoire ». À revérifier sur le site officiel avant la course.",
   "maj": "2026-12-10"
 }

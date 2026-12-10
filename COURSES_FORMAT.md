@@ -21,6 +21,7 @@ Deux fichiers, tous deux dans le dépôt :
   "heure_depart": "08:00",
   "site": "https://…",
   "profil_image": "profil.png",
+  "carte_image": "carte.webp",
   "ravitos": [
     { "nom": "Col d'Èze", "km": 9.5, "type": "solide + liquide", "barriere": "10:30" }
   ],

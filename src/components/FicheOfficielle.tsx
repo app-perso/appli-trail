@@ -66,6 +66,12 @@ export function FicheOfficielle({ race }: { race: Race }) {
         </section>
       )}
 
+      {f.carte_image && (
+        <section className="card" style={{ padding: 8 }}>
+          <img src={urlFichier(f, f.carte_image)} alt={`Carte du parcours de ${f.nom}`} style={{ width: '100%', borderRadius: 12, display: 'block' }} loading="lazy" />
+        </section>
+      )}
+
       {ravitos.length > 0 && (
         <>
           <h2 className="list-title">Ravitos et barrières horaires</h2>

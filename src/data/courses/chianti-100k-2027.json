@@ -7,9 +7,82 @@
     "Chianti"
   ],
   "date": "2027-03-20",
-  "distance_km": 100,
-  "ravitos": [],
-  "materiel_obligatoire": [],
+  "distance_km": 73.9,
+  "dplus": 2900,
+  "dmoins": 2900,
+  "lieu": "Radda in Chianti (Toscane, Italie)",
+  "depart": "Radda in Chianti (532 m)",
+  "heure_depart": "07:00",
+  "profil_image": "profil.webp",
+  "carte_image": "carte.webp",
+  "ravitos": [
+    {
+      "nom": "Arillo Terrabianca",
+      "km": 11.8,
+      "type": "eau"
+    },
+    {
+      "nom": "Poggio San Polo",
+      "km": 23.7,
+      "type": "solide + liquide",
+      "barriere": "11:30"
+    },
+    {
+      "nom": "Castello di Meleto",
+      "km": 32.5,
+      "type": "eau"
+    },
+    {
+      "nom": "Tenuta Perano",
+      "km": 40.3,
+      "type": "solide + liquide",
+      "barriere": "15:00"
+    },
+    {
+      "nom": "Castello di Albola",
+      "km": 50.3,
+      "type": "repas chaud",
+      "barriere": "17:30"
+    },
+    {
+      "nom": "Villa San Michele",
+      "km": 58.8,
+      "type": "repas chaud",
+      "barriere": "19:45"
+    },
+    {
+      "nom": "Arrivée · Radda in Chianti",
+      "km": 73.9,
+      "barriere": "23:00"
+    }
+  ],
+  "materiel_obligatoire": [
+    "Sac de course (ou équivalent) pour porter le matériel obligatoire et la puce, gardé toute la course",
+    "Smartphone avec l'appli LiveTrail installée et activée, itinérance internationale activée, toujours allumé (pas de mode avion) ; batterie externe fortement conseillée",
+    "Gobelet personnel 15 cl minimum (bouteilles ou flasques à bouchon refusées)",
+    "Réserve d'eau d'au moins 1 L dans un ou plusieurs contenants refermables (sacs plastique interdits)",
+    "Deux lampes frontales (ou de poitrine) en état de marche, puissance réglable (200 lumens conseillés), avec une alimentation de rechange pour chacune (téléphone et montre ne comptent pas)",
+    "Couverture de survie 1,40 × 2 m minimum",
+    "Sifflet",
+    "Réserve alimentaire (conseil : 800 kcal, ex. 2 gels + 2 barres de 65 g)",
+    "Veste imperméable et respirante à capuche, coutures étanches (20 000 Schmerber conseillé, RET < 13)",
+    "Pièce d'identité (passeport / carte d'identité)",
+    "Pantalon ou collant long couvrant toute la jambe jusqu'à la cheville (ne remplace pas le surpantalon)"
+  ],
+  "materiel_conseille": [
+    "Casquette, bandana ou tour de cou contre le soleil",
+    "Surpantalon imperméable à coutures étanches",
+    "Montre GPS",
+    "Couteau ou ciseaux (bande élastique)",
+    "Kit de couture / lacets de rechange",
+    "Au moins 20 € en liquide",
+    "Bol réutilisable",
+    "Vaseline ou crème anti-frottements",
+    "Vêtements chauds de rechange",
+    "Porte-dossard",
+    "Liste « météo » pouvant être activée : veste, casquette, collant long, surpantalon, lunettes de soleil, 2 L d'eau, crème solaire 15 ml, 2e couche chaude (180 g)"
+  ],
   "documents": [],
+  "notes": "Distances, D+, ravitos et barrières d'après le tableau officiel (Radda → Radda, 73,9 km / 2 900 m). Matériel d'après la colonne « 100K » du tableau UTMB. À revérifier sur le site officiel avant la course.",
   "maj": "2026-12-10"
 }
