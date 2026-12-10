@@ -52,3 +52,11 @@ Mission du 10/12/2026 (synchronisation chiffrée ordi ↔ appli, courses). Tu n'
 - **Le mot de passe** est créé par `init-donnees` sur ton Mac et rangé dans le trousseau macOS ; il ne s'affiche jamais (tu peux le voir dans l'app « Trousseaux d'accès » si besoin). Le jeton GitHub est rangé au même endroit.
 - **QR code** : affiché dans le terminal et dans une page temporaire hors du dépôt, effacée au bout de 3 minutes.
 - **Format documenté** dans `FORMAT_EXCEL.md`.
+
+## « Récupère ma semaine » et « synchro complète »
+
+- **Semaine visée** : celle d'hier. Lancé le dimanche soir → la semaine en cours ; lancé le lundi → la semaine qui vient de finir. Option `--semaine AAAA-MM-JJ` pour une autre semaine.
+- **CSV** `Semaine_AAAA-MM-JJ.csv` (date du lundi) : séparateur « ; » et virgule décimale, pour s'ouvrir directement dans Excel / Numbers en français. Une ligne par séance prévue (+ séances hors plan, + jours avec seulement un check-in).
+- **Excel** : seules les cellules « Fait ? » (Oui / Non), « Sensations » et « Rotule » des séances débriefées sont écrites ; une séance pas encore débriefée reste vide. Copie de sauvegarde `… sauvegarde <date>.xlsx` avant chaque écriture. Les formules (onglet Semaines) se recalculent à l'ouverture.
+- **Signal** du bilan (même règle que ton Excel) : ALERTE si rotule ≥ 3, sensations ≤ 2 ou sommeil ≤ 2.
+- **Tests** : `npm run test-mac` rejoue tout (init, plan, semaine, synchro complète, erreurs, changement de mot de passe) avec un Excel factice (`scripts/tests/fixtures/`) et un faux GitHub. Vérifié aussi sur une copie de ton vrai fichier : il reste lisible, graphiques compris.
