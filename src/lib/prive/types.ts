@@ -1,0 +1,33 @@
+// Types de la synchronisation privée côté appli (stockés dans IndexedDB, jamais exportés).
+
+/** Configuration du téléphone : le mot de passe n'est PAS gardé, seulement la clé dérivée (non exportable). */
+export interface PriveConfig {
+  id: 'config';
+  depot: string;
+  jeton: string;
+  api?: string;
+  cle: CryptoKey;
+  configureLe: string;
+}
+
+export interface PriveEtat {
+  id: 'etat';
+  derniereSync?: string;
+  erreur?: { code: string; message: string; le: string };
+  /** Dernier plan reçu du Mac */
+  plan?: { version: string; date: string; recuLe: string; changements: string[]; vu: boolean };
+  /** Dernier profil (courses, lieux…) appliqué */
+  profilVersion?: string;
+}
+
+export type PriveEnregistrement = PriveConfig | PriveEtat;
+
+/** Élément en attente d'envoi (hors connexion) : on garde seulement la référence, le contenu est relu à l'envoi. */
+export interface PriveEnvoi {
+  /** « seance:<id> » ou « checkin:<date> » */
+  id: string;
+  type: 'seance' | 'checkin';
+  ref: string;
+  ajouteLe: string;
+  essais?: number;
+}

@@ -21,3 +21,9 @@ Mission du 10/12/2026 (synchronisation chiffrée ordi ↔ appli, courses). Tu n'
 - **Un même code** (`src/lib/prive/`) sert au navigateur et au Mac (Web Crypto, intégré à Node ≥ 22) : pas de dépendance de chiffrement.
 - **Accès au dépôt par l'API GitHub** (et pas par `git`) : le téléphone et le Mac n'ont besoin que du jeton, pas d'un clone du dépôt. Chaque écriture fait un commit.
 - **Tests sans réseau** : un faux serveur GitHub local (`scripts/tests/faux-github.mjs`) ; `npm run test-prive`.
+
+## Configuration du téléphone
+
+- **QR code lu par l'appli elle-même** (et pas par l'appareil photo) : sur iPhone, l'appli installée sur l'écran d'accueil n'a pas les mêmes données que Safari ; un lien ouvert par l'appareil photo n'arriverait pas dans l'appli. J'ai ajouté **jsQR** (gratuit, licence Apache 2.0, ~45 ko chargés seulement à l'ouverture du scanner). Solution de secours : coller le code.
+- **Le mot de passe n'est jamais gardé sur le téléphone** : l'appli dérive la clé, puis ne garde que cette clé, en mode « non exportable » (le navigateur refuse de la ressortir). Le jeton GitHub, lui, est gardé (il faut bien l'envoyer à GitHub) ; il n'est jamais inclus dans les sauvegardes ni les exports.
+- **Synchro automatique** à l'ouverture de l'appli, au retour du réseau et au retour dans l'appli ; bouton « Synchroniser maintenant » dans Réglages.

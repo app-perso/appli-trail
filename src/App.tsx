@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
+import { synchroniser } from './lib/prive/appli';
 import { synchroniserCalendrier } from './lib/courses/calendrier';
 import { db, getSettings } from './db/db';
 import { useLive } from './lib/useLive';
@@ -64,6 +65,15 @@ export function App() {
     void navigator.storage?.persist?.();
     // Met les courses à jour avec le calendrier livré dans l'appli
     void synchroniserCalendrier();
+    // Synchro chiffrée avec le dépôt privé : à l'ouverture, au retour du réseau et au retour dans l'appli
+    void synchroniser();
+    const visible = () => document.visibilityState === 'visible' && void synchroniser();
+    window.addEventListener('online', synchroniser);
+    document.addEventListener('visibilitychange', visible);
+    return () => {
+      window.removeEventListener('online', synchroniser);
+      document.removeEventListener('visibilitychange', visible);
+    };
   }, []);
 
   return (

@@ -2931,3 +2931,8 @@ button.row:disabled {
   margin: 0;
   accent-color: var(--accent);
 }
+
+/* Données privées : QR code */
+.qr-scan { display: flex; flex-direction: column; gap: 12px; }
+.qr-video { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: #000; }
+.status-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }

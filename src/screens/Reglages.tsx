@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { DonneesPrivees } from '../components/DonneesPrivees';
 import { getSettings, updateSettings } from '../db/db';
 import type { ThemeChoice } from '../db/types';
 import { useLive } from '../lib/useLive';
@@ -81,6 +82,8 @@ export function Reglages() {
         </a>
       </div>
       <h1 className="screen-title" style={{ marginTop: -12 }}>Réglages</h1>
+
+      <DonneesPrivees />
 
       <h2 className="list-title">Sauvegarde</h2>
       <section className="list">
