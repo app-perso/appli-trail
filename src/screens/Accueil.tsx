@@ -1,7 +1,6 @@
 import { db } from '../db/db';
 import { useLive } from '../lib/useLive';
-import { daysUntil, todayISO } from '../lib/dates';
-import { formatNumber } from '../lib/format';
+import { todayISO } from '../lib/dates';
 import { href } from '../lib/router';
 import { BackupBanner } from '../components/BackupBanner';
 import { IconFlag2, IconGear } from '../components/Icons';
@@ -9,6 +8,9 @@ import { TodayCard } from '../components/TodayCard';
 import { CheckinPrompt } from '../components/CheckinPrompt';
 import { IllnessCard } from '../components/IllnessCard';
 import { FeuRow } from '../components/WeekCard';
+import { WeekStrip } from '../components/WeekStrip';
+import { CourseCard } from '../components/CourseCard';
+import { mondayOf } from '../lib/dates';
 
 const longDate = (iso: string) => {
   const s = new Date(iso + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -19,8 +21,6 @@ const longDate = (iso: string) => {
 export function Accueil() {
   const today = todayISO();
   const races = useLive(() => db.races.where('date').aboveOrEqual(today).sortBy('date'), [today]);
-  const next = races?.find((r) => r.status !== 'done');
-  const d = next ? daysUntil(next.date) : 0;
 
   return (
     <main className="screen">
@@ -34,27 +34,14 @@ export function Accueil() {
         </a>
       </header>
 
+      <WeekStrip monday={mondayOf(today)} />
       <IllnessCard mode="active" />
       <CheckinPrompt />
       <TodayCard />
+      <CourseCard />
 
       <div className="list">
         <FeuRow />
-        {next && (
-          <a className="row indent" href={href('course', next.id)}>
-            <span className="row-icon flag" aria-hidden="true">
-              <IconFlag2 size={16} />
-            </span>
-            <span className="row-main">
-              <span className="row-title">{next.name}</span>
-              <span className="row-sub">
-                {formatNumber(next.distanceKm)} km · {formatNumber(next.elevationGain, 0)} m D+
-              </span>
-            </span>
-            <span className="row-value">{d === 0 ? 'Aujourd’hui' : d === 1 ? 'Demain' : `J-${d}`}</span>
-            <span className="row-chev" aria-hidden="true" />
-          </a>
-        )}
         <a className="row indent" href={href('courses')}>
           <span className="row-icon muted-icon" aria-hidden="true">
             <IconFlag2 size={16} />
