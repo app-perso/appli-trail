@@ -96,10 +96,10 @@ export function RouteMap({ route, location }: { route?: Route; location: string 
   const shape = useMemo(() => (route ? (route.gpx && fromGpx(route.gpx)) || stylized(route) : null), [route]);
   // Décor choisi à partir du nom du lieu (mer, rivière ou rien) : purement décoratif
   const decor = [...location].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 3;
-  const nice = decor === 1;
-  const stCloud = decor === 2;
-  const water = nice ? 'M0 124 C 90 110, 170 134, 250 118 S 340 106, 358 110 L358 160 L0 160 Z' : stCloud ? 'M-10 138 C 50 126, 100 150, 140 160 L-10 160 Z' : '';
-  const green = nice ? 'M200 0 C 260 20, 330 10, 358 30 L358 0 Z' : stCloud ? 'M40 20 C 120 0, 300 10, 340 50 S 320 140, 220 140 S 40 130, 40 80 Z' : 'M250 0 C 290 30, 340 20, 358 40 L358 0 Z';
+  const mer = decor === 1;
+  const riviere = decor === 2;
+  const water = mer ? 'M0 124 C 90 110, 170 134, 250 118 S 340 106, 358 110 L358 160 L0 160 Z' : riviere ? 'M-10 138 C 50 126, 100 150, 140 160 L-10 160 Z' : '';
+  const green = mer ? 'M200 0 C 260 20, 330 10, 358 30 L358 0 Z' : riviere ? 'M40 20 C 120 0, 300 10, 340 50 S 320 140, 220 140 S 40 130, 40 80 Z' : 'M250 0 C 290 30, 340 20, 358 40 L358 0 Z';
   return (
     <svg role="img" aria-label={route ? `Tracé ${route.gpx ? '' : 'stylisé '}du parcours ${route.name}` : 'Aucun parcours'} viewBox={`0 0 ${W} ${H}`} style={{ display: 'block', width: '100%', height: 'auto' }}>
       <defs>

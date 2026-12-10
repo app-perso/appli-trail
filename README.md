@@ -29,6 +29,76 @@ Appli personnelle de suivi d'entraînement trail (PWA, 100 % gratuite).
 - Courses : fiches parcours publiques + calendrier personnel reçu chiffré du dépôt privé (voir **[COURSES_FORMAT.md](COURSES_FORMAT.md)**)
 - Module **Renfo** : exercices et séances décrits dans des fichiers JSON, animations, mode guidé (voir [Module Renfo](#module-renfo))
 
+## Architecture : code public, données privées chiffrées
+
+```
+ Mac (dossier « Plan trail Claude »)          GitHub                                   iPhone (appli)
+ ┌──────────────────────────────┐   chiffré   ┌───────────────────────────────┐  chiffré  ┌──────────────────────┐
+ │ Plan Excel, Semaine_*.csv    │ ──────────► │ app-perso/appli-trail-data     │ ◄───────► │ IndexedDB (local)     │
+ │ mot de passe : trousseau     │ ◄────────── │ (PRIVÉ) fichiers *.json.enc    │           │ clé dérivée, jeton    │
+ └──────────────────────────────┘             └───────────────────────────────┘           └──────────────────────┘
+                                              ┌───────────────────────────────┐
+                                              │ app-perso/appli-trail (PUBLIC)│ ──► GitHub Pages (le code de l'appli)
+                                              │ code + infos publiques courses│
+                                              └───────────────────────────────┘
+```
+
+- **Dépôt public `app-perso/appli-trail`** : uniquement le code, les exercices de renfo et les fiches **publiques** des courses (distance, ravitos, matériel). Aucune donnée personnelle. Le `.gitignore` bloque Excel, CSV, JSON de données, `.fit`, `.gpx`, `.enc` et tout fichier de mot de passe ou de jeton.
+- **Dépôt privé `app-perso/appli-trail-data`** : toutes tes données, **chacune chiffrée** (AES-GCM 256 bits, clé tirée du mot de passe avec PBKDF2-SHA-256, 600 000 tours). Même si quelqu'un lisait ce dépôt, il ne verrait que du charabia.
+
+| Fichier du dépôt privé | Contenu | Écrit par |
+| --- | --- | --- |
+| `cle.json` | sel + contrôle du mot de passe (pas secret) | Mac (une fois) |
+| `plan/plan.json.enc`, `plan/versions/*.json.enc` | plan en cours + toutes ses versions | « synchronise le plan » |
+| `profil/profil.json.enc` | courses (objectifs, chronos), lieux, parcours, FC, ravito testé | Mac |
+| `courses/gpx/<course>.gpx.enc` | tracés GPX des courses | Mac |
+| `realise/seances/<date>_<id>.json.enc` | une séance faite : résumé, ressentis, rotule, charges de renfo | téléphone |
+| `realise/checkins/<date>.json.enc` | un check-in du matin : sommeil, forme, douleurs | téléphone |
+| `archives/…` | ancien cahier des charges et maquettes | Mac (une fois) |
+
+- **Mot de passe** : sur le Mac, seulement dans le **trousseau macOS** (service `appli-trail-data`). Sur le téléphone, il n'est **jamais** gardé : seule une clé non exportable dérivée du mot de passe est stockée.
+- **Jeton GitHub** : « fine-grained », limité au seul dépôt privé, droit « Contents » en lecture et écriture. Gardé dans le trousseau du Mac et sur le téléphone.
+- **Séances .fit** : seul le résumé part (date, sport, durée, distance, D+, D−, FC moyenne / max, minutes par zone). **Aucune coordonnée GPS n'est stockée ni envoyée.**
+- **Hors connexion** : les envois attendent dans une file sur le téléphone et partent au retour du réseau. Le plan est relu à chaque ouverture de l'appli.
+- **Sans jeton ou avec un mauvais mot de passe** : l'appli reste utilisable avec ce qui est déjà sur le téléphone et affiche un message clair (Réglages → Données privées). Rien n'est envoyé.
+
+### Les 3 commandes du Mac
+
+À lancer dans le dossier du code (`appli-trail`), dans le Terminal (ou demande-les à Claude Code avec la phrase entre guillemets) :
+
+| Phrase | Commande | Ce qu'elle fait |
+| --- | --- | --- |
+| « synchronise le plan » | `npm run synchronise-plan` | lit le dernier Excel du dossier `~/Desktop/Plan trail Claude`, le convertit, le chiffre, l'envoie et affiche les changements. Format : [FORMAT_EXCEL.md](FORMAT_EXCEL.md) |
+| « récupère ma semaine » | `npm run recupere-semaine` | récupère les séances et check-ins de la semaine, écrit `Semaine_AAAA-MM-JJ.csv`, remplit « Fait ? », « Sensations », « Rotule » dans l'Excel (après une sauvegarde) et affiche le bilan |
+| « synchro complète » | `npm run synchro-complete` | les deux, dans cet ordre, puis un résumé |
+
+Option : `npm run recupere-semaine -- --semaine 2027-01-04` pour une autre semaine (le lundi).
+
+### Configurer (ou reconfigurer) le téléphone
+
+1. Sur le Mac : `npm run qr-telephone`. Un QR code s'affiche dans le Terminal (et dans une page qui s'efface toute seule après 3 minutes). Il n'est **jamais** enregistré dans le dépôt.
+2. Sur l'iPhone : appli → **Réglages** → **Données privées** → **Scanner le QR code de configuration**, et vise l'écran du Mac.
+3. « Téléphone connecté et synchronisé ✓ » apparaît. C'est fini.
+
+Nouveau téléphone, ou appli réinstallée : refais simplement ces 3 étapes. Pour couper l'accès d'un téléphone : **Réglages → Données privées → Déconnecter ce téléphone**.
+
+### Changer le jeton GitHub
+
+1. Crée un nouveau jeton (étapes exactes dans [A_FAIRE_PAR_MOI.md](A_FAIRE_PAR_MOI.md), partie 2) et supprime l'ancien sur GitHub.
+2. Sur le Mac : `npm run nouveau-jeton` (colle le nouveau jeton quand il est demandé).
+3. Reconfigure le téléphone (QR code ci-dessus).
+
+### Changer le mot de passe de chiffrement
+
+1. Sur le Mac : `npm run changer-mot-de-passe`. Un nouveau mot de passe fort est créé, **tous** les fichiers du dépôt privé sont rechiffrés avec, puis le QR code s'affiche.
+2. Reconfigure le téléphone en scannant ce QR code (l'ancien mot de passe ne marche plus).
+
+### Tests
+
+- `npm run test-prive` : chiffrement et dépôt (faux GitHub local).
+- `npm run test-mac` : les commandes du Mac sur un Excel **factice**.
+- `npm run build && npx vite preview --port 4173`, puis `npm run test-e2e` : l'appli dans un iPhone simulé, les deux sens de synchronisation avec des données factices.
+
 ## Pour un développeur
 
 ```bash

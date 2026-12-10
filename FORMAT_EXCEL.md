@@ -1,6 +1,6 @@
 # Format attendu du plan Excel
 
-La commande « synchronise le plan » lit **le fichier Excel le plus récent** du dossier `~/Desktop/Plan trail Claude` dont le nom contient « plan » (ex. `Plan_trail_dec-mars_2027.xlsx`). Les sauvegardes (`… sauvegarde …`) et fichiers temporaires (`~$…`) sont ignorés.
+La commande « synchronise le plan » lit **le fichier Excel le plus récent** du dossier `~/Desktop/Plan trail Claude` dont le nom contient « plan » (ex. `Plan_trail_2027.xlsx`). Les sauvegardes (`… sauvegarde …`) et fichiers temporaires (`~$…`) sont ignorés.
 
 Les colonnes sont retrouvées **par leur titre** (ligne d'en-tête), pas par leur position : tu peux en ajouter ou les déplacer.
 

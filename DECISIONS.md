@@ -80,3 +80,9 @@ Mission du 10/12/2026 (synchronisation chiffrée ordi ↔ appli, courses). Tu n'
 - **Profils et cartes** : images réduites et rangées dans `public/courses/<id>/` (infos publiques de la course, rien de personnel).
 - **Èze et SaintéLyon** : fiches simples (lieu, distance connue) ; ravitos et matériel « à compléter » quand les règlements 2027 sortent.
 - **Objectifs et chronos** : uniquement dans le profil privé chiffré. Le tracé GPX de Chianti est chiffré dans le dépôt privé et relié tout seul à la course.
+
+## Finitions (étape 10)
+
+- **Purge de l'historique** : non faite (ta règle). Les textes à effacer sont forcément personnels, donc la liste de remplacements et le « mailmap » (pour ton e-mail du 1er commit) ne sont **pas** dans le dépôt : je te les ai envoyés à part, à ranger dans `~/Desktop/Plan trail Claude`. La commande a été testée sur une copie jetable : l'historique ressort propre et les fichiers actuels sont identiques.
+- **Jeton** : expiration conseillée à 1 an (GitHub n'autorise pas « jamais » pour les jetons fine-grained dans la plupart des comptes).
+- **Bug corrigé** : `init-donnees` effaçait deux fois le fichier de départ (erreur au 2e effacement). Le test Mac vérifie maintenant l'envoi chiffré puis l'effacement de ce fichier.
