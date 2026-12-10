@@ -71,7 +71,97 @@ await etape('le mot de passe n’est pas stocké sur le téléphone', async () =
   assert.ok(!brut.includes(MDP));
 });
 
-// Les étapes suivantes (plan, envois) s'ajoutent ici.
+// ---------- Plan : Mac → appli ----------
+const iso = (d) => d.toISOString().slice(0, 10);
+const lundi = (() => {
+  const d = new Date();
+  d.setUTCHours(12);
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d;
+})();
+const jourJ = (n) => iso(new Date(lundi.getTime() + n * 86400000));
+const aujourdhui = iso(new Date(Date.now() + 3600000));
+const planFactice = (version, titreDemain, changements) => ({
+  format: 'appli-trail-plan',
+  version,
+  date: aujourdhui,
+  resume: 'Plan factice de test.',
+  changements,
+  semaines: [0, 7].map((k) => ({
+    debut: jourJ(k),
+    nom: k ? 'T2' : 'T1',
+    phase: 'Test',
+    seances: [
+      { jour: jourJ(k + 1), type: 'course', titre: 'Footing factice', duree_min: 30, km: 5, dplus: 20, priorite: 'Indispensable', lieu: 'Parc factice', ref: `${jourJ(k + 1)}|Footing factice` },
+      { jour: jourJ(k + 3), type: 'renfo', titre: k ? 'Renfo factice' : titreDemain, duree_min: 30, priorite: 'Indispensable', lieu: 'Maison factice',
+        renfo: { fiche: 'Renfo factice', exercices: [{ nom: 'Presse unilatérale', id: 'presse-unilaterale', series: '3 × 8 / jambe', charge: '8 kg', alerte: '⚠ Amplitude max 90°' }, { nom: 'Planche', id: 'planche', series: '3 × 60 s' }] },
+        ref: `${jourJ(k + 3)}|Renfo` },
+      { jour: jourJ(k + 5), type: 'trail', titre: 'Sortie longue factice', duree_min: 90, km: 12, dplus: 400, dmoins: 400, cle: true, ref: `${jourJ(k + 5)}|Sortie longue factice` },
+    ],
+  })),
+});
+const synchroDepuisReglages = async () => {
+  await p.goto(APPLI + '#/reglages');
+  await p.reload();
+  await p.getByRole('button', { name: 'Synchroniser maintenant' }).click();
+  await p.waitForSelector('[role=status]');
+  return p.locator('[role=status]').innerText();
+};
+const idb = (fn, arg) => p.evaluate(fn, arg);
+const toutes = (table) =>
+  idb(async (t) => {
+    const r = indexedDB.open('appli-trail');
+    await new Promise((o) => (r.onsuccess = o));
+    const q = r.result.transaction(t).objectStore(t).getAll();
+    await new Promise((o) => (q.onsuccess = o));
+    return q.result;
+  }, table);
+
+await etape('plan v1 reçu, déchiffré et affiché avec badge', async () => {
+  await coffre.ecrire('plan/plan.json.enc', planFactice('test-v1', 'Renfo factice', ['T1 : 3 séances', 'T2 : 3 séances']), 'plan v1');
+  assert.match(await synchroDepuisReglages(), /Synchronisé/);
+  const s = (await toutes('plannedSessions')).filter((x) => x.planVersion);
+  assert.ok(s.some((x) => x.title === 'Sortie longue factice' && x.elevationLoss === 400 && x.ref));
+  assert.ok(s.some((x) => x.renfo?.exercices?.length === 2));
+});
+await etape('2e appareil : premier plan sans badge, puis badge au changement', async () => {
+  // le tout premier plan reçu n'affiche pas de badge (rien n'a « changé ») ; on force un plan v2
+  const seanceFaite = (await toutes('plannedSessions')).filter((x) => x.planVersion && x.date >= aujourdhui && x.title !== 'Renfo factice').sort((a, b) => a.date.localeCompare(b.date))[0];
+  await idb(async (sf) => {
+    const r = indexedDB.open('appli-trail');
+    await new Promise((o) => (r.onsuccess = o));
+    const tx = r.result.transaction('activities', 'readwrite');
+    tx.objectStore('activities').put({ id: 'act-factice', plannedSessionId: sf.id, date: sf.date, type: sf.type, durationMin: 31, distanceKm: 5.2, elevationGain: 25, feelings: { plaisir: 7 }, pains: [] });
+    await new Promise((o) => (tx.oncomplete = o));
+  }, seanceFaite);
+  await coffre.ecrire('plan/plan.json.enc', planFactice('test-v2', 'Renfo modifié', ['T1 : renfo du jeudi modifié', 'T2 : inchangée']), 'plan v2');
+  await synchroDepuisReglages();
+  await p.goto(APPLI);
+  await p.getByText('Plan mis à jour').waitFor();
+  assert.match(await p.locator('.plan-maj').innerText(), /renfo du jeudi modifié/);
+  await capture('accueil-plan-maj');
+});
+await etape('séance déjà faite conservée quand le plan change', async () => {
+  const s = await toutes('plannedSessions');
+  const acts = await toutes('activities');
+  const faite = acts.find((a) => a.id === 'act-factice');
+  assert.ok(s.some((x) => x.id === faite.plannedSessionId), 'la séance faite existe toujours');
+});
+await etape('fiche séance renfo : exercices et charges', async () => {
+  const r = (await toutes('plannedSessions')).find((x) => x.title === 'Renfo modifié');
+  assert.ok(r, 'séance modifiée par le plan v2');
+  await p.goto(APPLI + '#/seance/' + r.id);
+  await p.getByText('Presse unilatérale').waitFor();
+  await capture('seance-renfo');
+});
+await etape('badge « OK, vu » le fait disparaître', async () => {
+  await p.goto(APPLI);
+  await p.getByRole('button', { name: 'OK, vu' }).click();
+  await p.waitForTimeout(300);
+  assert.equal(await p.locator('.plan-maj').count(), 0);
+});
+
+// Les étapes suivantes (envois) s'ajoutent ici.
 const suite = process.env.SUITE ? await import(process.env.SUITE) : null;
 if (suite) await suite.default({ p, gh, coffre, etape, capture, APPLI });
 

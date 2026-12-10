@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { RenfoPrevuCarte } from '../components/RenfoPrevuCarte';
 import { NATURE, natureDe } from '../lib/nature';
 import { Topo } from '../components/Decor';
 import { JaugeZones, zonesCibles } from '../components/Intensite';
@@ -91,6 +92,7 @@ export function SeanceDetail({ id }: { id: string }) {
           <span className="hs-nature">
             {s.type === 'Running' ? NATURE[natureDe(s)].label : SESSION_LOOK[s.type].label}
             {s.isKey ? ' · ★ clé' : ''}
+            {s.priority ? ` · ${s.priority}` : ''}
           </span>
         </div>
         <h1 className="hs-titre" style={{ margin: 0 }}>
@@ -101,6 +103,7 @@ export function SeanceDetail({ id }: { id: string }) {
             {s.durationMin ? <span>{formatDuration(s.durationMin)}</span> : null}
             {s.distanceKm ? <span>{formatNumber(s.distanceKm)} km</span> : null}
             {s.elevationGain ? <span>{formatNumber(s.elevationGain, 0)} m D+</span> : null}
+            {s.elevationLoss ? <span>{formatNumber(s.elevationLoss, 0)} m D−</span> : null}
             {s.intensity && !zonesCibles(s.intensity) ? <span>{s.intensity}</span> : null}
           </div>
         )}
@@ -117,6 +120,19 @@ export function SeanceDetail({ id }: { id: string }) {
         </div>
       )}
 
+
+      {s.location && (
+        <div className="list">
+          <div className="row">
+            <span className="row-main">
+              <span className="row-sub">Où</span>
+              <span className="row-title">{s.location}</span>
+            </span>
+          </div>
+        </div>
+      )}
+
+      {s.renfo && <RenfoPrevuCarte r={s.renfo} />}
 
       {(s.instructions || s.note) && (
         <section className="card" style={{ gap: 8 }}>

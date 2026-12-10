@@ -70,6 +70,37 @@ export interface PlannedSession {
   source?: Source;
   /** Version du fichier plan qui a créé cette séance */
   planVersion?: string;
+  /** Priorité donnée par le plan Excel : « Indispensable », « Ce serait bien », « Optionnel » */
+  priority?: string;
+  /** Lieu conseillé */
+  location?: string;
+  elevationLoss?: number;
+  /** Détail d'une séance de renfo (exercices, séries, charges), relié au module Renfo */
+  renfo?: RenfoPrevu;
+  /** Clé de la ligne du plan Excel (date|séance) : sert à remplir l'Excel au retour */
+  ref?: string;
+}
+
+export interface RenfoPrevu {
+  /** Nom de la fiche (« Renfo ultra salle », « Descente niveau 2 »…) */
+  fiche: string;
+  lieu?: string;
+  /** Séance du module Renfo à lancer en mode guidé (ex. « qualite-descente ») et son niveau */
+  seance?: string;
+  niveau?: number;
+  exercices: RenfoExercicePrevu[];
+  regle?: string;
+}
+export interface RenfoExercicePrevu {
+  nom: string;
+  /** Exercice du module Renfo (fiche animée), si reconnu */
+  id?: string;
+  series?: string;
+  tempo?: string;
+  charge?: string;
+  repos?: string;
+  consigne?: string;
+  alerte?: string;
 }
 
 export interface Feelings {
