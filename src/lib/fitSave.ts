@@ -1,4 +1,4 @@
-// Enregistrement d'une séance importée (.fit ou historique Suunto) : séance réalisée + trace.
+// Enregistrement d'une séance importée (.fit ou historique Suunto) : seulement le résumé de la séance.
 import { db, newId } from '../db/db';
 import type { Activity, Feelings, PainEntry, PlannedSession, Source } from '../db/types';
 import type { FitSummary } from './fit';
@@ -99,8 +99,7 @@ export async function saveImported(s: FitSummary, sessionId: string | null, debr
       vamDown: keep(s.vamDown, 'vamDown'),
     };
     await db.activities.put(a);
-    // la trace n'est remplacée que si le nouveau fichier en contient une
-    if (s.points.length) await db.tracks.put({ id, points: s.points });
+    // Confidentialité : du .fit on ne garde QUE le résumé (pas de trace, et jamais de position GPS)
     return { activityId: id, sessionId: sid };
   });
 }

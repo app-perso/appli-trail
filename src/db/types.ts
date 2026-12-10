@@ -134,6 +134,12 @@ export interface Activity {
   rpe?: number;
   note?: string;
   nutrition?: { carbsG?: number; notes?: string };
+  /** Sensations générales 1-5 (colonne « Sensations » du plan Excel) */
+  sensations?: number;
+  /** Douleur rotule 0-10 (colonne « Rotule » du plan Excel) */
+  rotule?: number;
+  /** Renfo réalisé : charges et répétitions par exercice */
+  renfo?: { nom: string; prevu?: string; reps?: string; chargeKg?: number }[];
   source?: Source;
   // --- Données montre (import .fit ou historique Suunto) ---
   /** Départ exact (ISO, UTC) — sert à repérer les doublons */

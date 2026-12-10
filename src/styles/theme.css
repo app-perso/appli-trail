@@ -2946,3 +2946,9 @@ button.row:disabled {
 .renfo-prevu td { padding: 8px 4px; border-top: 1px solid var(--pill-line); vertical-align: top; }
 .renfo-prevu .ex { font-weight: 600; font-size: 14px; }
 .renfo-prevu .alerte { color: #b5530f; }
+.charges-renfo { display: flex; flex-direction: column; gap: 8px; }
+.charge-ligne { display: grid; grid-template-columns: 1fr 92px 58px; gap: 6px; align-items: center; }
+.charge-nom { font-size: 14px; font-weight: 600; line-height: 1.25; }
+.charge-champ { width: 100%; min-width: 0; padding: 8px; border-radius: 10px; border: 1px solid var(--pill-line); background: var(--card); color: inherit; font: inherit; font-size: 14px; }
+.charge-champ.kg { text-align: right; }
+.charge-prevu { display: block; font-weight: 400; }
