@@ -149,6 +149,16 @@ export function Semaine({ weekParam }: { weekParam?: string }) {
         })}
       </div>
 
+      <div className="list">
+        <a className="row" href={href('renfo')}>
+          <span className="row-main">
+            <span className="row-title">Renfo</span>
+            <span className="row-sub">Séances guidées et bibliothèque d’exercices</span>
+          </span>
+          <span className="row-chev" aria-hidden="true" />
+        </a>
+      </div>
+
       {prep.weeks.length > 0 && (
         <a className="card" href={prep.target ? href('course', prep.target.id) : href('courses')} style={{ textDecoration: 'none', gap: 10 }}>
           <div className="card-row">

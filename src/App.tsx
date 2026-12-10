@@ -18,6 +18,7 @@ import { ImportSeance } from './screens/ImportSeance';
 import { Checkin } from './screens/Checkin';
 import { Debrief } from './screens/Debrief';
 import { Coach } from './screens/Coach';
+import { Renfo } from './screens/Renfo';
 import { Charge } from './screens/Charge';
 import { Progression } from './screens/Progression';
 import { Courses } from './screens/Courses';
@@ -36,6 +37,7 @@ const NAV_OF: Partial<Record<RouteName, RouteName>> = {
   plan: 'semaine',
   seance: 'semaine',
   import: 'accueil',
+  renfo: 'semaine',
 };
 
 export function App() {
@@ -74,6 +76,7 @@ export function App() {
       {route === 'parcours' && <Parcours />}
       {route === 'semaine' && <Semaine key={params[0] ?? 'c'} weekParam={params[0]} />}
       {route === 'coach' && <Coach />}
+      {route === 'renfo' && <Renfo params={params} />}
       {route === 'import' && <ImportSeance key={params[0] ?? 'nouvelle'} sessionId={params[0]} />}
       {route === 'seance' && <SeanceDetail key={params[0]} id={params[0] ?? ''} />}
       {route !== 'debrief' && route !== 'import' && <NavBar route={NAV_OF[route] ?? route} />}

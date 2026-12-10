@@ -1,8 +1,8 @@
 // Routage par « # » dans l'adresse (compatible GitHub Pages) : #/checkin, #/debrief/<id>…
 import { useEffect, useState } from 'react';
 
-export type RouteName = 'accueil' | 'checkin' | 'charge' | 'parcours' | 'reglages' | 'debrief' | 'plan' | 'progression' | 'courses' | 'course' | 'semaine' | 'seance' | 'coach' | 'import';
-const ROUTES: RouteName[] = ['accueil', 'checkin', 'charge', 'parcours', 'reglages', 'debrief', 'plan', 'progression', 'courses', 'course', 'semaine', 'seance', 'coach', 'import'];
+export type RouteName = 'accueil' | 'checkin' | 'charge' | 'parcours' | 'reglages' | 'debrief' | 'plan' | 'progression' | 'courses' | 'course' | 'semaine' | 'seance' | 'coach' | 'import' | 'renfo';
+const ROUTES: RouteName[] = ['accueil', 'checkin', 'charge', 'parcours', 'reglages', 'debrief', 'plan', 'progression', 'courses', 'course', 'semaine', 'seance', 'coach', 'import', 'renfo'];
 
 export interface Route {
   name: RouteName;

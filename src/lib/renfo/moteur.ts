@@ -176,3 +176,21 @@ export function texteDuree(v: number | string | undefined): string {
 }
 
 export const texteMinutes = (v: number | string | undefined): string => (v === undefined ? '' : typeof v === 'number' ? `${v} min` : `${texteFourchette(v)} min`);
+
+/** « 3 × 10 rép. par côté · tempo 3-0-1-1 » : résumé des paramètres d'un exercice dans la séance. */
+export function resumeParams(p: ParamsExercice): string {
+  const parts: string[] = [];
+  const fois = p.series && p.series > 1 ? `${p.series} × ` : '';
+  const cote = p.unilateral ? ' par côté' : '';
+  if (p.reps !== undefined) parts.push(`${fois}${texteFourchette(p.reps)} rép.${cote}`);
+  else if (p.duree_s !== undefined) parts.push(`${fois}${texteDuree(p.duree_s)}${cote}`);
+  if (p.tempo) parts.push(`tempo ${p.tempo}`);
+  if (p.charge) parts.push(p.charge);
+  if (p.repos_s) parts.push(`repos ${texteDuree(p.repos_s)}`);
+  return parts.join(' · ');
+}
+
+/** Instant de la boucle (0 à 1) montré en image fixe : la position « arrivée » de l'animation. */
+export function instantArrivee(a: { poses: { t: number }[]; arrivee?: number }): number {
+  return a.poses[Math.min(a.arrivee ?? 1, a.poses.length - 1)].t;
+}
