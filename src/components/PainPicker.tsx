@@ -38,7 +38,7 @@ export function PainPicker(props: { value: PainEntry[]; onChange: (v: PainEntry[
           + zone
         </button>
       </div>
-      {props.value.length === 0 && <span className="small muted">Aucune douleur : parfait 👌</span>}
+      {props.value.length === 0 && <span className="small muted">Aucune douleur</span>}
 
       {advice && (
         <div className={`advice ${advice.level}`} role="note">

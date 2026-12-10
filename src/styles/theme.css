@@ -218,10 +218,10 @@ a {
 
 /* ---------- Cartes ---------- */
 .card {
-  border-radius: 28px;
+  border-radius: 18px;
   background: var(--card);
   border: 1px solid var(--card-line);
-  box-shadow: var(--shadow);
+  box-shadow: none;
   padding: 16px 18px;
   display: flex;
   flex-direction: column;
@@ -293,7 +293,7 @@ a {
 .btn-primary {
   background: var(--grad-coral);
   color: #fff;
-  box-shadow: 0 14px 30px rgba(255, 90, 54, 0.3);
+  box-shadow: none;
 }
 .btn-secondary {
   background: var(--soft);
@@ -311,7 +311,7 @@ a {
   border-radius: 50%;
   border: 1px solid var(--card-line);
   background: var(--card);
-  box-shadow: 0 6px 18px rgba(70, 50, 140, 0.1);
+  box-shadow: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -431,7 +431,7 @@ a {
   border-radius: 20px;
   background: var(--card);
   border: 1px solid var(--card-line);
-  box-shadow: var(--shadow);
+  box-shadow: none;
   text-decoration: none;
   font-size: 14px;
 }
@@ -460,7 +460,7 @@ a {
   border-radius: 999px;
   background: var(--nav);
   border: 1px solid var(--card-line);
-  box-shadow: var(--shadow);
+  box-shadow: none;
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   display: grid;
@@ -543,7 +543,7 @@ a {
   color: var(--nav-on-ink);
   font-size: 14px;
   font-weight: 600;
-  box-shadow: var(--shadow);
+  box-shadow: none;
   animation: fade-in 180ms ease-out;
 }
 
@@ -957,7 +957,7 @@ details summary {
   flex-direction: column;
   gap: 6px;
   padding: 10px;
-  border-radius: 24px;
+  border-radius: 18px;
   background: var(--card);
   border: 1px solid var(--card-line);
   transition: background-color 150ms ease, box-shadow 150ms ease;
@@ -1030,7 +1030,7 @@ details summary {
   pointer-events: none;
   transition: none;
   background: var(--bg);
-  box-shadow: 0 18px 40px rgba(40, 30, 90, 0.28);
+  box-shadow: none;
 }
 .plan-title {
   font-weight: 600;
@@ -1068,7 +1068,7 @@ details summary {
   gap: 12px;
   align-items: flex-start;
   padding: 12px 14px;
-  border-radius: 22px;
+  border-radius: 18px;
 }
 .alert-card.stop {
   background: rgba(255, 90, 54, 0.14);
@@ -1108,10 +1108,10 @@ details summary {
   gap: 8px;
 }
 .tile {
-  border-radius: 22px;
+  border-radius: 18px;
   background: var(--card);
   border: 1px solid var(--card-line);
-  box-shadow: 0 10px 30px rgba(70, 50, 140, 0.08);
+  box-shadow: none;
   padding: 12px;
   display: flex;
   flex-direction: column;
@@ -1122,7 +1122,7 @@ details summary {
   background: var(--grad-coral);
   border-color: transparent;
   color: #fff;
-  box-shadow: 0 10px 30px rgba(255, 90, 54, 0.25);
+  box-shadow: none;
 }
 .tile .t-label {
   font-size: 11px;
@@ -1180,7 +1180,7 @@ details summary {
   white-space: nowrap;
   display: flex;
   align-items: center;
-  box-shadow: 0 4px 12px rgba(40, 30, 90, 0.1);
+  box-shadow: none;
   transition: background-color 180ms ease, color 180ms ease;
 }
 .peak-pill span.on {
@@ -1207,7 +1207,7 @@ details summary {
 }
 .race-fiche {
   margin: 6px 8px 8px;
-  border-radius: 22px;
+  border-radius: 18px;
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
@@ -1228,9 +1228,9 @@ details summary {
 .sec {
   position: relative;
   border: 1px solid var(--card-line);
-  border-radius: 24px;
+  border-radius: 18px;
   background: var(--card);
-  box-shadow: 0 8px 24px rgba(70, 50, 140, 0.07);
+  box-shadow: none;
   padding: 14px 16px 14px 60px;
   display: flex;
   flex-direction: column;
@@ -1311,9 +1311,9 @@ details summary {
 }
 .route-card {
   border: 1px solid var(--card-line);
-  border-radius: 22px;
+  border-radius: 18px;
   background: var(--card);
-  box-shadow: 0 8px 24px rgba(70, 50, 140, 0.07);
+  box-shadow: none;
   padding: 11px 14px;
   display: flex;
   flex-direction: column;
@@ -1323,8 +1323,8 @@ details summary {
   transition: box-shadow 150ms ease, border-color 150ms ease;
 }
 .route-card[aria-pressed='true'] {
-  border-color: #ff7a45;
-  box-shadow: 0 0 0 2px rgba(255, 138, 92, 0.35), 0 8px 24px rgba(70, 50, 140, 0.07);
+  border-color: transparent;
+  box-shadow: 0 0 0 2px var(--accent);
 }
 .route-tag {
   flex-shrink: 0;
@@ -1339,9 +1339,9 @@ details summary {
 }
 .map-card {
   position: relative;
-  border-radius: 28px;
+  border-radius: 18px;
   overflow: hidden;
-  box-shadow: var(--shadow);
+  box-shadow: none;
   border: 1px solid var(--card-line);
 }
 .map-title {
@@ -1628,11 +1628,11 @@ a.card {
   align-items: center;
   gap: 12px;
   padding: 14px 16px;
-  border-radius: 22px;
+  border-radius: 18px;
   background: var(--grad-violet);
   color: #fff;
   text-decoration: none;
-  box-shadow: 0 12px 30px rgba(94, 92, 230, 0.3);
+  box-shadow: none;
   transition: transform 120ms ease;
 }
 .checkin-prompt:active {
@@ -1666,7 +1666,7 @@ a.card {
   border-radius: 20px;
   background: var(--card);
   border: 1px solid var(--card-line);
-  box-shadow: var(--shadow);
+  box-shadow: none;
   text-decoration: none;
   color: var(--ink);
   border-left: 4px solid #5e5ce6;
@@ -1712,7 +1712,7 @@ a.card {
   background: var(--card);
   border: 1px solid var(--card-line);
   border-bottom-left-radius: 6px;
-  box-shadow: 0 6px 18px rgba(70, 50, 140, 0.06);
+  box-shadow: none;
 }
 .bubble.me {
   align-self: flex-end;
@@ -1804,10 +1804,10 @@ a.card {
   gap: 14px;
   min-height: 92px;
   padding: 18px 20px;
-  border-radius: 24px;
+  border-radius: 18px;
   background: var(--grad-coral);
   color: #fff;
-  box-shadow: 0 14px 30px rgba(255, 90, 54, 0.3);
+  box-shadow: none;
   cursor: pointer;
   font-size: 16px;
   transition: transform 150ms ease, box-shadow 150ms ease;
@@ -2295,7 +2295,7 @@ body {
   background: var(--fill);
 }
 .slider input[type='range'] {
-  --fill: var(--accent);
+  --fill: linear-gradient(var(--accent), var(--accent));
 }
 .banner {
   border-radius: 14px;
@@ -3001,4 +3001,51 @@ button.row:disabled {
   font-size: 22px;
   font-weight: 700;
   pointer-events: none;
+}
+
+/* Derniers restes de l'ancien style */
+.fit-drop {
+  background: var(--accent);
+  text-decoration: none;
+  border-radius: 18px;
+}
+.fit-drop b,
+.fit-drop span {
+  text-decoration: none;
+}
+.route-card {
+  border: 0;
+}
+
+/* Interrupteur iOS */
+.switch {
+  -webkit-appearance: none;
+  appearance: none;
+  flex-shrink: 0;
+  position: relative;
+  width: 51px;
+  height: 31px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--track);
+  transition: background-color 200ms ease;
+  cursor: pointer;
+}
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 200ms ease;
+}
+.switch:checked {
+  background: #34c759;
+}
+.switch:checked::after {
+  transform: translateX(20px);
 }

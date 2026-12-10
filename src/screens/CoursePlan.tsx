@@ -244,7 +244,7 @@ export function CoursePlan({ raceId }: { raceId: string }) {
 }
 
 function SectionCard({ s, last, onEdit }: { s: Section; last: boolean; onEdit: () => void }) {
-  const bg = s.night ? 'var(--grad-violet)' : s.hardest ? 'linear-gradient(135deg, #ff5a36, #ff7a45)' : last ? 'linear-gradient(135deg, #14B894, #6FDDB3)' : 'linear-gradient(135deg, #ff9f0a, #ff7a45)';
+  const bg = s.night ? '#5856d6' : s.hardest ? '#ff9f0a' : last ? 'var(--accent)' : '#8e8e93';
   return (
     <button type="button" className="sec" onClick={onEdit} aria-label={`Section ${s.index}, ${s.from} vers ${s.to}, passage ${formatClock(s.clock)}. Toucher pour modifier les consignes.`}>
       <span className="num" style={{ background: bg }}>
