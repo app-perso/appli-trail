@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSy
 import { homedir, platform } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
+import { Writable } from 'node:stream';
 import { Coffre } from '../../src/lib/prive/coffre.ts';
 import type { ConfigDepot } from '../../src/lib/prive/depot.ts';
 
@@ -75,10 +76,20 @@ export function horodatage(d = new Date()) {
 }
 export const aujourdhui = () => horodatage().slice(0, 10);
 
-export async function demander(question: string): Promise<string> {
-  const rl = createInterface({ input: process.stdin, output: process.stdout });
-  const r = await rl.question(question);
+/** Pose une question dans le Terminal. secret = true : ce qui est tapé ou collé ne s'affiche pas. */
+export async function demander(question: string, secret = false): Promise<string> {
+  if (!secret || !process.stdin.isTTY) {
+    const rl = createInterface({ input: process.stdin, output: process.stdout });
+    const r = await rl.question(question);
+    rl.close();
+    return r.trim();
+  }
+  process.stdout.write(question);
+  const muet = new Writable({ write: (_morceau, _enc, fini) => fini() });
+  const rl = createInterface({ input: process.stdin, output: muet, terminal: true });
+  const r = await rl.question('');
   rl.close();
+  process.stdout.write(r.trim() ? '•••••••• (reçu, masqué)\n' : '\n');
   return r.trim();
 }
 
