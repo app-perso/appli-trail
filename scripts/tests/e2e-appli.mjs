@@ -93,7 +93,7 @@ const planFactice = (version, titreDemain, changements) => ({
     phase: 'Test',
     seances: [
       { jour: jourJ(k + 1), type: 'course', titre: 'Footing factice', duree_min: 30, km: 5, dplus: 20, priorite: 'Indispensable', lieu: 'Parc factice', ref: `${jourJ(k + 1)}|Footing factice` },
-      { jour: jourJ(k + 3), type: 'renfo', titre: k ? 'Renfo factice' : titreDemain, duree_min: 30, priorite: 'Indispensable', lieu: 'Maison factice',
+      { jour: jourJ(k + 3), type: 'renfo', titre: k ? titreDemain : 'Renfo factice', duree_min: 30, priorite: 'Indispensable', lieu: 'Maison factice',
         renfo: { fiche: 'Renfo factice', exercices: [{ nom: 'Presse unilatérale', id: 'presse-unilaterale', series: '3 × 8 / jambe', charge: '8 kg', alerte: '⚠ Amplitude max 90°' }, { nom: 'Planche', id: 'planche', series: '3 × 60 s' }] },
         ref: `${jourJ(k + 3)}|Renfo` },
       { jour: jourJ(k + 5), type: 'trail', titre: 'Sortie longue factice', duree_min: 90, km: 12, dplus: 400, dmoins: 400, cle: true, ref: `${jourJ(k + 5)}|Sortie longue factice` },
