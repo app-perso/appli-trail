@@ -1,0 +1,122 @@
+{
+  "id": "eversion-inversion-elastique",
+  "nom": "Éversion et inversion de cheville à l'élastique",
+  "categorie": "mollets-chevilles",
+  "mouvement": "chevilles",
+  "muscles": [
+    "péroniers",
+    "tibial postérieur",
+    "stabilisateurs de la cheville"
+  ],
+  "unilateral": true,
+  "lieux": {
+    "maison": {
+      "materiel": [
+        "elastique"
+      ],
+      "note": "Assis au sol, élastique autour de l'avant du pied, tenu dans la main ou accroché à un pied de table."
+    },
+    "maison-equipee": {
+      "materiel": [
+        "elastique"
+      ],
+      "note": "Assis au sol ou sur une chaise, élastique accroché à un meuble lourd."
+    }
+  },
+  "description": {
+    "depart": "Assis au sol, jambe tendue devant toi, talon posé. Passe l'élastique autour de l'avant du pied et tiens-le sur le côté : à l'intérieur pour l'éversion, à l'extérieur pour l'inversion.",
+    "execution": [
+      "Éversion : tourne la plante du pied vers l'extérieur contre l'élastique, sans bouger le genou.",
+      "Reviens lentement au centre.",
+      "Inversion : change le côté de l'élastique et tourne la plante du pied vers l'intérieur.",
+      "Fais toutes les répétitions d'un côté, puis de l'autre, puis change de pied."
+    ],
+    "respiration": "Respire normalement.",
+    "tempo": "2-0-1-0"
+  },
+  "consignes": [
+    "Seul le pied bouge : le genou et la jambe restent immobiles.",
+    "Mouvement lent, surtout au retour.",
+    "Commence par la cheville la plus fragile."
+  ],
+  "erreurs": [
+    "Tourner toute la jambe au lieu de la cheville.",
+    "Laisser l'élastique ramener le pied d'un coup.",
+    "Élastique trop dur : l'amplitude devient minuscule."
+  ],
+  "variantes": {
+    "faciles": [
+      {
+        "nom": "Sans élastique",
+        "note": "Le mouvement seul, lentement."
+      }
+    ],
+    "difficiles": [
+      {
+        "nom": "Élastique plus dur"
+      },
+      {
+        "nom": "Retour en 3 secondes"
+      }
+    ]
+  },
+  "animation": {
+    "duree_ms": 3000,
+    "ancrage": {
+      "joint": "hanche",
+      "x": -40,
+      "y": 8
+    },
+    "arrivee": 1,
+    "decor": [
+      {
+        "type": "elastique",
+        "entre": [
+          "orteil_av",
+          "poignet"
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "t": 0,
+        "tronc": -8,
+        "tete": -2,
+        "jambes": {
+          "cuisse": 88,
+          "tibia": 88,
+          "pied": 178
+        },
+        "bras": {
+          "haut": 40,
+          "avant": 70
+        }
+      },
+      {
+        "t": 0.35,
+        "jambe_av": {
+          "pied": 150
+        }
+      },
+      {
+        "t": 0.5
+      },
+      {
+        "t": 1,
+        "jambe_av": {
+          "pied": 178
+        }
+      }
+    ]
+  },
+  "equivalences": {
+    "salle": {
+      "exercice": "unipodal-coussin",
+      "note": "Sans élastique, travaille la cheville en équilibre sur une jambe."
+    },
+    "dehors": {
+      "exercice": "unipodal-coussin",
+      "note": "Équilibre sur une jambe, sur l’herbe."
+    }
+  }
+}

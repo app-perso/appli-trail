@@ -1,0 +1,155 @@
+{
+  "id": "unipodal-coussin",
+  "nom": "Équilibre unipodal sur coussin",
+  "categorie": "mollets-chevilles",
+  "mouvement": "proprioception",
+  "muscles": [
+    "stabilisateurs de la cheville",
+    "mollets",
+    "moyen fessier"
+  ],
+  "unilateral": true,
+  "lieux": {
+    "maison": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Sur un coussin de canapé ou une serviette pliée ; près d'un mur pour se rattraper."
+    },
+    "maison-equipee": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Sur un coussin ou un plateau d'équilibre."
+    },
+    "salle": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Sur un coussin d'équilibre ou un tapis plié."
+    },
+    "dehors": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Sur l'herbe, ou sur une racine plate pour plus de difficulté."
+    }
+  },
+  "description": {
+    "depart": "Debout sur un pied, posé au centre d'un coussin. L'autre genou légèrement levé. Genou d'appui à peine fléchi, regard droit devant.",
+    "execution": [
+      "Tiens l'équilibre pendant la durée prévue, en laissant la cheville faire de petites corrections.",
+      "Si c'est facile, ferme les yeux.",
+      "Si tu poses le pied, repars simplement.",
+      "Change de jambe."
+    ],
+    "respiration": "Respire calmement, sans bloquer.",
+    "tempo": "0-0-0-0"
+  },
+  "consignes": [
+    "Genou d'appui souple, jamais verrouillé.",
+    "Bassin horizontal : il ne doit pas tomber du côté de la jambe levée.",
+    "Commence par la cheville la plus fragile."
+  ],
+  "erreurs": [
+    "Genou tendu et bloqué.",
+    "Bras qui moulinent pour se rattraper : ralentis, recommence.",
+    "Pied d'appui qui s'écrase vers l'intérieur."
+  ],
+  "variantes": {
+    "faciles": [
+      {
+        "nom": "Au sol, sans coussin"
+      },
+      {
+        "nom": "Une main contre le mur"
+      }
+    ],
+    "difficiles": [
+      {
+        "nom": "Yeux fermés"
+      },
+      {
+        "nom": "Tourner la tête lentement"
+      }
+    ]
+  },
+  "animation": {
+    "duree_ms": 4000,
+    "ancrage": {
+      "joint": "cheville_av",
+      "x": 0,
+      "y": 12
+    },
+    "arrivee": 1,
+    "decor": [
+      {
+        "type": "coussin",
+        "joint": "cheville_av"
+      }
+    ],
+    "poses": [
+      {
+        "t": 0,
+        "tronc": 2,
+        "jambe_av": {
+          "cuisse": 6,
+          "tibia": -2,
+          "pied": 90
+        },
+        "jambe_ar": {
+          "cuisse": 45,
+          "tibia": -30,
+          "pied": 80
+        },
+        "bras": {
+          "haut": 25,
+          "avant": 25
+        },
+        "bras_ar": {
+          "haut": -25,
+          "avant": -25
+        }
+      },
+      {
+        "t": 0.3,
+        "tronc": -2,
+        "jambe_av": {
+          "cuisse": 4,
+          "tibia": 0,
+          "pied": 92
+        },
+        "bras": {
+          "haut": 35,
+          "avant": 30
+        }
+      },
+      {
+        "t": 0.65,
+        "tronc": 3,
+        "jambe_av": {
+          "cuisse": 7,
+          "tibia": -3,
+          "pied": 88
+        },
+        "bras": {
+          "haut": 20,
+          "avant": 20
+        }
+      },
+      {
+        "t": 1,
+        "tronc": 2,
+        "jambe_av": {
+          "cuisse": 6,
+          "tibia": -2,
+          "pied": 90
+        },
+        "bras": {
+          "haut": 25,
+          "avant": 25
+        }
+      }
+    ]
+  }
+}

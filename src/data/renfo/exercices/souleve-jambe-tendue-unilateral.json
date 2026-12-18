@@ -1,0 +1,156 @@
+{
+  "id": "souleve-jambe-tendue-unilateral",
+  "nom": "Soulevé de terre jambe tendue, sur une jambe",
+  "categorie": "hanches-fessiers",
+  "mouvement": "charniere-hanche",
+  "muscles": [
+    "ischio-jambiers",
+    "fessiers",
+    "lombaires",
+    "stabilisateurs de la cheville"
+  ],
+  "unilateral": true,
+  "lieux": {
+    "maison": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Au poids du corps, une bouteille d'eau dans chaque main pour charger un peu."
+    },
+    "maison-equipee": {
+      "materiel": [
+        "halteres",
+        "kettlebell"
+      ],
+      "note": "Un haltère dans chaque main, ou une kettlebell dans la main opposée à la jambe d'appui."
+    },
+    "salle": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Avec des haltères ou une kettlebell de la salle."
+    },
+    "dehors": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Au poids du corps, sur un sol plat."
+    }
+  },
+  "description": {
+    "depart": "Debout sur une jambe, genou d'appui légèrement fléchi. Haltères dans les mains, bras tendus devant les cuisses. Dos droit, épaules basses.",
+    "execution": [
+      "Penche le buste vers l'avant en poussant les fesses vers l'arrière, pendant que la jambe libre part en arrière, dans le prolongement du dos.",
+      "Descends jusqu'à sentir l'étirement derrière la cuisse d'appui, dos toujours plat (buste presque horizontal).",
+      "Remonte en serrant le fessier de la jambe d'appui.",
+      "Fais toutes les répétitions, puis change de jambe."
+    ],
+    "respiration": "Inspire en descendant, expire en remontant.",
+    "tempo": "2-0-1-0"
+  },
+  "consignes": [
+    "Dos plat du début à la fin : la tête, le dos et la jambe arrière forment une ligne.",
+    "Le mouvement vient de la hanche : le genou d'appui garde le même petit pli.",
+    "Bassin face au sol : il ne doit pas s'ouvrir sur le côté."
+  ],
+  "erreurs": [
+    "Arrondir le dos pour aller plus bas.",
+    "Plier puis tendre le genou d'appui (ça devient un squat).",
+    "Bassin qui s'ouvre, jambe arrière tournée vers l'extérieur."
+  ],
+  "variantes": {
+    "faciles": [
+      {
+        "nom": "Pointe du pied arrière posée au sol",
+        "note": "Pour l'équilibre."
+      },
+      {
+        "nom": "Sans charge"
+      }
+    ],
+    "difficiles": [
+      {
+        "nom": "Charge plus lourde"
+      },
+      {
+        "nom": "Descente en 3 secondes"
+      }
+    ]
+  },
+  "animation": {
+    "duree_ms": 4500,
+    "ancrage": {
+      "joint": "cheville_av",
+      "x": 0,
+      "y": 4
+    },
+    "arrivee": 1,
+    "decor": [
+      {
+        "type": "halteres",
+        "joint": "poignet"
+      }
+    ],
+    "poses": [
+      {
+        "t": 0,
+        "tronc": 0,
+        "jambe_av": {
+          "cuisse": 8,
+          "tibia": -4,
+          "pied": 90
+        },
+        "jambe_ar": {
+          "cuisse": -4,
+          "tibia": -10,
+          "pied": 70
+        },
+        "bras": {
+          "haut": 0,
+          "avant": 0
+        }
+      },
+      {
+        "t": 0.45,
+        "tronc": 78,
+        "tete": 72,
+        "jambe_av": {
+          "cuisse": 20,
+          "tibia": -6,
+          "pied": 90
+        },
+        "jambe_ar": {
+          "cuisse": -76,
+          "tibia": -78,
+          "pied": -10
+        },
+        "bras": {
+          "haut": 2,
+          "avant": 0
+        }
+      },
+      {
+        "t": 0.55
+      },
+      {
+        "t": 1,
+        "tronc": 0,
+        "tete": 0,
+        "jambe_av": {
+          "cuisse": 8,
+          "tibia": -4,
+          "pied": 90
+        },
+        "jambe_ar": {
+          "cuisse": -4,
+          "tibia": -10,
+          "pied": 70
+        },
+        "bras": {
+          "haut": 0,
+          "avant": 0
+        }
+      }
+    ]
+  }
+}

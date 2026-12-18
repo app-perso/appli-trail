@@ -1,0 +1,146 @@
+{
+  "id": "pont-fessier-unipodal",
+  "nom": "Pont fessier unipodal",
+  "categorie": "hanches-fessiers",
+  "mouvement": "pont-fessier",
+  "muscles": [
+    "fessiers",
+    "ischio-jambiers",
+    "lombaires"
+  ],
+  "unilateral": true,
+  "lieux": {
+    "maison": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Allongé sur un tapis, au poids du corps."
+    },
+    "maison-equipee": {
+      "materiel": [
+        "halteres"
+      ],
+      "note": "Un haltère posé sur la hanche de la jambe qui travaille, tenu à deux mains."
+    },
+    "salle": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Sur un tapis de la salle ; un disque sur la hanche pour charger."
+    },
+    "dehors": {
+      "materiel": [
+        "aucun"
+      ],
+      "note": "Sur l'herbe ou une serviette."
+    }
+  },
+  "description": {
+    "depart": "Allongé sur le dos, bras le long du corps. Un pied à plat au sol, genou plié, talon à environ deux mains des fesses. L'autre jambe tendue en l'air, dans le prolongement de la cuisse.",
+    "execution": [
+      "Pousse dans le talon au sol pour monter le bassin jusqu'à former une ligne droite épaules–hanche–genou.",
+      "Serre les fessiers une seconde en haut, sans creuser le bas du dos.",
+      "Redescends doucement jusqu'à frôler le sol, puis repars.",
+      "Fais toutes les répétitions, puis change de jambe."
+    ],
+    "respiration": "Expire en montant, inspire en descendant.",
+    "tempo": "1-0-1-1"
+  },
+  "consignes": [
+    "Pousse dans le talon, pas dans les orteils.",
+    "Bassin bien horizontal : il ne doit pas pencher du côté de la jambe en l'air.",
+    "En haut, ce sont les fessiers qui travaillent, pas le bas du dos."
+  ],
+  "erreurs": [
+    "Creuser le dos en haut.",
+    "Bassin qui bascule d'un côté.",
+    "Pied trop loin des fesses : ce sont alors les ischios qui crampent."
+  ],
+  "variantes": {
+    "faciles": [
+      {
+        "nom": "Sur deux jambes",
+        "note": "Pont fessier classique."
+      }
+    ],
+    "difficiles": [
+      {
+        "nom": "Haltère sur la hanche"
+      },
+      {
+        "nom": "Pause de 3 secondes en haut"
+      }
+    ]
+  },
+  "animation": {
+    "duree_ms": 4000,
+    "ancrage": {
+      "joint": "cheville_av",
+      "x": 0,
+      "y": 4
+    },
+    "arrivee": 1,
+    "poses": [
+      {
+        "t": 0,
+        "tronc": -96,
+        "tete": -92,
+        "jambe_av": {
+          "cuisse": 135,
+          "tibia": 22,
+          "pied": 95
+        },
+        "jambe_ar": {
+          "cuisse": 135,
+          "tibia": 135,
+          "pied": 200
+        },
+        "bras": {
+          "haut": -88,
+          "avant": -88
+        }
+      },
+      {
+        "t": 0.35,
+        "tronc": -112,
+        "tete": -100,
+        "jambe_av": {
+          "cuisse": 110,
+          "tibia": 5,
+          "pied": 95
+        },
+        "jambe_ar": {
+          "cuisse": 110,
+          "tibia": 110,
+          "pied": 200
+        },
+        "bras": {
+          "haut": -60,
+          "avant": -60
+        }
+      },
+      {
+        "t": 0.55
+      },
+      {
+        "t": 1,
+        "tronc": -96,
+        "tete": -92,
+        "jambe_av": {
+          "cuisse": 135,
+          "tibia": 22,
+          "pied": 95
+        },
+        "jambe_ar": {
+          "cuisse": 135,
+          "tibia": 135,
+          "pied": 200
+        },
+        "bras": {
+          "haut": -88,
+          "avant": -88
+        }
+      }
+    ]
+  }
+}

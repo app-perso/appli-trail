@@ -151,7 +151,7 @@ const EXERCICES_MODULE: [RegExp, string][] = [
   [/presse/, 'presse-unilaterale'],
   [/leg ext/, 'leg-extension-excentrique'],
   [/bulgare/, 'squat-bulgare'],
-  [/step down/, 'step-down'],
+  [/step ?-?down/, 'step-down'],
   [/chaise/, 'chaise-mur'],
   [/fentes? arr/, 'fente-arriere'],
   [/gainage lat|planche \+ lat/, 'gainage-lateral'],
@@ -159,6 +159,11 @@ const EXERCICES_MODULE: [RegExp, string][] = [
   [/mollets/, 'montee-pointes-marche'],
   [/descente engagee/, 'descente-engagee'],
   [/montee en marchant/, 'marche-montee'],
+  [/pont fessier/, 'pont-fessier-unipodal'],
+  [/marche laterale/, 'marche-laterale-miniband'],
+  [/eversion|inversion/, 'eversion-inversion-elastique'],
+  [/unipodal/, 'unipodal-coussin'],
+  [/souleve.*jambe tendue|jambe tendue/, 'souleve-jambe-tendue-unilateral'],
 ];
 export const idExercice = (nom: string) => EXERCICES_MODULE.find(([re]) => re.test(norm(nom)))?.[1];
 
@@ -188,7 +193,8 @@ export function lireRenfo(ws: Feuille | undefined) {
     if (entetesProg && /^[a-z]{0,3}\d+$/.test(na)) {
       const p: Record<string, string> = {};
       for (const [n, titre] of Object.entries(entetesProg)) {
-        const v = c(Number(n));
+        const brut = String(ws.val(Number(n), r) ?? '').trim();
+        const v = brut === '—' ? '—' : c(Number(n));
         if (v && Number(n) > 1) p[titre] = v;
       }
       progression.set(a.toUpperCase(), p);
@@ -223,19 +229,29 @@ function avecProgression(ex: ExerciceRenfo[], prog?: Record<string, string>): Ex
     [/chaise/, /chaise/],
     [/gainage/, /^planche/],
   ];
-  return ex.map((e) => {
+  const out: ExerciceRenfo[] = [];
+  for (const e of ex) {
+    out.push(regle(e));
+  }
+  return out.filter((e) => e.series !== '—');
+  function regle(e: ExerciceRenfo): ExerciceRenfo {
     for (const [col, exo] of regles) {
       if (!exo.test(norm(e.nom))) continue;
-      const titre = Object.keys(prog).find((t) => col.test(norm(t)) && !/reel/.test(norm(t)));
-      const v = titre ? prog[titre] : undefined;
-      if (!v || v === '—') continue;
-      const [serie, ...reste] = v.split('·').map((x) => x.trim());
+      const titre = Object.keys(prog!).find((t) => col.test(norm(t)) && !/reel/.test(norm(t)));
+      const v = titre ? prog![titre] : undefined;
+      if (!v) continue;
+      // « — » : exercice retiré cette semaine
+      if (v === '—') return { ...e, series: '—' };
+      // « A léger : 2×8 · gilet 4 kg » → « 2×8 » ; « Planche lestée 3×45 s » → « 3×45 s »
+      const nettoye = v.replace(/^[^:]*:\s*/, '').replace(/^[A-Za-zÀ-ÿ' ]+?(?=\d)/, '').trim();
+      const [serie, ...reste] = nettoye.split('·').map((x) => x.trim());
       const pdc = /^pdc\s*/i.test(serie);
-      return { ...e, series: pdc ? serie.replace(/^pdc\s*/i, '') : serie, charge: pdc ? 'Poids du corps' : reste.join(' · ') || e.charge };
+      return { ...e, series: pdc ? serie.replace(/^pdc\s*/i, '') : serie, charge: pdc ? 'Poids du corps' : maj(reste.join(' · ')) || e.charge };
     }
     return e;
-  });
+  }
 }
+const maj = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
 function lireDecisions(ws: Feuille | undefined) {
   const out: PlanJson['decisions'] = [];
@@ -288,7 +304,8 @@ export function convertirPlan(wb: Classeur, opts: { version: string; date: strin
     const typeXl = texte(get('type'));
     const titre = texte(get('seance')) ?? typeXl;
     if (!typeXl || !titre) continue;
-    const type = TYPES[norm(typeXl)];
+    // « 1re sortie vélo » rangée en Endurance : c'est du vélo (mais pas « Footing ou vélo »)
+    const type = /\bvelo\b/.test(norm(titre)) && !/\bou velo\b/.test(norm(titre)) && norm(typeXl) !== 'renfo' ? 'velo' : TYPES[norm(typeXl)];
     if (!type) {
       avertissements.push(`Ligne ${r} : type « ${typeXl} » inconnu, séance ignorée.`);
       continue;

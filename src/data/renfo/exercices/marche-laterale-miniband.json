@@ -1,0 +1,143 @@
+{
+  "id": "marche-laterale-miniband",
+  "nom": "Marche latérale avec mini-band",
+  "categorie": "hanches-fessiers",
+  "mouvement": "abducteurs",
+  "muscles": [
+    "moyen fessier",
+    "petit fessier",
+    "tenseur du fascia lata"
+  ],
+  "lieux": {
+    "maison": {
+      "materiel": [
+        "elastique"
+      ],
+      "note": "Mini-band autour des chevilles (plus dur) ou juste au-dessus des genoux (plus facile)."
+    },
+    "maison-equipee": {
+      "materiel": [
+        "elastique"
+      ],
+      "note": "Mini-band autour des chevilles."
+    }
+  },
+  "equivalences": {
+    "salle": {
+      "exercice": "gainage-lateral",
+      "note": "Sans mini-band, le gainage latéral fait aussi travailler le moyen fessier."
+    },
+    "dehors": {
+      "exercice": "gainage-lateral",
+      "note": "Sur l’herbe ou une serviette."
+    }
+  },
+  "description": {
+    "depart": "Debout, mini-band autour des chevilles, pieds à largeur de bassin pour que l'élastique soit déjà un peu tendu. Genoux légèrement fléchis, buste droit, mains sur les hanches.",
+    "execution": [
+      "Fais un pas sur le côté avec le pied droit, en gardant l'élastique tendu.",
+      "Ramène le pied gauche, sans laisser les pieds se toucher.",
+      "Enchaîne les pas dans la même direction, puis repars dans l'autre sens.",
+      "Le bassin reste à la même hauteur tout le long, sans se dandiner."
+    ],
+    "respiration": "Respire normalement, sans bloquer.",
+    "tempo": "1-0-1-0"
+  },
+  "consignes": [
+    "Garde l'élastique toujours tendu, même pendant le retour du pied.",
+    "Genoux poussés vers l'extérieur, alignés avec les pieds.",
+    "Pas courts et contrôlés : on travaille, on ne marche pas."
+  ],
+  "erreurs": [
+    "Genoux qui rentrent vers l'intérieur.",
+    "Buste qui se balance d'un côté à l'autre.",
+    "Pieds qui se rejoignent : l'élastique se relâche."
+  ],
+  "variantes": {
+    "faciles": [
+      {
+        "nom": "Élastique au-dessus des genoux"
+      }
+    ],
+    "difficiles": [
+      {
+        "nom": "Élastique autour des pieds"
+      },
+      {
+        "nom": "Plus fléchi, en demi-squat"
+      }
+    ]
+  },
+  "animation": {
+    "vue": "face",
+    "duree_ms": 3200,
+    "ancrage": {
+      "joint": "hanche",
+      "x": 0,
+      "y": 84
+    },
+    "arrivee": 1,
+    "decor": [
+      {
+        "type": "elastique",
+        "entre": [
+          "cheville_av",
+          "cheville_ar"
+        ]
+      }
+    ],
+    "poses": [
+      {
+        "t": 0,
+        "tronc": 0,
+        "jambe_av": {
+          "cuisse": 6,
+          "tibia": 6,
+          "pied": 90
+        },
+        "jambe_ar": {
+          "cuisse": -6,
+          "tibia": -6,
+          "pied": -90
+        },
+        "bras": {
+          "haut": 30,
+          "avant": -40
+        },
+        "bras_ar": {
+          "haut": -30,
+          "avant": 40
+        }
+      },
+      {
+        "t": 0.4,
+        "jambe_av": {
+          "cuisse": 20,
+          "tibia": 20,
+          "pied": 90
+        },
+        "jambe_ar": {
+          "cuisse": -4,
+          "tibia": -4,
+          "pied": -90
+        }
+      },
+      {
+        "t": 0.5
+      },
+      {
+        "t": 1,
+        "jambe_av": {
+          "cuisse": 6,
+          "tibia": 6,
+          "pied": 90
+        },
+        "jambe_ar": {
+          "cuisse": -6,
+          "tibia": -6,
+          "pied": -90
+        }
+      }
+    ]
+  }
+}

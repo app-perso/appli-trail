@@ -39,7 +39,8 @@ export function natureDe(s: SeanceLike): Nature {
   }
   const t = `${s.title ?? ''} ${s.intensity ?? ''}`.toLowerCase();
   if (/vma|fraction|30\/30|\bz5\b|pyramide/.test(t)) return 'intense';
-  if (/seuil|tempo|côte|cote|\bz[34]\b|allure|spécifique|specifique|lignes droites/.test(t)) return 'qualite';
+  // « EF + lignes droites » reste de l'endurance : les lignes droites sont de courtes accélérations
+  if (/seuil|tempo|côte|cote|\bz[34]\b|allure|spécifique|specifique/.test(t)) return 'qualite';
   if ((s.distanceKm ?? 0) >= 18 || (s.durationMin ?? 0) >= 120 || /longue|\bsl\b/.test(t)) return 'longue';
   return 'endurance';
 }

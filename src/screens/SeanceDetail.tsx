@@ -3,7 +3,8 @@ import { RenfoPrevuCarte } from '../components/RenfoPrevuCarte';
 import { NATURE, natureDe } from '../lib/nature';
 import { Topo } from '../components/Decor';
 import { JaugeZones, zonesCibles } from '../components/Intensite';
-import { db, newId } from '../db/db';
+import { db, getSettings, newId } from '../db/db';
+import { Deroule } from '../components/Deroule';
 import { toast } from '../lib/toast';
 import type { Feelings } from '../db/types';
 import { formatLongDate } from '../lib/dates';
@@ -35,13 +36,14 @@ export function SeanceDetail({ id }: { id: string }) {
     const a = s ? await db.activities.where('plannedSessionId').equals(id).first() : undefined;
     // Adaptation du coach encore en place sur cette séance (annulable)
     const adapted = (await db.coachDecisions.toArray()).filter((d) => d.decision === 'accepted' && !d.undone && d.before?.some((b) => b.id === id)).pop();
-    return { s, a, adapted };
+    const reglages = await getSettings();
+    return { s, a, adapted, zones: reglages.zones };
   }, [id]);
   const [editing, setEditing] = useState(false);
   const [moving, setMoving] = useState(false);
   const tips = useProposals();
   if (!data) return <main className="screen" />;
-  const { s, a, adapted } = data;
+  const { s, a, adapted, zones } = data;
   const tip = !a && s ? tips?.bySession.get(s.id) : undefined;
   if (!s)
     return (
@@ -134,13 +136,7 @@ export function SeanceDetail({ id }: { id: string }) {
 
       {s.renfo && <RenfoPrevuCarte r={s.renfo} />}
 
-      {(s.instructions || s.note) && (
-        <section className="card" style={{ gap: 8 }}>
-          <span className="eyebrow">Consignes</span>
-          {s.instructions && <span style={{ fontSize: 15, lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{s.instructions}</span>}
-          {s.note && <span className="small muted">Note : {s.note}</span>}
-        </section>
-      )}
+      {(s.instructions || s.note) && <Deroule s={s} zones={zones} />}
 
       {done && (
         <section className="card">
