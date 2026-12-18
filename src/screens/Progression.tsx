@@ -66,11 +66,11 @@ export function Progression() {
         {weeks.length ? <WeekChart weeks={weeks} metric={metric} /> : <span className="small muted">Pas encore de semaines enregistrées.</span>}
         <div className="legend">
           <span>
-            <i style={{ background: '#34c759' }} />
+            <i style={{ background: '#3d7d5c' }} />
             dans le couloir
           </span>
           <span>
-            <i style={{ background: '#ff5a36' }} />
+            <i style={{ background: '#b4513a' }} />
             au-dessus
           </span>
           <span>
@@ -171,16 +171,16 @@ function WeekChart({ weeks, metric }: { weeks: WeekStat[]; metric: Metric }) {
     <svg role="img" aria-label={desc} viewBox={`0 0 ${W} 240`} style={{ width: '100%', height: 'auto' }}>
       <defs>
         <linearGradient id="pOk" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#34c759" />
-          <stop offset="1" stopColor="#30d158" />
+          <stop offset="0" stopColor="#3d7d5c" />
+          <stop offset="1" stopColor="#3d7d5c" />
         </linearGradient>
         <linearGradient id="pHi" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ff5a36" />
-          <stop offset="1" stopColor="#ff9f0a" />
+          <stop offset="0" stopColor="#b4513a" />
+          <stop offset="1" stopColor="#c48a45" />
         </linearGradient>
         <linearGradient id="pBand" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#34c759" stopOpacity=".22" />
-          <stop offset="1" stopColor="#34c759" stopOpacity=".02" />
+          <stop offset="0" stopColor="#3d7d5c" stopOpacity=".22" />
+          <stop offset="1" stopColor="#3d7d5c" stopOpacity=".02" />
         </linearGradient>
       </defs>
       {[0.25, 0.5, 0.75].map((f) => (
@@ -188,7 +188,7 @@ function WeekChart({ weeks, metric }: { weeks: WeekStat[]; metric: Metric }) {
       ))}
       <line x1="0" y1={base} x2={W} y2={base} stroke="var(--track)" strokeWidth="1.5" />
       {band && <path d={band} fill="url(#pBand)" />}
-      {line && <path d={line} fill="none" stroke="#34c759" strokeWidth="2" strokeDasharray="5 4" strokeLinecap="round" />}
+      {line && <path d={line} fill="none" stroke="#3d7d5c" strokeWidth="2" strokeDasharray="5 4" strokeLinecap="round" />}
       {weeks.map((w, i) => {
         const v = values[i];
         const cx = slot * i + slot / 2;
@@ -200,14 +200,14 @@ function WeekChart({ weeks, metric }: { weeks: WeekStat[]; metric: Metric }) {
         return (
           <g key={w.monday}>
             {showPlanned && (
-              <rect x={x} y={y(v.planned!)} width={bw} height={Math.max(base - y(v.planned!), 4)} rx="12" fill={over(v.planned) ? 'rgba(255,95,109,0.10)' : 'rgba(31,200,165,0.10)'} stroke={over(v.planned) ? '#ff5a36' : '#34c759'} strokeWidth="2" strokeDasharray="5 4" />
+              <rect x={x} y={y(v.planned!)} width={bw} height={Math.max(base - y(v.planned!), 4)} rx="12" fill={over(v.planned) ? 'rgba(255,95,109,0.10)' : 'rgba(31,200,165,0.10)'} stroke={over(v.planned) ? '#b4513a' : '#3d7d5c'} strokeWidth="2" strokeDasharray="5 4" />
             )}
             {v.done !== null && v.done > 0 && <rect x={x} y={y(v.done)} width={bw} height={Math.max(base - y(v.done), 4)} rx="12" fill={over(v.done) ? 'url(#pHi)' : 'url(#pOk)'} />}
             {w.unknown && <rect x={x} y={base - 40} width={bw} height="40" rx="12" fill="var(--off-fill)" stroke="var(--line-off)" strokeDasharray="3 3" />}
-            <text x={cx} y={w.unknown ? base - 48 : y(topVal) - 8} textAnchor="middle" fontSize="12" fontWeight="700" fontFamily="Inter" fill={over(v.done) || (showPlanned && over(v.planned)) ? 'var(--coral)' : w.unknown ? 'var(--muted)' : 'var(--ink)'}>
+            <text x={cx} y={w.unknown ? base - 48 : y(topVal) - 8} textAnchor="middle" fontSize="12" fontWeight="700" fontFamily="var(--font-text)" fill={over(v.done) || (showPlanned && over(v.planned)) ? 'var(--coral)' : w.unknown ? 'var(--muted)' : 'var(--ink)'}>
               {w.unknown ? '?' : topVal > 0 ? fmt(metric, topVal) : v.done === null && metric === 'dMinus' ? '?' : ''}
             </text>
-            <text x={cx} y="230" textAnchor="middle" fontSize="11" fontFamily="Inter" fontWeight={w.current ? 700 : 400} fill={w.current ? 'var(--ink)' : 'var(--muted)'}>
+            <text x={cx} y="230" textAnchor="middle" fontSize="11" fontFamily="var(--font-text)" fontWeight={w.current ? 700 : 400} fill={w.current ? 'var(--ink)' : 'var(--muted)'}>
               {label}
             </text>
           </g>

@@ -1,5 +1,5 @@
 // Barre des zones cardiaques (Z1 → Z5), comme sur la maquette du débrief.
-const COLORS = ['#C9C0F2', '#34c759', '#ff9f0a', '#ff5a36', 'var(--ink)'];
+const COLORS = ['#d3cfe6', '#3d7d5c', '#c48a45', '#b4513a', 'var(--ink)'];
 
 /** zones = fractions 0-1 (Z1 à Z5) */
 export function ZonesBar({ zones }: { zones: number[] }) {

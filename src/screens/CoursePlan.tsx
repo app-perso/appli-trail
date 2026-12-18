@@ -388,7 +388,7 @@ export function CoursePlan({ raceId }: { raceId: string }) {
                 className="race-dot"
                 style={{
                   background: "var(--bg)",
-                  border: "2.5px solid #ff7a45",
+                  border: "2.5px solid #b4513a",
                 }}
               />
               <span
@@ -439,7 +439,7 @@ export function CoursePlan({ raceId }: { raceId: string }) {
             gap: 4,
           }}
         >
-          <span className="eyebrow" style={{ color: "#7d7aff" }}>
+          <span className="eyebrow" style={{ color: "#a39bd0" }}>
             Ravito testé
           </span>
           <span style={{ fontSize: 13, lineHeight: 1.45, opacity: 0.9 }}>
@@ -465,12 +465,12 @@ function SectionCard({
   onEdit: () => void;
 }) {
   const bg = s.night
-    ? "#5856d6"
+    ? "#8277b0"
     : s.hardest
-      ? "#ff9f0a"
+      ? "#c48a45"
       : last
         ? "var(--accent)"
-        : "#8e8e93";
+        : "#9a9a94";
   return (
     <button
       type="button"

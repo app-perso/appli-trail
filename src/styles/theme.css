@@ -1,54 +1,47 @@
 /* ============================================================
-   Design system « Doux & premium » (cahier des charges §5)
+   Design system « Haut de gamme » (porcelaine, encre, vert sapin)
    ============================================================ */
 
-@font-face {
-  font-family: 'Archivo';
-  src: url('/fonts/archivo-latin.woff2') format('woff2');
-  font-weight: 500 800;
-  font-stretch: 100% 125%;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter-latin.woff2') format('woff2');
-  font-weight: 400 700;
-  font-display: swap;
-}
 
-/* ---------- Couleurs : thème jour « outdoor » (papier sable, encre forêt, vert sapin) ---------- */
+/* ---------- Couleurs : « Haut de gamme » jour (porcelaine, encre, vert sapin) ---------- */
 :root {
-  --bg: #f3f0e9;
-  --ink: #1b2420;
-  --muted: #7a7f77;
-  --accent: #1f7a4d;
+  --bg: #f6f4ef;
+  --ink: #121715;
+  --muted: #858a85;
+  --accent: #1f5c45;
+  --ok: #3d7d5c;
+  --warn: #c48a45;
+  --danger: #b4513a;
   --glow1: transparent;
   --glow2: transparent;
   --card: #ffffff;
   --card-line: transparent;
-  --shadow: none;
-  --pill: rgba(60, 70, 50, 0.08);
-  --pill-line: rgba(40, 50, 35, 0.12);
-  --soft: #f0ece3;
-  --fill: rgba(60, 70, 50, 0.08);
-  --track: rgba(60, 70, 50, 0.12);
-  --line-off: #cfcbc0;
-  --off-fill: rgba(60, 70, 50, 0.16);
-  --nav: rgba(250, 248, 243, 0.92);
-  --nav-on: #1b2420;
+  --shadow: 0 1px 2px rgba(18, 23, 21, 0.04), 0 8px 24px -12px rgba(18, 23, 21, 0.12);
+  --pill: rgba(18, 23, 21, 0.05);
+  --pill-line: rgba(18, 23, 21, 0.1);
+  --soft: #efece5;
+  --fill: rgba(18, 23, 21, 0.05);
+  --track: rgba(18, 23, 21, 0.08);
+  --line: rgba(18, 23, 21, 0.07);
+  --line-off: #d4d1c9;
+  --off-fill: rgba(18, 23, 21, 0.12);
+  --nav: rgba(246, 244, 239, 0.82);
+  --nav-on: #121715;
   --nav-on-ink: #ffffff;
   --seg-on: #ffffff;
-  --coral: #1f7a4d;
-  --teal: #2f8f5b;
-  --violet: #6b5bd2;
+  --hero: #151b18;
+  --hero-ink: #f4f2ec;
+  --coral: var(--accent);
+  --teal: var(--ok);
+  --violet: #8277b0;
   --input: #ffffff;
 
-  --grad-coral: #1f7a4d;
-  --grad-teal: #2f8f5b;
-  --grad-violet: #6b5bd2;
+  --grad-coral: var(--accent);
+  --grad-teal: var(--ok);
+  --grad-violet: #8277b0;
 
-  --font-title: 'Archivo', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-text: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  --font-title: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', system-ui, sans-serif;
+  --font-text: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -56,33 +49,35 @@
   color-scheme: light;
 }
 
-/* ---------- Thème nuit : forêt de nuit (pas de noir pur) ---------- */
+/* ---------- Thème nuit : encre profonde (pas de noir pur) ---------- */
 :root[data-theme='nuit'] {
-  --bg: #0e1311;
-  --ink: #f1efe8;
-  --muted: #98a19a;
-  --accent: #3fbf7f;
-  --card: #18201c;
+  --bg: #0b0e0d;
+  --ink: #eeece6;
+  --muted: #8d938e;
+  --accent: #7cc4a0;
+  --ok: #7cc4a0;
+  --warn: #d9a866;
+  --danger: #d9826b;
+  --card: #151a18;
   --card-line: transparent;
   --shadow: none;
-  --pill: rgba(220, 235, 225, 0.08);
-  --pill-line: rgba(220, 235, 225, 0.12);
-  --soft: #212b26;
-  --fill: rgba(220, 235, 225, 0.08);
-  --track: rgba(220, 235, 225, 0.14);
-  --line-off: #3d4a43;
-  --off-fill: rgba(220, 235, 225, 0.16);
-  --nav: rgba(16, 22, 19, 0.92);
-  --nav-on: #f1efe8;
-  --nav-on-ink: #0e1311;
-  --seg-on: #3a4640;
-  --coral: #3fbf7f;
-  --teal: #3fbf7f;
-  --violet: #9488ef;
-  --input: #212b26;
-  --grad-coral: #3fbf7f;
-  --grad-teal: #3fbf7f;
-  --grad-violet: #9488ef;
+  --pill: rgba(238, 236, 230, 0.07);
+  --pill-line: rgba(238, 236, 230, 0.12);
+  --soft: #1c2220;
+  --fill: rgba(238, 236, 230, 0.07);
+  --track: rgba(238, 236, 230, 0.12);
+  --line: rgba(238, 236, 230, 0.08);
+  --line-off: #39413d;
+  --off-fill: rgba(238, 236, 230, 0.14);
+  --nav: rgba(11, 14, 13, 0.82);
+  --nav-on: #eeece6;
+  --nav-on-ink: #0b0e0d;
+  --seg-on: #2a312e;
+  --hero: #1a211e;
+  --hero-ink: #f4f2ec;
+  --violet: #a39bd0;
+  --input: #1c2220;
+  --grad-violet: #a39bd0;
   color-scheme: dark;
 }
 
@@ -158,7 +153,6 @@ a {
   flex: 1;
   margin: 0;
   font-family: var(--font-title);
-  font-stretch: 118%;
   font-weight: 800;
   font-size: 28px;
   letter-spacing: -0.03em;
@@ -168,7 +162,6 @@ a {
 /* ---------- Typo ---------- */
 .display {
   font-family: var(--font-title);
-  font-stretch: 118%;
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 0.95;
@@ -483,7 +476,6 @@ a {
 .sheet h2 {
   margin: 0 0 4px;
   font-family: var(--font-title);
-  font-stretch: 118%;
   font-weight: 800;
   font-size: 22px;
   letter-spacing: -0.03em;
@@ -620,16 +612,16 @@ a {
   font-size: 14px;
 }
 .advice.ok {
-  background: rgba(52, 199, 89, 0.12);
-  border-color: #34c759;
+  background: rgba(61, 125, 92, 0.12);
+  border-color: #3d7d5c;
 }
 .advice.warn {
-  background: rgba(255, 159, 10, 0.18);
-  border-color: #ff9f0a;
+  background: rgba(196, 138, 69, 0.18);
+  border-color: #c48a45;
 }
 .advice.stop {
-  background: rgba(255, 90, 54, 0.14);
-  border-color: #ff5a36;
+  background: rgba(180, 81, 58, 0.14);
+  border-color: #b4513a;
 }
 
 /* Champs chiffrés en grille */
@@ -663,7 +655,6 @@ a {
   border: 0;
   background: transparent;
   font-family: var(--font-title);
-  font-stretch: 118%;
   font-weight: 800;
   font-size: 22px;
   letter-spacing: -0.03em;
@@ -695,7 +686,6 @@ input[type='time'] {
   background: transparent;
   color: var(--ink);
   font-family: var(--font-title);
-  font-stretch: 118%;
   font-weight: 800;
   font-size: 22px;
   letter-spacing: -0.03em;
@@ -764,7 +754,7 @@ input[type='time']::-webkit-calendar-picker-indicator {
   padding: 0;
   border: 0;
   border-radius: 14px;
-  background: #1e1b2e center top / cover no-repeat;
+  background: #121715 center top / cover no-repeat;
 }
 .shot-add {
   flex: 1;
@@ -840,7 +830,7 @@ input[type='time']::-webkit-calendar-picker-indicator {
 }
 .tag.found {
   border: 0;
-  background: rgba(52, 199, 89, 0.15);
+  background: rgba(61, 125, 92, 0.15);
   color: var(--teal);
 }
 details summary {
@@ -939,16 +929,16 @@ details summary {
   border-radius: 18px;
 }
 .alert-card.stop {
-  background: rgba(255, 90, 54, 0.14);
+  background: rgba(180, 81, 58, 0.14);
 }
 .alert-card.warn {
-  background: rgba(255, 159, 10, 0.2);
+  background: rgba(196, 138, 69, 0.2);
 }
 .alert-card.info {
-  background: rgba(94, 92, 230, 0.12);
+  background: rgba(130, 119, 176, 0.12);
 }
 .alert-card.ok {
-  background: rgba(52, 199, 89, 0.14);
+  background: rgba(61, 125, 92, 0.14);
 }
 .alert-icon {
   flex-shrink: 0;
@@ -1119,7 +1109,6 @@ details summary {
   align-items: center;
   justify-content: center;
   font-family: var(--font-title);
-  font-stretch: 118%;
   font-weight: 800;
   font-size: 15px;
 }
@@ -1356,7 +1345,7 @@ a.card {
   background: var(--track);
 }
 .pp-seg.done {
-  background: #34c759;
+  background: #3d7d5c;
 }
 .pp-flag {
   flex-shrink: 0;
@@ -1474,8 +1463,8 @@ a.card {
   color: var(--ink);
 }
 .pick-row.on {
-  border-color: #34c759;
-  background: rgba(52, 199, 89, 0.08);
+  border-color: #3d7d5c;
+  background: rgba(61, 125, 92, 0.08);
 }
 .pick-dot {
   flex-shrink: 0;
@@ -1485,7 +1474,7 @@ a.card {
   border: 2px solid var(--line-off);
 }
 .pick-row.on .pick-dot {
-  border: 5px solid #34c759;
+  border: 5px solid #3d7d5c;
 }
 
 /* Aperçu d'un nouveau plan */
@@ -1524,11 +1513,11 @@ a.card {
   border-radius: 18px;
   background: var(--card);
   border: 1px solid var(--card-line);
-  border-left: 4px solid #34c759;
+  border-left: 4px solid #3d7d5c;
 }
 .journal-item.plan {
-  border-left-color: #5e5ce6;
-  background: rgba(94, 92, 230, 0.07);
+  border-left-color: #8277b0;
+  background: rgba(130, 119, 176, 0.07);
 }
 
 /* ============================================================
@@ -1540,17 +1529,17 @@ a.card {
   gap: 6px;
   padding: 10px 12px;
   border-radius: 14px;
-  background: rgba(94, 92, 230, 0.08);
-  border: 1px solid rgba(94, 92, 230, 0.18);
+  background: rgba(130, 119, 176, 0.08);
+  border: 1px solid rgba(130, 119, 176, 0.18);
   font-size: 14px;
 }
 .coach-tip.warn {
-  background: rgba(255, 159, 10, 0.12);
-  border-color: rgba(255, 159, 10, 0.35);
+  background: rgba(196, 138, 69, 0.12);
+  border-color: rgba(196, 138, 69, 0.35);
 }
 .coach-tip.stop {
-  background: rgba(255, 90, 54, 0.1);
-  border-color: rgba(255, 90, 54, 0.3);
+  background: rgba(180, 81, 58, 0.1);
+  border-color: rgba(180, 81, 58, 0.3);
 }
 .ct-head {
   display: flex;
@@ -1618,7 +1607,7 @@ a.card {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #ff9f0a;
+  background: #c48a45;
 }
 
 /* Profil appris */
@@ -1637,7 +1626,7 @@ a.card {
 /* Mode maladie */
 .illness-card {
   gap: 10px;
-  border: 1.5px solid rgba(255, 90, 54, 0.35);
+  border: 1.5px solid rgba(180, 81, 58, 0.35);
 }
 .ill-status {
   font-size: 16px;
@@ -1680,13 +1669,13 @@ a.card {
   font-weight: 700;
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(52, 199, 89, 0.2);
+  background: rgba(61, 125, 92, 0.2);
 }
 .ill-chip.forfait {
-  background: rgba(255, 90, 54, 0.2);
+  background: rgba(180, 81, 58, 0.2);
 }
 .ill-chip.a-decider {
-  background: rgba(255, 159, 10, 0.25);
+  background: rgba(196, 138, 69, 0.25);
 }
 .ill-race-why {
   display: block;
@@ -1721,14 +1710,12 @@ body {
 }
 .screen-title {
   font-family: var(--font-text);
-  font-stretch: normal;
   font-weight: 700;
   font-size: 34px;
   letter-spacing: -0.02em;
 }
 .display {
   font-family: var(--font-title);
-  font-stretch: normal;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -1905,7 +1892,6 @@ body {
 }
 .sheet h2 {
   font-family: var(--font-text);
-  font-stretch: normal;
   font-weight: 700;
   font-size: 22px;
   letter-spacing: -0.02em;
@@ -2030,7 +2016,7 @@ body {
   background: var(--accent);
 }
 .row-icon.muted-icon {
-  background: #8e8e93;
+  background: #9a9a94;
 }
 .row-icon:empty {
   width: 12px;
@@ -2141,7 +2127,7 @@ body {
   line-height: 1.2;
 }
 .key-star {
-  color: #ff9f0a;
+  color: #c48a45;
 }
 
 /* Conseil du coach : sobre, sans fond coloré */
@@ -2154,13 +2140,13 @@ body {
   padding: 12px 14px;
 }
 .coach-tip.warn .ct-head b {
-  color: #c25e00;
+  color: #a06b2c;
 }
 :root[data-theme='nuit'] .coach-tip.warn .ct-head b {
-  color: #ff9f0a;
+  color: #c48a45;
 }
 .coach-tip.stop .ct-head b {
-  color: #ff3b30;
+  color: #b4513a;
 }
 .ct-info {
   border-color: transparent;
@@ -2225,7 +2211,7 @@ button.row:disabled {
   box-shadow: none;
 }
 .tile.hot {
-  background: #ff9f0a;
+  background: #c48a45;
   box-shadow: none;
 }
 .tile .t-label,
@@ -2310,18 +2296,18 @@ button.row:disabled {
   margin-top: 3px;
 }
 .badge-genou.vigilance {
-  background: rgba(255, 159, 10, 0.18);
-  color: #b36b00;
+  background: rgba(196, 138, 69, 0.18);
+  color: #a06b2c;
 }
 .badge-genou.forte {
-  background: rgba(255, 59, 48, 0.16);
-  color: #d1271c;
+  background: rgba(180, 81, 58, 0.16);
+  color: #b4513a;
 }
 :root[data-theme='nuit'] .badge-genou.vigilance {
-  color: #ffb340;
+  color: #d9a866;
 }
 :root[data-theme='nuit'] .badge-genou.forte {
-  color: #ff6961;
+  color: #d9826b;
 }
 .badge-niveau {
   margin-top: 0;
@@ -2330,15 +2316,15 @@ button.row:disabled {
   color: var(--muted);
 }
 .badge-niveau.faciles {
-  background: rgba(52, 199, 89, 0.16);
+  background: rgba(61, 125, 92, 0.16);
   color: var(--teal);
 }
 .badge-niveau.difficiles {
-  background: rgba(255, 159, 10, 0.18);
-  color: #b36b00;
+  background: rgba(196, 138, 69, 0.18);
+  color: #a06b2c;
 }
 :root[data-theme='nuit'] .badge-niveau.difficiles {
-  color: #ffb340;
+  color: #d9a866;
 }
 .renfo-alerte {
   display: flex;
@@ -2348,12 +2334,12 @@ button.row:disabled {
   border-radius: 14px;
   font-size: 14px;
   line-height: 1.45;
-  background: rgba(255, 159, 10, 0.14);
-  border-left: 4px solid #ff9f0a;
+  background: rgba(196, 138, 69, 0.14);
+  border-left: 4px solid #c48a45;
 }
 .renfo-alerte.forte {
-  background: rgba(255, 59, 48, 0.12);
-  border-left-color: #ff3b30;
+  background: rgba(180, 81, 58, 0.12);
+  border-left-color: #b4513a;
 }
 .renfo-texte {
   font-size: 16px;
@@ -2370,7 +2356,7 @@ button.row:disabled {
   line-height: 1.45;
 }
 .renfo-puces.erreurs li::marker {
-  color: #ff3b30;
+  color: #b4513a;
 }
 .renfo-puces li::marker {
   color: var(--accent);
@@ -2591,7 +2577,7 @@ button.row:disabled {
   transition: transform 200ms ease;
 }
 .switch:checked {
-  background: #34c759;
+  background: #3d7d5c;
 }
 .switch:checked::after {
   transform: translateX(20px);
@@ -2609,7 +2595,6 @@ button.row:disabled {
 .list-title,
 .sheet h2 {
   font-family: var(--font-title);
-  font-stretch: 112%;
   letter-spacing: -0.02em;
 }
 .screen-title {
@@ -2652,7 +2637,6 @@ button.row:disabled {
   align-items: center;
   justify-content: center;
   font-family: var(--font-title);
-  font-stretch: 110%;
   font-weight: 700;
   font-size: 15px;
 }
@@ -2727,7 +2711,6 @@ button.row:disabled {
 }
 .hs-titre {
   font-family: var(--font-title);
-  font-stretch: 112%;
   font-weight: 800;
   font-size: 25px;
   line-height: 1.12;
@@ -2857,7 +2840,6 @@ button.row:disabled {
 }
 .cc-nom {
   font-family: var(--font-title);
-  font-stretch: 112%;
   font-weight: 800;
   font-size: 21px;
   line-height: 1.15;
@@ -2874,7 +2856,6 @@ button.row:disabled {
 }
 .cc-j b {
   font-family: var(--font-title);
-  font-stretch: 112%;
   font-weight: 800;
   font-size: 44px;
 }
@@ -2919,7 +2900,6 @@ button.row:disabled {
   flex-shrink: 0;
   min-width: 44px;
   font-family: var(--font-title);
-  font-stretch: 110%;
   font-weight: 800;
   font-size: 16px;
   color: var(--accent);
@@ -2937,7 +2917,7 @@ button.row:disabled {
 .qr-video { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: #000; }
 .status-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .synchro-erreur { gap: 4px; border: 1px solid #d4432a55; color: inherit; text-decoration: none; }
-.synchro-erreur .eyebrow { color: #d4432a; }
+.synchro-erreur .eyebrow { color: #b4513a; }
 .plan-maj { gap: 10px; }
 .plan-maj-tete { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; color: inherit; text-align: left; }
 .badge-maj { background: var(--accent); color: #fff; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 99px; }
@@ -3053,4 +3033,418 @@ button.row:disabled {
   background: var(--soft, rgba(0, 0, 0, 0.05));
   font-size: 14px;
   line-height: 1.45;
+}
+
+/* ============================================================
+   Couche finale « Haut de gamme » : elle passe après toutes les autres.
+   Typographie fine, cartes douces avec ombre légère, une seule couleur d'accent,
+   séance du jour sur fond encre, compte à rebours clair.
+   ============================================================ */
+
+/* ---------- Typographie ---------- */
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.screen-title {
+  font-family: var(--font-title);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.08;
+}
+.display,
+.wk-stat-val,
+.plan-stat b {
+  font-family: var(--font-title);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.list-title {
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.eyebrow,
+.cc-label,
+.hs-quand {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+/* ---------- Cartes et listes ---------- */
+.card,
+.list,
+.week-strip,
+.tile,
+.alert-card,
+.route-card,
+.map-card {
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  border: 0;
+}
+.row + .row {
+  border-top-color: var(--line);
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  border-radius: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: none;
+}
+.btn-secondary {
+  background: var(--fill);
+  color: var(--ink);
+  border: 0;
+}
+.icon-btn {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  border: 0;
+}
+.link-btn {
+  color: var(--accent);
+}
+
+/* ---------- Choix, segments, interrupteurs, curseurs ---------- */
+.chip {
+  border-radius: 999px;
+  background: var(--fill);
+  border: 0;
+  color: var(--ink);
+}
+.chip.on,
+.choice button[aria-checked='true'] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.choice button {
+  border-radius: 12px;
+  background: var(--fill);
+  border: 0;
+}
+.segmented {
+  background: var(--fill);
+  border-radius: 12px;
+}
+.segmented button[aria-pressed='true'] {
+  background: var(--seg-on);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(18, 23, 21, 0.12);
+}
+.switch[aria-checked='true'],
+.switch.on {
+  background: var(--accent);
+}
+.slider input[type='range'] {
+  --fill: linear-gradient(var(--ink), var(--ink)) !important;
+}
+.slider input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+}
+.slider input[type='range']::-webkit-slider-thumb {
+  margin-top: -10px;
+  box-shadow: 0 1px 2px rgba(18, 23, 21, 0.2), 0 4px 12px rgba(18, 23, 21, 0.14);
+}
+.text-input,
+.textarea,
+.numfield-box,
+.date-input {
+  border-radius: 12px;
+  background: var(--input);
+  border: 1px solid var(--line);
+}
+
+/* ---------- Barre de navigation ---------- */
+.nav {
+  background: var(--nav);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 8px 30px -10px rgba(18, 23, 21, 0.25);
+  border: 1px solid var(--line);
+}
+.nav a {
+  color: var(--muted);
+}
+.nav a[aria-current='page'] {
+  background: transparent;
+  color: var(--ink);
+}
+
+/* ---------- Bande de la semaine ---------- */
+.week-strip {
+  padding: 12px 6px;
+}
+.ws-jour {
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ws-marque {
+  width: 8px;
+  height: 8px;
+  border-width: 1.5px;
+  margin: 4px 0;
+}
+.ws-marque svg {
+  display: none;
+}
+.ws-marque.vide {
+  width: 3px;
+  height: 3px;
+  margin: 6.5px 0;
+}
+
+/* ---------- Séance du jour : carte encre, halo de la couleur de séance ---------- */
+.hero-seance {
+  background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--nature) 38%, transparent) 0%, transparent 60%), var(--hero);
+  color: var(--hero-ink);
+  border-radius: 24px;
+  padding: 20px 20px 16px;
+  box-shadow: 0 18px 40px -20px rgba(18, 23, 21, 0.55);
+}
+.hero-seance .topo,
+.hero-seance > svg:first-child {
+  opacity: 0.06;
+}
+.hero-seance .hs-quand {
+  color: rgba(244, 242, 236, 0.6);
+}
+.hs-nature {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--hero-ink);
+  font-weight: 600;
+}
+.hs-nature::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--nature);
+}
+.hs-titre {
+  font-family: var(--font-title);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.08;
+  color: var(--hero-ink);
+}
+.hs-chips {
+  gap: 4px 16px;
+}
+.hs-chips span {
+  padding: 0;
+  background: none;
+  font-size: 17px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: rgba(244, 242, 236, 0.85);
+}
+.hs-bouton {
+  background: var(--hero-ink);
+  color: var(--hero);
+  font-weight: 600;
+  border-radius: 14px;
+}
+.hs-liens a,
+.hs-liens button {
+  color: rgba(244, 242, 236, 0.7);
+  font-weight: 500;
+}
+.jauge-zones.clair span {
+  background: rgba(255, 255, 255, 0.12);
+}
+.jauge-zones.clair span.on {
+  background: var(--nature);
+}
+.jauge-zones.clair i {
+  color: rgba(244, 242, 236, 0.5);
+}
+.jauge-zones span.on {
+  background: var(--accent);
+}
+
+/* ---------- Compte à rebours : carte claire, grand chiffre fin ---------- */
+.course-card {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  border-radius: 24px;
+  --mt-trail: var(--accent);
+  --mt-dot: var(--card);
+}
+:root[data-theme='nuit'] .course-card {
+  background: var(--card);
+}
+.cc-nom {
+  font-family: var(--font-title);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.cc-info {
+  color: var(--muted);
+  opacity: 1;
+}
+.cc-j b {
+  font-family: var(--font-title);
+  font-weight: 300;
+  font-size: 54px;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.cc-j span {
+  color: var(--muted);
+  opacity: 1;
+}
+.cc-prepa {
+  background: var(--fill);
+  color: var(--ink);
+  font-weight: 600;
+}
+.cc-montagnes {
+  color: var(--accent);
+  opacity: 0.55;
+}
+
+/* ---------- Plan ---------- */
+.seance-ligne::after {
+  width: 3px;
+  top: 14px;
+  bottom: 14px;
+}
+.key-star {
+  color: var(--warn);
+}
+.check {
+  width: 24px;
+  height: 24px;
+  border-width: 1.5px;
+}
+.check.done {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.check.done svg {
+  width: 13px;
+  height: 13px;
+}
+.badge-cle {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  vertical-align: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 14%, transparent);
+}
+.ravito-km {
+  color: var(--ink);
+}
+
+/* Icônes de lignes : monochromes, discrètes */
+.row-icon:not(:empty):not(.step) {
+  background: var(--fill);
+  color: var(--ink);
+}
+.row-icon.step {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* Conseils du coach repliés en une ligne */
+.conseils {
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.conseils-tete {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+}
+.conseils-tete .row-main {
+  flex: 1;
+  min-width: 0;
+}
+.conseils-pastille {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 16%, transparent);
+}
+.conseils-corps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 12px 12px;
+}
+.row-chev.ouvert {
+  transform: rotate(90deg);
+}
+.coach-tip {
+  border-radius: 16px;
+  background: var(--fill);
+  border: 0;
+}
+.coach-tip.warn {
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+}
+.coach-tip.stop {
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+}
+.ct-btn {
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  border: 0;
+  font-weight: 600;
+}
+.ct-btn.primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* Déroulé de séance */
+.dr-num {
+  background: var(--fill);
+}
+.dr-notes {
+  background: var(--fill);
 }

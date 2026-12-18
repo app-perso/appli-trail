@@ -5,15 +5,15 @@ import type { SessionType } from '../db/types';
 export type Nature = 'endurance' | 'longue' | 'qualite' | 'intense' | 'rando' | 'velo' | 'renfo' | 'course' | 'repos';
 
 export const NATURE: Record<Nature, { label: string; couleur: string }> = {
-  endurance: { label: 'Endurance', couleur: '#2f8f5b' },
-  longue: { label: 'Sortie longue', couleur: '#1d6a46' },
-  qualite: { label: 'Seuil · côtes', couleur: '#d97b12' },
-  intense: { label: 'Fractionné', couleur: '#d4432a' },
-  rando: { label: 'Rando', couleur: '#8a6a3e' },
-  velo: { label: 'Vélo', couleur: '#2a79b0' },
-  renfo: { label: 'Renfo', couleur: '#6b5bd2' },
-  course: { label: 'Jour de course', couleur: '#24405e' },
-  repos: { label: 'Repos', couleur: '#9b9a90' },
+  endurance: { label: 'Endurance', couleur: '#6f9a7b' },
+  longue: { label: 'Sortie longue', couleur: '#2f6650' },
+  qualite: { label: 'Seuil · côtes', couleur: '#c48a45' },
+  intense: { label: 'Fractionné', couleur: '#b8573f' },
+  rando: { label: 'Rando', couleur: '#9a8460' },
+  velo: { label: 'Vélo', couleur: '#5b809e' },
+  renfo: { label: 'Renfo', couleur: '#8277b0' },
+  course: { label: 'Jour de course', couleur: '#2b3640' },
+  repos: { label: 'Repos', couleur: '#a9a8a0' },
 };
 
 interface SeanceLike {

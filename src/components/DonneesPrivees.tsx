@@ -51,12 +51,12 @@ export function DonneesPrivees() {
                 : 'Plan, ressentis et sommeil restent sur ce téléphone tant que la synchro n’est pas configurée.'}
             </span>
           </span>
-          <span className="status-dot" style={{ background: config && !etat?.erreur ? 'var(--accent)' : etat?.erreur ? '#d4432a' : '#9b9a90' }} />
+          <span className="status-dot" style={{ background: config && !etat?.erreur ? 'var(--accent)' : etat?.erreur ? '#b4513a' : '#9a9a94' }} />
         </div>
         {etat?.erreur && config && (
           <div className="row">
             <span className="row-main">
-              <span className="row-sub" style={{ color: '#d4432a' }}>
+              <span className="row-sub" style={{ color: '#b4513a' }}>
                 {etat.erreur.message}
               </span>
             </span>
@@ -108,7 +108,7 @@ export function DonneesPrivees() {
               }}
             >
               <span className="row-main">
-                <span className="row-title" style={{ color: '#d4432a' }}>
+                <span className="row-title" style={{ color: '#b4513a' }}>
                   Déconnecter ce téléphone
                 </span>
               </span>
@@ -117,7 +117,7 @@ export function DonneesPrivees() {
         )}
       </section>
       {msg && (
-        <p className="list-foot" role="status" style={{ color: msg.ok ? 'var(--accent)' : '#d4432a' }}>
+        <p className="list-foot" role="status" style={{ color: msg.ok ? 'var(--accent)' : '#b4513a' }}>
           {msg.t}
         </p>
       )}

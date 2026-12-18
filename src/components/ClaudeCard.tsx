@@ -151,7 +151,7 @@ export function ClaudeCard() {
           </span>
         </button>
         <button type="button" className="row indent" disabled={!brief} onClick={() => void share()}>
-          <span className="row-icon" style={{ background: '#8e8e93' }} aria-hidden="true" />
+          <span className="row-icon" style={{ background: '#9a9a94' }} aria-hidden="true" />
           <span className="row-main">
             <span className="row-title">Partager le dossier autrement</span>
           </span>

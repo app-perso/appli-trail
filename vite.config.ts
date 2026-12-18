@@ -12,7 +12,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['fonts/*.woff2', 'icons/apple-touch-icon.png', 'icons/favicon.svg'],
+      includeAssets: ['icons/apple-touch-icon.png', 'icons/favicon.svg'],
       manifest: {
         name: 'Appli Trail',
         short_name: 'Trail',
@@ -22,8 +22,8 @@ export default defineConfig({
         scope: '/appli-trail/',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#F3F0E9',
-        theme_color: '#F3F0E9',
+        background_color: '#F6F4EF',
+        theme_color: '#F6F4EF',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },

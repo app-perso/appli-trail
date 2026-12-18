@@ -66,7 +66,7 @@ export function TodayCard() {
           <span className="hs-quand">{quand}</span>
           <span className="hs-nature">
             {SESSION_LOOK[s.type].label === 'Course à pied' ? natureLabel : SESSION_LOOK[s.type].label}
-            {s.isKey ? ' · ★ clé' : ''}
+            {s.isKey ? ' · clé' : ''}
           </span>
         </div>
         <a className="hs-titre" href={href('seance', s.id)}>

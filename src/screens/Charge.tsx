@@ -8,7 +8,7 @@ import { R } from '../lib/rules';
 import { WellnessCard } from '../components/WellnessCard';
 
 const ZONE_LABEL = { bas: 'Charge basse', équilibré: 'Équilibré', attention: 'Attention', risque: 'Risque' } as const;
-const ZONE_COLOR = { bas: 'var(--violet)', équilibré: 'var(--teal)', attention: '#E8862E', risque: 'var(--coral)' } as const;
+const ZONE_COLOR = { bas: 'var(--violet)', équilibré: 'var(--teal)', attention: '#c48a45', risque: 'var(--coral)' } as const;
 
 // Jauge : de 0,6 à 1,8 sur 318 px (repères 0,8 · 1,3 · 1,5 comme sur la maquette)
 const G_MIN = 0.6;
@@ -52,22 +52,22 @@ export function Charge() {
         <svg role="img" aria-label={r.ratio !== undefined ? `Ratio ${formatNumber(r.ratio, 2)}, zone ${r.zone}` : 'Ratio non calculé'} viewBox="-12 0 342 44" style={{ width: '100%', height: 'auto', overflow: 'visible' }}>
           <defs>
             <linearGradient id="risk" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#C9C0F2" />
-              <stop offset=".17" stopColor="#30d158" />
-              <stop offset=".5" stopColor="#34c759" />
-              <stop offset=".62" stopColor="#ff9f0a" />
-              <stop offset=".8" stopColor="#ff7a45" />
-              <stop offset="1" stopColor="#ff5a36" />
+              <stop offset="0" stopColor="#d3cfe6" />
+              <stop offset=".17" stopColor="#3d7d5c" />
+              <stop offset=".5" stopColor="#3d7d5c" />
+              <stop offset=".62" stopColor="#c48a45" />
+              <stop offset=".8" stopColor="#b4513a" />
+              <stop offset="1" stopColor="#b4513a" />
             </linearGradient>
           </defs>
           <rect x="0" y="12" width="318" height="10" rx="5" fill="url(#risk)" opacity={r.ratio === undefined ? 0.35 : 1} />
           {r.ratio !== undefined && <circle cx={gx(r.ratio)} cy="17" r="11" fill="#fff" stroke="var(--ink)" strokeWidth="3" />}
           {[R().ratio_bas, R().ratio_attention, R().ratio_risque].map((v) => (
-            <text key={v} x={gx(v)} y="40" fontSize="10" textAnchor="middle" fill="var(--muted)" fontFamily="Inter">
+            <text key={v} x={gx(v)} y="40" fontSize="10" textAnchor="middle" fill="var(--muted)" fontFamily="var(--font-text)">
               {formatNumber(v, 1)}
             </text>
           ))}
-          <text x="300" y="40" fontSize="10" textAnchor="middle" fill="var(--coral)" fontWeight="600" fontFamily="Inter">
+          <text x="300" y="40" fontSize="10" textAnchor="middle" fill="var(--coral)" fontWeight="600" fontFamily="var(--font-text)">
             risque
           </text>
         </svg>
@@ -98,19 +98,19 @@ export function Charge() {
         <DayChart bars={bars} today={today} />
         <div className="legend">
           <span>
-            <i style={{ background: '#34c759' }} />
+            <i style={{ background: '#3d7d5c' }} />
             fait
           </span>
           <span>
-            <i style={{ border: '1.5px dashed #34c759' }} />
+            <i style={{ border: '1.5px dashed #3d7d5c' }} />
             prévu
           </span>
           <span>
-            <i style={{ background: '#ff5a36' }} />
+            <i style={{ background: '#b4513a' }} />
             grosse journée
           </span>
           <span>
-            <i style={{ background: '#5e5ce6', borderRadius: '50%' }} />
+            <i style={{ background: '#8277b0', borderRadius: '50%' }} />
             renfo
           </span>
         </div>
@@ -175,12 +175,12 @@ function DayChart({ bars, today }: { bars: ReturnType<typeof dayBars>; today: st
     <svg role="img" aria-label={label || 'Aucune séance cette semaine'} viewBox="0 0 318 134" style={{ width: '100%', height: 'auto' }}>
       <defs>
         <linearGradient id="bOk" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#34c759" />
-          <stop offset="1" stopColor="#30d158" />
+          <stop offset="0" stopColor="#3d7d5c" />
+          <stop offset="1" stopColor="#3d7d5c" />
         </linearGradient>
         <linearGradient id="bHi" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ff5a36" />
-          <stop offset="1" stopColor="#ff9f0a" />
+          <stop offset="0" stopColor="#b4513a" />
+          <stop offset="1" stopColor="#c48a45" />
         </linearGradient>
       </defs>
       <line x1="0" y1="110" x2="318" y2="110" stroke="var(--track)" strokeWidth="1.5" />
@@ -191,15 +191,15 @@ function DayChart({ bars, today }: { bars: ReturnType<typeof dayBars>; today: st
         const isToday = b.date === today;
         return (
           <g key={b.date}>
-            {b.planned > 0 && <rect x={cx - 14} y={110 - hPlan} width="28" height={Math.max(hPlan, 6)} rx="10" fill="#34c759" fillOpacity=".18" stroke="#34c759" strokeWidth="1.5" strokeDasharray="4 3" />}
+            {b.planned > 0 && <rect x={cx - 14} y={110 - hPlan} width="28" height={Math.max(hPlan, 6)} rx="10" fill="#3d7d5c" fillOpacity=".18" stroke="#3d7d5c" strokeWidth="1.5" strokeDasharray="4 3" />}
             {b.done > 0 && <rect x={cx - 14} y={110 - hDone} width="28" height={Math.max(hDone, 6)} rx="10" fill={b.high ? 'url(#bHi)' : 'url(#bOk)'} />}
             {(b.done > 0 || b.planned > 0) && (
-              <text x={cx} y={110 - Math.max(hDone, hPlan) - 7} fontSize="11" fontWeight="700" textAnchor="middle" fill={b.high ? 'var(--coral)' : b.done ? 'var(--ink)' : 'var(--muted)'} fontFamily="Inter">
+              <text x={cx} y={110 - Math.max(hDone, hPlan) - 7} fontSize="11" fontWeight="700" textAnchor="middle" fill={b.high ? 'var(--coral)' : b.done ? 'var(--ink)' : 'var(--muted)'} fontFamily="var(--font-text)">
                 {formatNumber(b.done || b.planned, 0)}
               </text>
             )}
-            {(b.renfoDone || b.renfoPlanned) && <circle cx={cx} cy={b.done || b.planned ? 100 : 102} r="5" fill="#5e5ce6" fillOpacity={b.renfoDone ? 1 : 0.35} />}
-            <text x={cx} y="128" fontSize="11" textAnchor="middle" fill={isToday ? 'var(--ink)' : 'var(--muted)'} fontWeight={isToday ? 700 : 400} fontFamily="Inter">
+            {(b.renfoDone || b.renfoPlanned) && <circle cx={cx} cy={b.done || b.planned ? 100 : 102} r="5" fill="#8277b0" fillOpacity={b.renfoDone ? 1 : 0.35} />}
+            <text x={cx} y="128" fontSize="11" textAnchor="middle" fill={isToday ? 'var(--ink)' : 'var(--muted)'} fontWeight={isToday ? 700 : 400} fontFamily="var(--font-text)">
               {'LMMJVSD'[i]}
             </text>
           </g>

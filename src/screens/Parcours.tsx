@@ -18,10 +18,10 @@ import { IconPlus } from '../components/Icons';
 import { useProfilPrive, villesDe } from '../lib/prive/profilLocal';
 
 export const TAG_BG: Record<RouteTag, string> = {
-  'WE choc': '#e8590c',
-  Plaisir: '#1a9a52',
-  Repérage: '#5856d6',
-  Qualité: '#5856d6',
+  'WE choc': '#c48a45',
+  Plaisir: '#3d7d5c',
+  Repérage: '#8277b0',
+  Qualité: '#8277b0',
 };
 const TAGS: RouteTag[] = ['WE choc', 'Plaisir', 'Repérage', 'Qualité'];
 

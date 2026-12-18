@@ -51,9 +51,9 @@ export function Montagnes({ progres, className, hauteur = 110 }: { progres?: num
       <path d={devant} fill="currentColor" opacity="0.45" />
       {progres !== undefined && pt && (
         <>
-          <path d={'M' + sentier.map(([x, y]) => `${x} ${y}`).join(' L')} fill="none" stroke="#fff" strokeWidth="2.2" strokeDasharray="4 5" strokeLinecap="round" opacity="0.9" />
-          <path d="M300 50 L300 34 L314 39 L300 44" fill="#fff" />
-          <circle cx={pt[0]} cy={pt[1]} r="6" fill="#fff" />
+          <path d={'M' + sentier.map(([x, y]) => `${x} ${y}`).join(' L')} fill="none" stroke="#fff" strokeWidth="2.2" strokeDasharray="4 5" strokeLinecap="round" opacity="0.9" style={{ stroke: 'var(--mt-trail, #fff)' }} />
+          <path d="M300 50 L300 34 L314 39 L300 44" fill="#fff" style={{ fill: 'var(--mt-trail, #fff)' }} />
+          <circle cx={pt[0]} cy={pt[1]} r="6" fill="#fff" style={{ fill: 'var(--mt-dot, #fff)' }} />
           <circle cx={pt[0]} cy={pt[1]} r="3" fill="currentColor" />
         </>
       )}

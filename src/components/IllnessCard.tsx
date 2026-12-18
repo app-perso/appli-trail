@@ -49,7 +49,7 @@ export function IllnessCard({ mode }: { mode: 'entry' | 'active' }) {
     return ill ? null : (
       <>
         <button type="button" className="row indent" onClick={() => setDeclaring(true)}>
-          <span className="row-icon" style={{ background: '#5ac8fa' }} aria-hidden="true">
+          <span className="row-icon" aria-hidden="true">
             <IconThermo size={16} />
           </span>
           <span className="row-main">

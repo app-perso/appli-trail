@@ -93,7 +93,7 @@ export function SeanceDetail({ id }: { id: string }) {
           <span className="hs-quand">{done ? '✓ Faite' : a?.skipped ? 'Pas faite' : 'À faire'}</span>
           <span className="hs-nature">
             {s.type === 'Running' ? NATURE[natureDe(s)].label : SESSION_LOOK[s.type].label}
-            {s.isKey ? ' · ★ clé' : ''}
+            {s.isKey ? ' · clé' : ''}
             {s.priority ? ` · ${s.priority}` : ''}
           </span>
         </div>
@@ -207,7 +207,7 @@ export function SeanceDetail({ id }: { id: string }) {
         {s.type !== 'Repos' && !a && (
           <button type="button" className="row" onClick={() => void skip()}>
             <span className="row-main">
-              <span className="row-title" style={{ color: '#ff3b30' }}>
+              <span className="row-title" style={{ color: '#b4513a' }}>
                 Je saute cette séance
               </span>
             </span>

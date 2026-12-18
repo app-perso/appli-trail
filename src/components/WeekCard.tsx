@@ -4,9 +4,9 @@ import { href } from '../lib/router';
 import { useCoachData } from '../lib/useCoachData';
 
 const LIGHT: Record<Light, { label: string; bg: string; color: string }> = {
-  vert: { label: 'Feu vert', bg: 'var(--grad-teal)', color: '#34c759' },
-  orange: { label: 'Feu orange', bg: '#ff9f0a', color: '#ff9f0a' },
-  rouge: { label: 'Feu rouge', bg: '#ff3b30', color: '#ff3b30' },
+  vert: { label: 'Feu vert', bg: 'var(--grad-teal)', color: '#3d7d5c' },
+  orange: { label: 'Feu orange', bg: '#c48a45', color: '#c48a45' },
+  rouge: { label: 'Feu rouge', bg: '#b4513a', color: '#b4513a' },
 };
 
 /** Feu du jour, en ligne de liste (Aujourd'hui) : pastille de couleur + raison. */

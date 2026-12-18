@@ -64,14 +64,14 @@ export function Courses({ initialId }: { initialId?: string }) {
           </span>
           <span className="t-sub">{biggest ? `km-effort · ${biggest.shortName}` : ''}</span>
         </div>
-        <div className="tile" style={{ background: 'var(--accent)', color: '#fff', borderColor: 'transparent' }}>
-          <span className="t-label" style={{ color: '#fff', opacity: 0.92 }}>
+        <div className="tile" style={{ background: 'var(--hero)', color: 'var(--hero-ink)', borderColor: 'transparent' }}>
+          <span className="t-label" style={{ color: 'var(--hero-ink)', opacity: 0.7 }}>
             Prochaine marche
           </span>
           <span className="display" style={{ fontSize: 24 }}>
             {step ? `×${formatNumber(step, 1)}` : '—'}
           </span>
-          <span className="t-sub" style={{ color: '#fff', opacity: 0.92 }}>
+          <span className="t-sub" style={{ color: 'var(--hero-ink)', opacity: 0.7 }}>
             {step && next ? `${next.shortName} vs ta plus grosse` : ''}
           </span>
         </div>
@@ -108,11 +108,11 @@ export function Courses({ initialId }: { initialId?: string }) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             >
-              <span className="race-dot" style={{ background: r.id === sel?.id ? 'var(--accent)' : d ? '#8e8e93' : 'var(--line-off)' }} />
+              <span className="race-dot" style={{ background: r.id === sel?.id ? 'var(--accent)' : d ? '#9a9a94' : 'var(--line-off)' }} />
               <span style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, textAlign: 'left' }}>
                 <span style={{ fontSize: 14, fontWeight: 700 }}>
-                  {r.isMain ? '★ ' : ''}
                   {r.name}
+                  {r.isMain && <span className="badge-cle">Objectif</span>}
                 </span>
                 <span className="small muted" style={{ fontSize: 12 }}>
                   {r.dateTexte ?? `${shortDate(r.date)} ${r.date.slice(0, 4)}`} · {chiffres(r)}
@@ -157,7 +157,7 @@ function RaceFiche({ race, today, onEdit }: { race: Race; today: string; onEdit:
             {race.name}
           </span>
         </div>
-        <span className="status-chip" style={{ background: d ? '#8e8e93' : 'var(--accent)' }}>
+        <span className="status-chip" style={{ background: d ? '#9a9a94' : 'var(--accent)' }}>
           {d ? `Fini${race.resultTime ? ` · ${race.resultTime}` : ''}` : race.dateTexte ? 'À venir' : `J-${daysUntil(race.date)}`}
         </span>
       </div>
@@ -223,8 +223,8 @@ function ProgressProfile({ races, today, selId, onPick }: { races: Race[]; today
             <stop offset="1" stopColor="var(--off-fill)" stopOpacity=".05" />
           </linearGradient>
           <linearGradient id="cDone" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#34c759" stopOpacity=".40" />
-            <stop offset="1" stopColor="#30d158" stopOpacity=".04" />
+            <stop offset="0" stopColor="#3d7d5c" stopOpacity=".40" />
+            <stop offset="1" stopColor="#3d7d5c" stopOpacity=".04" />
           </linearGradient>
           <clipPath id="cPast">
             <rect x="0" y="-20" width={todayX} height="240" />
@@ -234,9 +234,9 @@ function ProgressProfile({ races, today, selId, onPick }: { races: Race[]; today
         <path d={fillD} fill="url(#cOff)" />
         <path d={fillD} fill="url(#cDone)" clipPath="url(#cPast)" />
         <path d={lineD} fill="none" stroke="var(--line-off)" strokeWidth="2" strokeLinejoin="round" />
-        <path d={lineD} fill="none" stroke="#14B894" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" clipPath="url(#cPast)" />
+        <path d={lineD} fill="none" stroke="#3d7d5c" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" clipPath="url(#cPast)" />
         <line x1={todayX} y1="20" x2={todayX} y2={BASE} stroke="var(--ink)" strokeWidth="1.5" strokeDasharray="3 3" />
-        <text x={todayX} y="14" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--ink)" fontFamily="Inter">
+        <text x={todayX} y="14" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--ink)" fontFamily="var(--font-text)">
           Auj.
         </text>
         {races.map((r, i) => {
@@ -244,11 +244,11 @@ function ProgressProfile({ races, today, selId, onPick }: { races: Race[]; today
           const d = isDone(r, today);
           return (
             <g key={r.id}>
-              <circle cx={xs[i]} cy={elev(xs[i])} r={on ? 7 : 5} fill={on ? 'var(--accent)' : d ? '#8e8e93' : 'var(--bg)'} stroke={on || d ? '#fff' : 'var(--line-off)'} strokeWidth="2.5" />
-              <text x={xs[i]} y="168" textAnchor="middle" fontSize="10" fontWeight={on ? 700 : 500} fill={on ? 'var(--coral)' : 'var(--ink)'} fontFamily="Inter">
+              <circle cx={xs[i]} cy={elev(xs[i])} r={on ? 7 : 5} fill={on ? 'var(--accent)' : d ? '#9a9a94' : 'var(--bg)'} stroke={on || d ? '#fff' : 'var(--line-off)'} strokeWidth="2.5" />
+              <text x={xs[i]} y="168" textAnchor="middle" fontSize="10" fontWeight={on ? 700 : 500} fill={on ? 'var(--coral)' : 'var(--ink)'} fontFamily="var(--font-text)">
                 {r.shortName.length > 10 ? r.shortName.slice(0, 9) + '…' : r.shortName}
               </text>
-              <text x={xs[i]} y="182" textAnchor="middle" fontSize="9" fill="var(--muted)" fontFamily="Inter">
+              <text x={xs[i]} y="182" textAnchor="middle" fontSize="9" fill="var(--muted)" fontFamily="var(--font-text)">
                 {i === 0 || i === n - 1 || races[i - 1].date.slice(0, 4) !== r.date.slice(0, 4) ? monthYear(r.date) : shortDate(r.date)}
               </text>
             </g>

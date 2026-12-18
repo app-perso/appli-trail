@@ -10,8 +10,6 @@ import { weekTotals } from '../lib/week';
 import { sortVersions } from '../lib/planFile';
 import { useProposals } from '../lib/useProposals';
 import { CoachTip } from '../components/CoachTip';
-import { WeekStrip } from '../components/WeekStrip';
-import { CourseCard } from '../components/CourseCard';
 import { SESSION_LOOK } from '../components/SessionIcon';
 import { NATURE, couleurDe, natureDe } from '../lib/nature';
 import { AddSessionSheet } from '../components/AddSessionSheet';
@@ -33,6 +31,7 @@ export function Semaine({ weekParam }: { weekParam?: string }) {
   const monday = mondayOf(weekParam && /^\d{4}-\d{2}-\d{2}$/.test(weekParam) ? weekParam : today);
   const sunday = addDays(monday, 6);
   const [adding, setAdding] = useState(false);
+  const [voirConseils, setVoirConseils] = useState<boolean | null>(null);
   const tips = useProposals();
   const data = useLive(async () => {
     const [sessions, activities, races, versions] = await Promise.all([db.plannedSessions.toArray(), db.activities.toArray(), db.races.toArray(), db.planVersions.toArray()]);
@@ -94,12 +93,6 @@ export function Semaine({ weekParam }: { weekParam?: string }) {
         </a>
       </div>
 
-      <WeekStrip monday={monday} />
-
-      {weekTips.map((p) => (
-        <CoachTip key={p.id} p={p} sessions={tips!.sessions} />
-      ))}
-
       <section className="card" style={{ gap: 14 }}>
         <div className="wk-stats">
           {stat('Temps', formatDuration(t.doneMin), formatDuration(t.plannedMin), t.plannedMin ? t.doneMin / t.plannedMin : 0)}
@@ -108,6 +101,30 @@ export function Semaine({ weekParam }: { weekParam?: string }) {
         </div>
         {goal && <span className="small muted" style={{ lineHeight: 1.45 }}>{goal}</span>}
       </section>
+
+      {weekTips.length > 0 && (() => {
+        // Conseils repliés par défaut ; ouverts d'office seulement s'il y a une alerte « stop »
+        const ouvert = voirConseils ?? weekTips.some((p) => p.level === 'stop');
+        return (
+          <section className="conseils">
+            <button type="button" className="conseils-tete" aria-expanded={ouvert} onClick={() => setVoirConseils(!ouvert)}>
+              <span className="conseils-pastille">{weekTips.length}</span>
+              <span className="row-main">
+                <span className="row-title">{weekTips.length > 1 ? `${weekTips.length} ajustements suggérés` : '1 ajustement suggéré'}</span>
+                <span className="row-sub">{ouvert ? 'Le coach propose, tu décides' : weekTips[0].title}</span>
+              </span>
+              <span className={`row-chev${ouvert ? ' ouvert' : ''}`} aria-hidden="true" />
+            </button>
+            {ouvert && (
+              <div className="conseils-corps">
+                {weekTips.map((p) => (
+                  <CoachTip key={p.id} p={p} sessions={tips!.sessions} />
+                ))}
+              </div>
+            )}
+          </section>
+        );
+      })()}
 
       <div className="list">
         {weekDays(monday).map((d) => {
@@ -138,8 +155,8 @@ export function Semaine({ weekParam }: { weekParam?: string }) {
                 {i === 0 ? dayCol : <span className="day-col" />}
                 <span className="row-main">
                   <span className="row-title" style={{ color: rest ? 'var(--muted)' : undefined, textDecoration: a?.skipped ? 'line-through' : undefined }}>
-                    {s.isKey && !rest ? '★ ' : ''}
                     {s.title}
+                    {s.isKey && !rest && <span className="badge-cle">Clé</span>}
                   </span>
                   {!rest && (
                     <span className="row-sub">
@@ -151,7 +168,7 @@ export function Semaine({ weekParam }: { weekParam?: string }) {
                 </span>
                 {!a && tips?.bySession.has(s.id) && <span className="wk-tipdot" aria-label="conseil du coach" />}
                 {!rest && (
-                  <span className={`check${a ? (a.skipped ? ' skipped' : ' done') : ''}`} aria-hidden="true" style={done ? { background: couleurDe(s), borderColor: couleurDe(s) } : undefined}>
+                  <span className={`check${a ? (a.skipped ? ' skipped' : ' done') : ''}`} aria-hidden="true">
                     {done && <IconCheck />}
                   </span>
                 )}
@@ -170,8 +187,6 @@ export function Semaine({ weekParam }: { weekParam?: string }) {
           <span className="row-chev" aria-hidden="true" />
         </a>
       </div>
-
-      <CourseCard />
 
       {adding && <AddSessionSheet date={monday === current ? today : monday} onClose={() => setAdding(false)} />}
     </main>

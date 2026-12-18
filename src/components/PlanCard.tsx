@@ -215,7 +215,7 @@ export function PlanPreview({ plan, diff, busy, onConfirm, onClose }: { plan: Pa
           ))}
         </div>
       )}
-      {plan.warnings.length > 0 && <span className="small" style={{ color: '#E8862E' }}>⚠ {plan.warnings.join(' · ')}</span>}
+      {plan.warnings.length > 0 && <span className="small" style={{ color: '#c48a45' }}>⚠ {plan.warnings.join(' · ')}</span>}
       <button className="btn btn-primary" type="button" disabled={busy} onClick={onConfirm}>
         {busy ? 'Import…' : 'Importer ce plan'}
       </button>

@@ -6,7 +6,7 @@ import { href } from '../lib/router';
 
 const DAYS = 14;
 // Une seule teinte : plein = bonne nuit, pâle = mauvaise nuit
-const NIGHT = ['rgba(94, 92, 230, 0.28)', 'rgba(94, 92, 230, 0.55)', 'rgba(94, 92, 230, 0.9)'];
+const NIGHT = ['rgba(130, 119, 176, 0.28)', 'rgba(130, 119, 176, 0.55)', 'rgba(130, 119, 176, 0.9)'];
 const qColor = (q?: number) => (q === undefined ? 'var(--line-off)' : q <= 2 ? NIGHT[0] : q === 3 ? NIGHT[1] : NIGHT[2]);
 
 /** Évolution des check-ins (14 derniers jours) : sommeil, qualité, forme, moral, douleurs. */
@@ -70,7 +70,7 @@ export function WellnessCard({ checkIns, today }: { checkIns: CheckIn[]; today: 
         style={{ width: '100%', height: 'auto' }}
       >
         <line x1="0" x2={W} y1={yH(8)} y2={yH(8)} stroke="var(--track)" strokeDasharray="3 3" />
-        <text x={W} y={yH(8) - 3} textAnchor="end" fontSize="9" fill="var(--muted)" fontFamily="Inter">
+        <text x={W} y={yH(8) - 3} textAnchor="end" fontSize="9" fill="var(--muted)" fontFamily="var(--font-text)">
           8 h
         </text>
         {days.map((d, i) => {
@@ -80,7 +80,7 @@ export function WellnessCard({ checkIns, today }: { checkIns: CheckIn[]; today: 
           return (
             <g key={d}>
               {h !== undefined && <rect x={x} y={yH(h)} width={slot * 0.6} height={H - 14 - yH(h)} rx="5" fill={qColor(c?.sleepQuality)} opacity={sleepH(c) === undefined ? 0.6 : 1} />}
-              <text x={i * slot + slot / 2} y={H + 10} textAnchor="middle" fontSize="9" fill={d === today ? 'var(--ink)' : 'var(--muted)'} fontWeight={d === today ? 700 : 400} fontFamily="Inter">
+              <text x={i * slot + slot / 2} y={H + 10} textAnchor="middle" fontSize="9" fill={d === today ? 'var(--ink)' : 'var(--muted)'} fontWeight={d === today ? 700 : 400} fontFamily="var(--font-text)">
                 {formatDayShort(d).dow.charAt(0)}
               </text>
             </g>

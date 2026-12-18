@@ -6,7 +6,6 @@ import { useLive } from '../lib/useLive';
 import { setIllnesses } from '../lib/illness';
 import { Sheet } from './Controls';
 
-const COLOR: Record<Topic, string> = { charge: '#ff9f0a', recup: '#34c759', sommeil: '#5e5ce6', progression: '#0a84ff', conseils: '#ff375f' };
 const LETTER: Record<Topic, string> = { charge: 'C', recup: 'R', sommeil: 'S', progression: 'P', conseils: '✓' };
 const CONF: Record<Confidence, string> = { indice: 'Indice', probable: 'Probable', fiable: 'Fiable' };
 
@@ -26,7 +25,7 @@ export function ProfileCard() {
       <div className="list">
         {p.insights.map((i) => (
           <button key={i.id} type="button" className="row indent" onClick={() => setOpen(i)}>
-            <span className="row-icon" style={{ background: COLOR[i.topic] }} aria-hidden="true">
+            <span className="row-icon" aria-hidden="true">
               <b style={{ fontSize: 13 }}>{LETTER[i.topic]}</b>
             </span>
             <span className="row-main">
