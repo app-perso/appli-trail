@@ -18,6 +18,8 @@ export interface PriveEtat {
   plan?: { version: string; date: string; recuLe: string; changements: string[]; vu: boolean };
   /** Dernier profil (courses, lieux…) appliqué */
   profilVersion?: string;
+  /** Dernière version des fiches officielles des courses */
+  fichesVersion?: string;
 }
 
 /** Profil personnel reçu du dépôt privé (déchiffré, gardé seulement sur ce téléphone). */
@@ -32,7 +34,15 @@ export interface PriveProfil {
   nutrition?: string;
 }
 
-export type PriveEnregistrement = PriveConfig | PriveEtat | PriveProfil;
+/** Fiche officielle d'une course (profil, ravitos, matériel), avec ses images, reçue du dépôt privé. */
+export interface PriveFiche {
+  id: `fiche:${string}`;
+  fiche: import('../courses/fiches').CourseFiche;
+  /** Images de la fiche : nom du fichier → image en data: URL */
+  images: Record<string, string>;
+}
+
+export type PriveEnregistrement = PriveConfig | PriveEtat | PriveProfil | PriveFiche;
 
 /** Élément en attente d'envoi (hors connexion) : on garde seulement la référence, le contenu est relu à l'envoi. */
 export interface PriveEnvoi {

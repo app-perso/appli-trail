@@ -11,6 +11,7 @@ Quand le propriétaire dit… lance :
 | Phrase | Commande |
 | --- | --- |
 | « synchronise le plan » | `npm run synchronise-plan` |
+| « envoie les fiches des courses » | `npm run envoie-fiches-courses` |
 | « récupère ma semaine » | `npm run recupere-semaine` |
 | « synchro complète » | `npm run synchro-complete` |
 | « configure mon téléphone » / « QR code » | `npm run qr-telephone` |

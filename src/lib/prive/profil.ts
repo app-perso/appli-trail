@@ -8,7 +8,7 @@ import { appliquerMiseAJour, lireMiseAJour, type LigneCourse } from '../courses/
 import { lireEtat, majEtat, surSynchro } from './appli';
 import { CHEMINS } from './coffre';
 import { appliquerNomsLieux } from './profilLocal';
-import type { PriveProfil } from './types';
+import type { PriveFiche, PriveProfil } from './types';
 
 export const FORMAT_PROFIL = 'appli-trail-profil';
 
@@ -92,6 +92,34 @@ export async function appliquerProfil(p: ProfilFichier, gpx: (fiche: string) => 
   appliquerNomsLieux(local);
   return notes;
 }
+
+export interface FichesIndex {
+  version: string;
+  ids: string[];
+}
+export interface FicheFichier {
+  fiche: PriveFiche['fiche'];
+  images?: Record<string, string>;
+}
+
+/** Fiches officielles des courses (privées car elles disent quelles courses tu prépares). */
+surSynchro(async (coffre) => {
+  const index = await coffre.lire<FichesIndex>(CHEMINS.fichesIndex);
+  if (!index) return;
+  const etat = await lireEtat();
+  if (etat.fichesVersion === index.version) return;
+  const recues: PriveFiche[] = [];
+  for (const id of index.ids) {
+    const f = await coffre.lire<FicheFichier>(CHEMINS.fiche(id));
+    if (f?.fiche?.id) recues.push({ id: `fiche:${f.fiche.id}`, fiche: f.fiche, images: f.images ?? {} });
+  }
+  await db.transaction('rw', db.prive, async () => {
+    const anciennes = (await db.prive.where('id').startsWith('fiche:').primaryKeys()) as PriveFiche['id'][];
+    await db.prive.bulkDelete(anciennes);
+    await db.prive.bulkPut(recues);
+  });
+  await majEtat({ fichesVersion: index.version });
+});
 
 surSynchro(async (coffre) => {
   const p = await coffre.lire<ProfilFichier>(CHEMINS.profil);

@@ -52,7 +52,7 @@ Le jeton est la « clé » qui permet au Mac et au téléphone de lire et écrir
    ```
 
    Si tu l'as déjà : `cd` dans le dossier, puis `git pull` et `npm install`.
-3. **Le fichier de départ** : je t'ai envoyé dans la conversation le fichier **`appli-trail-donnees-initiales.json`**. Il contient tes données personnelles qui étaient dans le dépôt public (courses avec chronos et objectifs, lieux de vie, noms de tes lieux de renfo, parcours, FC, ravito testé, tracé GPX de Chianti, ancien cahier des charges et maquettes).
+3. **Le fichier de départ** : je t'ai envoyé dans la conversation le fichier **`appli-trail-donnees-initiales.json`**. Il contient tes données personnelles qui étaient dans le dépôt public (courses avec chronos et objectifs, lieux de vie, noms de tes lieux de renfo, parcours, FC, ravito testé, tracé GPX d'une course, ancien cahier des charges et maquettes).
    Enregistre-le dans le dossier **`~/Desktop/Plan trail Claude`** (à côté de ton plan Excel). Il sera chiffré, envoyé dans le dépôt privé puis **effacé tout seul** du Mac à la partie 4.
 
 ---

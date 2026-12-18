@@ -4,6 +4,8 @@
 //   plan/plan.json.enc                    dernière version du plan (+ plan/versions/<date>.json.enc)
 //   profil/profil.json.enc                courses (objectifs, chronos), lieux, parcours, FC
 //   courses/gpx/<fiche>.gpx.enc           tracés des courses
+//   courses/fiches/index.json.enc         liste et version des fiches officielles des courses
+//   courses/fiches/<id>.json.enc          fiche officielle d'une course + ses images
 //   realise/seances/<date>_<id>.json.enc  une séance réalisée (débrief, renfo, résumé .fit)
 //   realise/checkins/<date>.json.enc      un check-in quotidien (sommeil, forme, douleurs)
 import { chiffrerJson, dechiffrerJson, ouvrirFichierCle, type FichierCle } from './chiffre.ts';
@@ -16,6 +18,8 @@ export const CHEMINS = {
   planVersion: (stamp: string) => `plan/versions/${stamp}.json.enc`,
   profil: 'profil/profil.json.enc',
   gpx: (fiche: string) => `courses/gpx/${fiche}.gpx.enc`,
+  fichesIndex: 'courses/fiches/index.json.enc',
+  fiche: (id: string) => `courses/fiches/${id}.json.enc`,
   seances: 'realise/seances',
   seance: (date: string, id: string) => `realise/seances/${date}_${id.replace(/[^\w-]/g, '')}.json.enc`,
   checkins: 'realise/checkins',

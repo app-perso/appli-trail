@@ -48,7 +48,8 @@ export async function configurer(texte: string): Promise<void> {
 
 /** Déconnecte ce téléphone : supprime jeton et clé (les données déjà sur le téléphone restent). */
 export async function oublier(): Promise<void> {
-  await db.prive.bulkDelete(['config', 'etat', 'profil']);
+  // Config, état, profil et fiches de courses : tout ce qui vient du dépôt privé
+  await db.prive.clear();
   const { appliquerNomsLieux } = await import('./profilLocal');
   appliquerNomsLieux(null);
 }

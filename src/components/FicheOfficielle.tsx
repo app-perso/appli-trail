@@ -1,16 +1,20 @@
 import type { AidStation, Race } from '../db/types';
 import { db } from '../db/db';
 import { ficheDe, urlFichier } from '../lib/courses/fiches';
+import { useLive } from '../lib/useLive';
+import type { PriveFiche } from '../lib/prive/types';
 import { formatNumber } from '../lib/format';
 import { toast } from '../lib/toast';
 
 /**
- * Infos officielles de la course (fiche publique du dépôt) : profil, ravitos et barrières, matériel obligatoire, documents.
+ * Infos officielles de la course (fiche reçue, chiffrée, du dépôt privé) : profil, ravitos et barrières, matériel obligatoire, documents.
  * Rien si la course n'a pas de fiche.
  */
 export function FicheOfficielle({ race }: { race: Race }) {
-  const f = ficheDe(race);
-  if (!f) return null;
+  const recues = useLive(async () => (await db.prive.where('id').startsWith('fiche:').toArray()) as PriveFiche[], []);
+  const r = ficheDe(race, (recues ?? []).map((x) => ({ ...x.fiche, images: x.images })));
+  if (!r) return null;
+  const { images, ...f } = r;
   const coche = new Set(race.materielCoche ?? []);
   const ravitos = f.ravitos ?? [];
   const materiel = f.materiel_obligatoire ?? [];
@@ -62,13 +66,13 @@ export function FicheOfficielle({ race }: { race: Race }) {
 
       {f.profil_image && (
         <section className="card" style={{ padding: 8 }}>
-          <img src={urlFichier(f, f.profil_image)} alt={`Profil de ${f.nom}`} style={{ width: '100%', borderRadius: 12, display: 'block' }} loading="lazy" />
+          <img src={urlFichier(images, f.profil_image)} alt={`Profil de ${f.nom}`} style={{ width: '100%', borderRadius: 12, display: 'block' }} loading="lazy" />
         </section>
       )}
 
       {f.carte_image && (
         <section className="card" style={{ padding: 8 }}>
-          <img src={urlFichier(f, f.carte_image)} alt={`Carte du parcours de ${f.nom}`} style={{ width: '100%', borderRadius: 12, display: 'block' }} loading="lazy" />
+          <img src={urlFichier(images, f.carte_image)} alt={`Carte du parcours de ${f.nom}`} style={{ width: '100%', borderRadius: 12, display: 'block' }} loading="lazy" />
         </section>
       )}
 
@@ -123,7 +127,7 @@ export function FicheOfficielle({ race }: { race: Race }) {
       {docs.length > 0 && (
         <div className="list">
           {docs.map((d) => (
-            <a key={d.fichier} className="row" href={urlFichier(f, d.fichier)} target="_blank" rel="noreferrer">
+            <a key={d.fichier} className="row" href={urlFichier(images, d.fichier)} target="_blank" rel="noreferrer">
               <span className="row-main">
                 <span className="row-title">{d.titre}</span>
               </span>

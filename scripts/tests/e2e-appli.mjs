@@ -224,7 +224,7 @@ await etape('profil chiffré reçu : courses, lieux de vie, lieux de renfo, FC, 
       version: 'profil-test-1',
       courses: [
         { nom: 'Course passée factice', date: '2026-06-01', distance_km: 20, dplus: 900, statut: 'faite', resultat: '2:30' },
-        { nom: 'Ultra factice', date: '2027-06-01', distance_km: 70, dplus: 4000, statut: 'a-venir', objectif: '11:00', principale: true, fiche: 'chianti-100k-2027' },
+        { nom: 'Ultra factice', date: '2027-06-01', distance_km: 70, dplus: 4000, statut: 'a-venir', objectif: '11:00', principale: true, fiche: 'ultra-factice-2027' },
       ],
       villes: ['Ville A', 'Ville B'],
       lieuxRenfo: { salle: { nom: 'Ma salle factice', court: 'SalleX' } },
@@ -234,10 +234,16 @@ await etape('profil chiffré reçu : courses, lieux de vie, lieux de renfo, FC, 
     },
     'profil',
   );
-  await coffre.ecrire('courses/gpx/chianti-100k-2027.gpx.enc', { gpx: '<gpx><trk><trkseg><trkpt lat="43.5" lon="11.4"><ele>500</ele></trkpt><trkpt lat="43.51" lon="11.41"><ele>520</ele></trkpt></trkseg></trk></gpx>' }, 'gpx');
+  await coffre.ecrire('courses/gpx/ultra-factice-2027.gpx.enc', { gpx: '<gpx><trk><trkseg><trkpt lat="43.5" lon="11.4"><ele>500</ele></trkpt><trkpt lat="43.51" lon="11.41"><ele>520</ele></trkpt></trkseg></trk></gpx>' }, 'gpx');
+  // Fiche officielle de la course (privée : elle dit quelle course est préparée), avec une image
+  const pixel = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
+  await coffre.ecrire('courses/fiches/ultra-factice-2027.json.enc', { fiche: { id: 'ultra-factice-2027', nom: 'Ultra factice', distance_km: 70, dplus: 4000, profil_image: 'profil.png', materiel_obligatoire: ['Frontale factice'] }, images: { 'profil.png': pixel } }, 'fiche');
+  await coffre.ecrire('courses/fiches/index.json.enc', { version: 'fiches-test-1', ids: ['ultra-factice-2027'] }, 'fiches');
   assert.match(await synchroDepuisReglages(), /Synchronisé/);
   const races = await toutes('races');
   assert.equal(races.length, 2);
+  const fiches = (await toutes('prive')).filter((x) => x.id.startsWith('fiche:'));
+  assert.equal(fiches.length, 1, 'fiche officielle reçue et déchiffrée');
   const u = races.find((r) => r.name === 'Ultra factice');
   assert.equal(u.goalTime, '11:00');
   assert.ok(u.gpx?.includes('trkpt'), 'GPX déchiffré et relié à la course');
@@ -246,6 +252,11 @@ await etape('profil chiffré reçu : courses, lieux de vie, lieux de renfo, FC, 
   const st = (await toutes('settings'))[0];
   assert.equal(st.hrRest, 50);
   assert.equal(st.hrMax, 185);
+  await p.goto(APPLI + '#/course/' + u.id);
+  await p.reload();
+  await p.getByText('Fiche officielle').waitFor();
+  await p.getByText('Frontale factice').waitFor();
+  assert.ok((await p.locator('img[alt^="Profil de"]').getAttribute('src')).startsWith('data:image/png'), 'image de la fiche venue du dépôt privé');
   await p.goto(APPLI + '#/checkin');
   await p.getByText('Ville B').waitFor();
   await p.goto(APPLI + '#/renfo/exercices');

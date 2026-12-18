@@ -42,7 +42,7 @@ export interface Race {
   aidStations?: AidStation[];
   /** Consignes de la dernière section (dernier ravito → arrivée) */
   finishNotes?: string;
-  /** Fiche publique de la course (src/data/courses/<fiche>.json) */
+  /** Fiche officielle de la course (reçue chiffrée du dépôt privé : courses/fiches/<fiche>.json.enc) */
   fiche?: string;
   /** Date approximative affichée à la place de la date (ex. « fin nov. / début déc. 2027 ») */
   dateTexte?: string;

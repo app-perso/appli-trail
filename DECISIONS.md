@@ -4,14 +4,14 @@ Mission du 10/12/2026 (synchronisation chiffrée ordi ↔ appli, courses). Tu n'
 
 ## Accès et prérequis
 
-- **Dossier « Plan trail Claude » du Mac** : pas accessible depuis cette session (le Mac ne le partage pas aux sessions dans le cloud). J'ai travaillé avec les fichiers que tu as envoyés dans la conversation : ton plan Excel, le GPX de Chianti, le PDF du matériel du Val d'Aran et les captures (Chianti et Val d'Aran). Les commandes Mac lisent et écrivent bien dans `~/Desktop/Plan trail Claude`.
+- **Dossier « Plan trail Claude » du Mac** : pas accessible depuis cette session (le Mac ne le partage pas aux sessions dans le cloud). J'ai travaillé avec les fichiers que tu as envoyés dans la conversation : ton plan Excel, le tracé GPX, le PDF du matériel et les captures des courses. Les commandes Mac lisent et écrivent bien dans `~/Desktop/Plan trail Claude`.
 - **Module Renfo** : déjà terminé et vérifié (7 étapes, testé sur iPhone simulé). Rien à reprendre.
 - **Dépôt privé `app-perso/appli-trail-data`** : je ne peux pas le créer depuis cette session (GitHub n'autorise ici que le dépôt public). Sa création est dans `A_FAIRE_PAR_MOI.md` (2 minutes sur github.com).
 - **100 % gratuit** : dépôt privé GitHub (gratuit), chiffrement intégré au navigateur et à Node (Web Crypto), aucun service payant.
 
 ## Confidentialité
 
-- **Le `.gitignore` refuse par défaut** tous les Excel, CSV, JSON, .fit, .gpx, fichiers chiffrés et tout ce qui ressemble à un mot de passe ou un jeton. Seules exceptions : la configuration du projet et les infos publiques (`src/data/renfo`, `src/data/courses`).
+- **Le `.gitignore` refuse par défaut** tous les Excel, CSV, JSON, .fit, .gpx, fichiers chiffrés et tout ce qui ressemble à un mot de passe ou un jeton. Seules exceptions : la configuration du projet et les infos publiques (`src/data/renfo`).
 - **Historique git** : aucun fichier de données (Excel, .fit, sauvegarde) n'a jamais été commité. En revanche, d'anciennes versions de fichiers contiennent des infos perso (voir `A_FAIRE_PAR_MOI.md`, section « Historique »). Je n'ai **rien purgé** : la commande est prête, à lancer après ton accord.
 
 ## Chiffrement et dépôt privé
@@ -69,17 +69,14 @@ Mission du 10/12/2026 (synchronisation chiffrée ordi ↔ appli, courses). Tu n'
 - **Parcours** : ceux du profil ont un identifiant `profil:…` et sont remplacés à chaque nouvelle version du profil ; ceux que tu crées sur le téléphone ne sont jamais touchés. Un parcours identique déjà présent (même lieu, même nom) est remplacé sans doublon, en gardant son tracé GPX.
 - **Ravito testé** : n'apparaît dans le plan de course que s'il est dans le profil.
 - **Documents** : le cahier des charges public est nettoyé (prénom, courses, lieux, FC, produits retirés) ; l'original et les maquettes (qui contenaient des données) sont archivés chiffrés dans le dépôt privé (`archives/`) et retirés du dépôt public. Ils restent dans l'**historique** git : voir A_FAIRE_PAR_MOI.md (rien n'a été purgé).
-- **Tracé GPX de Chianti** : simplifié (un point sur deux, sans heures) et chiffré dans `courses/gpx/chianti-100k-2027.gpx.enc` ; l'appli le relie à la course.
+- **Tracés GPX des courses** : simplifiés (un point sur deux, sans heures) et chiffrés dans `courses/gpx/<fiche>.gpx.enc` ; l'appli les relie aux courses.
 - **Déconnecter le téléphone** efface aussi le profil du téléphone (les courses déjà enregistrées restent dans l'historique local).
 
 ## Fiches des courses (étape 9)
 
-- **Chianti** : ton tableau officiel donne **73,9 km / 2 900 m D+ / 2 900 m D−** (Radda → Radda, départ samedi 7h00), et non 100 km. J'ai gardé le nom « 100K » mais mis les vrais chiffres du tableau. Le matériel vient de la colonne « 100K » du tableau UTMB que tu as envoyé (je suppose que c'est celui de Chianti) : **à revérifier**.
-- **Val d'Aran TDL** : 74,8 km / 5 111 m D+ / 4 853 m D−, départ Bossòst mercredi 7h30, barrières jusqu'au jeudi 4h00 ; matériel d'après le PDF officiel.
-- Les barrières du jeudi (« jeu. 02:00 ») s'affichent dans la fiche mais ne sont pas reprises automatiquement dans le plan de course (qui ne gère qu'une heure du même jour).
-- **Profils et cartes** : images réduites et rangées dans `public/courses/<id>/` (infos publiques de la course, rien de personnel).
-- **Èze et SaintéLyon** : fiches simples (lieu, distance connue) ; ravitos et matériel « à compléter » quand les règlements 2027 sortent.
-- **Objectifs et chronos** : uniquement dans le profil privé chiffré. Le tracé GPX de Chianti est chiffré dans le dépôt privé et relié tout seul à la course.
+- **Où** : les fiches officielles (distance, D+, profil, carte, ravitos, barrières, matériel) disent quelles courses tu prépares. Elles sont donc **dans le dépôt privé, chiffrées** (`courses/fiches/<id>.json.enc`, images comprises), et plus dans le dépôt public. Sur le Mac, elles se modifient dans `~/Desktop/Plan trail Claude/courses/<id>/` (`fiche.json` + images) puis s'envoient avec `npm run envoie-fiches-courses`.
+- Les barrières d'un autre jour que le départ s'affichent dans la fiche mais ne sont pas reprises automatiquement dans le plan de course (qui ne gère qu'une heure du même jour).
+- **Objectifs et chronos** : uniquement dans le profil privé chiffré.
 
 ## Finitions (étape 10)
 

@@ -33,7 +33,7 @@
 | Champ | Type | Obligatoire | Description |
 | --- | --- | --- | --- |
 | `format` | texte | conseillé | Toujours `"appli-trail-plan"`. |
-| `version` | texte | oui | Nom de la version, ex. `"2026-12 v1"`, `"2027-01 v2 (après Chianti)"`. Affiché dans l'appli et l'historique. |
+| `version` | texte | oui | Nom de la version, ex. `"2026-12 v1"`, `"2027-01 v2 (après la course)"`. Affiché dans l'appli et l'historique. |
 | `date` | date | oui | Date d'émission du plan (jour de l'analyse). |
 | `resume` | texte | oui | 2-3 phrases sur l'orientation du mois (affichées dans les Réglages et le Journal du coach). |
 | `semaines` | liste | oui | Les semaines du plan, voir 2.2. |

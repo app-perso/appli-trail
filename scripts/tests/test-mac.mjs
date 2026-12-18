@@ -115,6 +115,21 @@ await test('synchro complète', async () => {
   assert.match(r.sortie, /Signal : OK/);
 });
 
+await test('envoie les fiches des courses : textes + images chiffrés, index à jour', async () => {
+  const d = join(dossier, 'courses', 'ultra-factice');
+  execFileSync('mkdir', ['-p', d]);
+  writeFileSync(join(d, 'fiche.json'), JSON.stringify({ nom: 'Ultra factice', distance_km: 70 }));
+  writeFileSync(join(d, 'profil.png'), Buffer.from([137, 80, 78, 71]));
+  const r = await npm('envoie-fiches-courses');
+  assert.equal(r.code, 0, r.sortie);
+  assert.match(r.sortie, /1 fiche envoyée/);
+  assert.ok(!gh.fichiers.get('courses/fiches/ultra-factice.json.enc').texte.includes('Ultra factice'), 'fiche chiffrée');
+  const f = await (await coffre()).lire('courses/fiches/ultra-factice.json.enc');
+  assert.equal(f.fiche.id, 'ultra-factice');
+  assert.match(f.images['profil.png'], /^data:image\/png;base64,/);
+  assert.deepEqual((await (await coffre()).lire('courses/fiches/index.json.enc')).ids, ['ultra-factice']);
+});
+
 await test('jeton faux → message clair, aucune donnée affichée', async () => {
   const s = secrets();
   writeFileSync(env.APPLI_TRAIL_SECRETS, JSON.stringify({ ...s, jeton: 'faux' }));

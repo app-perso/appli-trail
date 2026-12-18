@@ -28,8 +28,8 @@ Date : 10 décembre 2026. Les choix que j'ai faits seul sont expliqués dans [DE
 
 **4. Courses**
 - Ton calendrier personnel (courses faites et à venir, chronos, objectifs, course principale, suppression d'une course) est **dans le profil privé chiffré**, plus dans le code.
-- Fiches publiques complètes pour **Chianti** (73,9 km / 2 900 m, profil, carte, 7 points, barrières, matériel) et **Val d'Aran TDL** (74,8 km / 5 111 m, profil, carte, 7 points, barrières, matériel du PDF). Èze et SaintéLyon : fiches simples, à compléter quand les règlements 2027 sortiront.
-- Tracé GPX de Chianti chiffré dans le dépôt privé, relié tout seul à la course.
+- Fiches officielles des courses (profil, carte, ravitos, barrières, matériel) : **dans le dépôt privé, chiffrées** (`npm run envoie-fiches-courses`), car elles disent quelles courses tu prépares.
+- Tracés GPX des courses chiffrés dans le dépôt privé, reliés tout seuls aux courses.
 
 **5. Tests**
 - `npm run test-prive` : 16 tests (chiffrement, mauvais mot de passe, mauvais jeton, dépôt…).
@@ -43,7 +43,6 @@ Date : 10 décembre 2026. Les choix que j'ai faits seul sont expliqués dans [DE
 - **Créer le dépôt privé et le jeton** : la session cloud n'a pas le droit de le faire sur ton compte.
 - **Tester sur le vrai Mac** : le dossier `~/Desktop/Plan trail Claude` n'était pas accessible depuis le cloud. Tout a été testé avec tes fichiers envoyés et un Excel factice.
 - **Purger l'historique** du dépôt public, après ta validation.
-- À vérifier par toi : le matériel de Chianti vient de la colonne « 100K » du tableau UTMB, et j'ai supposé que c'est bien Chianti.
 
 ## 👉 Ce que tu dois faire
 

@@ -16,6 +16,7 @@
     "nouveau-jeton": "node --no-warnings --experimental-strip-types scripts/mac/init-donnees.ts --nouveau-jeton",
     "qr-telephone": "node --no-warnings --experimental-strip-types scripts/mac/qr-telephone.ts",
     "synchronise-plan": "node --no-warnings --experimental-strip-types scripts/mac/synchronise-plan.ts",
+    "envoie-fiches-courses": "node --no-warnings --experimental-strip-types scripts/mac/envoie-fiches-courses.ts",
     "recupere-semaine": "node --no-warnings --experimental-strip-types scripts/mac/recupere-semaine.ts",
     "synchro-complete": "node --no-warnings --experimental-strip-types scripts/mac/synchro-complete.ts",
     "changer-mot-de-passe": "node --no-warnings --experimental-strip-types scripts/mac/nouveau-chiffrement.ts",

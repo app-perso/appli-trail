@@ -25,12 +25,11 @@ public/tesseract/core/
 *.tcx
 *.enc
 *.json
-# … sauf la configuration du projet et les infos PUBLIQUES (exercices, fiches des courses)
+# … sauf la configuration du projet et les infos PUBLIQUES (exercices de renfo)
 !package.json
 !package-lock.json
 !tsconfig.json
 !src/data/renfo/**/*.json
-!src/data/courses/*.json
 # … et le plan Excel FACTICE des tests (aucune vraie donnée)
 !scripts/tests/fixtures/*.xlsx
 
