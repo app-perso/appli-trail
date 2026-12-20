@@ -128,13 +128,13 @@ export function SeanceDetail({ id }: { id: string }) {
           <div className="row">
             <span className="row-main">
               <span className="row-sub">Où</span>
-              <span className="row-title">{s.location}</span>
+              <span className="row-title wrap">{s.location}</span>
             </span>
           </div>
         </div>
       )}
 
-      {s.renfo && <RenfoPrevuCarte r={s.renfo} />}
+      {s.renfo && <RenfoPrevuCarte r={s.renfo} cle={s.id} />}
 
       {(s.instructions || s.note) && <Deroule s={s} zones={zones} />}
 

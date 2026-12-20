@@ -2922,10 +2922,6 @@ button.row:disabled {
 .plan-maj-tete { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; color: inherit; text-align: left; }
 .badge-maj { background: var(--accent); color: #fff; font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 99px; }
 .plan-maj-liste { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.4; }
-.renfo-prevu { width: 100%; border-collapse: collapse; font-size: 13px; }
-.renfo-prevu td { padding: 8px 4px; border-top: 1px solid var(--pill-line); vertical-align: top; }
-.renfo-prevu .ex { font-weight: 600; font-size: 14px; }
-.renfo-prevu .alerte { color: #b5530f; }
 .charges-renfo { display: flex; flex-direction: column; gap: 8px; }
 .charge-ligne { display: grid; grid-template-columns: 1fr 92px 58px; gap: 6px; align-items: center; }
 .charge-nom { font-size: 14px; font-weight: 600; line-height: 1.25; }
@@ -3448,3 +3444,27 @@ body {
 .dr-notes {
   background: var(--fill);
 }
+
+/* Séance de renfo du plan : liste numérotée, lisible sur téléphone */
+.rp { gap: 14px; }
+.rp-tete { display: flex; flex-direction: column; gap: 4px; }
+.rp-titre { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+.rp-mode { background: var(--fill); border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.45; }
+.rp-mode ol { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.rp-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.rp-exo { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+.rp-num { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+.rp-corps { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.rp-nom { font-size: 17px; font-weight: 650; line-height: 1.25; color: var(--ink); text-decoration: none; display: flex; flex-direction: column; gap: 2px; }
+.rp-voir { font-size: 13px; font-weight: 500; color: var(--accent); }
+.rp-dose { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.rp-pastilles { display: flex; flex-wrap: wrap; gap: 6px; }
+.rp-tag { font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 99px; background: var(--fill); }
+.rp-consignes { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.45; color: var(--muted); display: flex; flex-direction: column; gap: 2px; }
+.rp-alerte { font-size: 14px; line-height: 1.4; color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, transparent); border-radius: 10px; padding: 8px 10px; }
+.rp-alerte::before { content: '⚠ '; }
+.rp-series { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 2px; }
+.rp-series button { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent); background: transparent; color: var(--ink); font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; }
+.rp-series button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.rp-regle { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.row-title.wrap { white-space: normal; overflow: visible; line-height: 1.35; }
