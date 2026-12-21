@@ -17,11 +17,21 @@ export interface Etape {
   /** Récupération entre les répétitions. */
   recup?: string;
   genre: 'calme' | 'effort';
+  /** Durée totale de l'étape, en secondes (pour le schéma et le total). */
+  secondes?: number;
+  /** Répétitions : n fois (effort puis récup), pour le schéma. */
+  serie?: { n: number; effort: number; recup: number; zEffort: [number, number]; recupQuoi: string };
+  /** Précisions du plan sur l'effort (« fort mais relâché, RPE 7… »). */
+  precision?: string;
 }
 
 export interface Deroule {
   etapes: Etape[];
   notes: string[];
+  /** Condition pour faire la séance (« si forme ≥ 5/10… ») et séance de remplacement */
+  condition?: { si: string; sinon: string };
+  /** Somme des étapes, en minutes */
+  totalMin?: number;
 }
 
 export interface SeanceADerouler {
@@ -37,12 +47,12 @@ export interface SeanceADerouler {
 /** Durée écrite dans le plan (« 45" », « 1' », « 1'30 », « 15 s », « 2 min ») → 5 groupes de capture. */
 const DUREE = `(\\d+)\\s*(?:(['’])\\s*(\\d{2})?|(["”″]|s\\b)|(min))`;
 const secondes = (m: RegExpExecArray, i: number) => (m[i + 1] || m[i + 4] ? +m[i] * 60 + (m[i + 2] ? +m[i + 2] : 0) : +m[i]);
-const lisible = (s: number) => (s < 60 ? `${s} s` : s % 60 ? `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')}` : `${s / 60} min`);
+export const lisible = (s: number) => (s < 60 ? `${s} s` : s % 60 ? `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')}` : `${s / 60} min`);
 const enMin = (n: number) => (n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? String(n % 60).padStart(2, '0') : ''}` : `${n} min`);
 const maj = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
 const RE_CALME = /^(?:(\d+)\s*h\s*(\d{1,2})?|(\d+)\s*['’]|(\d+)\s*min)\s*(?:d['’])?\s*(EF|footing|endurance|trot|tr[eè]s facile|facile)?\s*(.*)$/i;
-const RE_REPS = new RegExp(`^(\\d+)\\s*[×x]\\s*${DUREE}\\s*([^/]*?)\\s*\\/\\s*${DUREE}\\s*(.*)$`, 'i');
+const RE_REPS = new RegExp(`^(\\d+)\\s*[×x]\\s*${DUREE}\\s*([^/]*?)\\s*\\/\\s*(?:[^\\d/]*?)~?\\s*${DUREE}\\s*(.*)$`, 'i');
 const RE_COMPO = new RegExp(`^(\\d+)\\s*[×x]\\s*\\(([^)]+)\\)\\s*(?:\\/\\s*${DUREE})?\\s*(.*)$`, 'i');
 const RE_PART = new RegExp(`^${DUREE}\\s*(.*)$`, 'i');
 const RE_FIN = new RegExp(`^${DUREE}\\s*(?:finales?|de fin|en fin)\\s*(.*)$`, 'i');
@@ -125,7 +135,15 @@ export function deroule(s: SeanceADerouler, bornes?: number[]): Deroule | undefi
   const notes: string[] = [];
   const blocs: Bloc[] = [];
   let terrainGeneral: string | undefined;
-  for (const seg of brut.split(/\s+·\s+|\s+—\s+/).map((x) => x.trim()).filter(Boolean)) {
+  // « Si forme ≥ 5/10 et nuit ≥ 7 h, sinon 40' EF plat. 20' EF · … » : la condition à part
+  let texte = brut;
+  let condition: Deroule['condition'];
+  const mc = /^si\s+(.+?),\s*sinon\s*:?\s*(.+?)\.\s+(.+)$/is.exec(texte);
+  if (mc) {
+    condition = { si: mc[1].trim(), sinon: mc[2].trim() };
+    texte = mc[3];
+  }
+  for (const seg of texte.split(/\s+·\s+|\s+—\s+|\.\s+(?=[A-ZÀ-Ý0-9])/).map((x) => x.trim().replace(/\.$/, '')).filter(Boolean)) {
     if (/^ou\b/i.test(seg)) {
       notes.push(`Variante possible : ${seg.replace(/^ou\s+/i, '')}`);
       continue;
@@ -184,6 +202,7 @@ export function deroule(s: SeanceADerouler, bornes?: number[]): Deroule | undefi
         zones: z,
         fc: fcDe(z, bornes),
         repere: apres ? undefined : REPERE[z[1]] + (z[1] <= 2 ? ' Si tu es essoufflé, ralentis ou marche.' : ''),
+        secondes: b.min * 60,
       });
       const reste = b.texte.replace(/(tr[eè]s facile|facile|\bplat\b|vallonn[ée]e?|reprise)/gi, '').replace(/\s{2,}/g, ' ').replace(/^[\s,·]+|[\s,·]+$/g, '');
       if (reste) notes.push(maj(reste));
@@ -194,7 +213,9 @@ export function deroule(s: SeanceADerouler, bornes?: number[]): Deroule | undefi
       const n = b.n;
       const effort = b.k === 'reps' ? lisible(b.effort) : '15 s';
       const recup = b.k === 'reps' ? lisible(b.recup) : '45 s';
-      if (b.k === 'reps') total += Math.round((n * (b.effort + b.recup)) / 60);
+      const eS = b.k === 'reps' ? b.effort : 15;
+      const rS = b.k === 'reps' ? Math.max(b.recup, 0) : 45;
+      total += (n * (eS + rS)) / 60;
       etapes.push({
         genre: 'effort',
         titre: `${n} lignes droites${i > 0 && blocs[i - 1].k === 'calme' ? ' en fin de footing' : ''}`,
@@ -203,6 +224,9 @@ export function deroule(s: SeanceADerouler, bornes?: number[]): Deroule | undefi
         terrain: 'Sur du plat, une ligne droite d’environ 80 à 100 m',
         recup: `${recup} en trottinant ou en marchant pour revenir au départ`,
         repere: 'Environ ton allure 5 km. Trop court pour que la FC monte : fie-toi aux sensations (vite, mais facile).',
+        zones: [4, 4],
+        serie: { n, effort: eS, recup: rS, zEffort: [4, 4], recupQuoi: 'en marchant ou trottinant pour revenir au départ' },
+        secondes: n * (eS + rS),
       });
       return;
     }
@@ -221,12 +245,16 @@ export function deroule(s: SeanceADerouler, bornes?: number[]): Deroule | undefi
       return;
     }
     if (b.k === 'reps') {
-      total += Math.round((b.n * (b.effort + Math.max(b.recup, 60))) / 60);
+      const recupS = b.recup < 0 ? 60 : b.recup;
+      total += (b.n * (b.effort + recupS)) / 60;
       const recupTxt = b.recup < 0 ? 'environ 1 min' : lisible(b.recup);
-      const cote = /c[oô]te|mont[ée]e/i.test(b.mode);
-      const descente = /descente/i.test(b.mode);
-      const libre = b.mode.replace(/\b(vo2|vma|c[oô]te|mont[ée]e|descente)\b/gi, '').trim();
-      const z = zoneDe(b.mode) ?? zoneDe(s.intensity ?? '') ?? (cote ? [5, 5] : [4, 4]);
+      const precision = /\(([^)]*)\)/.exec(b.mode)?.[1]?.trim();
+      const pente = /(\d+\s*[–-]\s*\d+|\d+)\s*%/.exec(b.mode)?.[1]?.replace(/\s/g, '');
+      const mode = b.mode.replace(/\([^)]*\)/g, '').replace(/(\d+\s*[–-]\s*\d+|\d+)\s*%/g, '').replace(/\s{2,}/g, ' ').trim();
+      const cote = /c[oô]te|mont[ée]e/i.test(mode);
+      const descente = /descente/i.test(mode);
+      const libre = mode.replace(/\b(vo2|vma|c[oô]te|mont[ée]e|descente)\b/gi, '').trim();
+      const z = zoneDe(mode) ?? zoneDe(precision ?? '') ?? zoneDe(s.intensity ?? '') ?? (cote ? [5, 5] : [4, 4]);
       const effort = lisible(b.effort);
       etapes.push({
         genre: 'effort',
@@ -237,7 +265,10 @@ export function deroule(s: SeanceADerouler, bornes?: number[]): Deroule | undefi
           : descente
             ? `Descends relâché pendant ${effort}, cadence rapide, regard loin devant.`
             : `${/allure/i.test(libre) ? `${effort} à ${libre.replace(/^allure/i, 'ton allure')} (celle du jour J)` : `Effort soutenu pendant ${effort}`}, à vitesse régulière.`,
-        terrain: cote ? 'Une côte régulière (pente moyenne), toujours la même' : descente ? 'Une descente roulante, sans pierres' : undefined,
+        terrain: cote ? `Une côte régulière${pente ? ` de ${pente} %` : ' (pente moyenne)'}, toujours la même` : descente ? 'Une descente roulante, sans pierres' : undefined,
+        precision: precision ? maj(precision) : undefined,
+        serie: { n: b.n, effort: b.effort, recup: recupS, zEffort: z, recupQuoi: cote ? 'redescends en trottinant' : 'en trottinant doucement' },
+        secondes: b.n * (b.effort + recupS),
         zones: z,
         fc: z[0] >= 5 ? (bornes && bornes.length >= 6 ? `plus de ${bornes[4]} bpm en fin de répétition` : undefined) : fcDe(z, bornes),
         recup: cote ? `${recupTxt} : redescends en trottinant (c’est ta récup)` : `${recupTxt} en trottinant doucement`,
@@ -247,7 +278,8 @@ export function deroule(s: SeanceADerouler, bornes?: number[]): Deroule | undefi
       return;
     }
     // Bloc composé : « 3 × (1' plat + 4' côte seuil) / 3' » ou « 2 × (12' modéré + 3' seuil) en montée »
-    total += Math.round((b.n * (b.parts.reduce((t, p) => t + p.sec, 0) + (b.recup ?? 0))) / 60);
+    const compoS = b.n * (b.parts.reduce((t, p) => t + p.sec, 0) + (b.recup ?? 0));
+    total += compoS / 60;
     const enMontee = /mont[ée]e|c[oô]te/.test(b.reste);
     const zs = b.parts.map((p) => zoneDe(p.quoi)).filter(Boolean) as [number, number][];
     const zMax = zs.length ? Math.max(...zs.map((z) => z[1])) : 4;
@@ -276,13 +308,17 @@ export function deroule(s: SeanceADerouler, bornes?: number[]): Deroule | undefi
       fc: undefined,
       recup: b.recup ? `${lisible(b.recup)} en trottinant (ou en redescendant au trot)` : dansLaSortie ? 'Reprends l’allure EF entre les deux blocs' : undefined,
       repere: `${REPERE[zMax]} Reste régulier : le dernier bloc doit ressembler au premier.`,
+      secondes: dansLaSortie ? undefined : compoS,
+      serie: dansLaSortie ? undefined : { n: b.n, effort: b.parts.reduce((t, p) => t + p.sec, 0), recup: b.recup ?? 0, zEffort: [zMin, zMax], recupQuoi: 'en trottinant' },
     });
     if (b.reste && !enMontee) notes.push(maj(b.reste));
   });
 
   // Après des lignes droites ou des répétitions sans retour au calme écrit : quelques minutes au calme
   if (iEffort >= 0 && !finAuCalme && !dansLaSortie) {
-    const reste = s.durationMin ? s.durationMin - total : 0;
+    const reste = s.durationMin ? Math.round(s.durationMin - total) : 0;
+    const min = reste >= 2 ? reste : 3;
+    total += min;
     etapes.push({
       genre: 'calme',
       titre: 'Retour au calme',
@@ -290,6 +326,7 @@ export function deroule(s: SeanceADerouler, bornes?: number[]): Deroule | undefi
       quoi: 'Trot très lent, puis un peu de marche.',
       zones: [1, 1],
       fc: fcDe([1, 1], bornes),
+      secondes: min * 60,
     });
   }
   // Repère d'allure pour un simple footing peu vallonné
@@ -300,5 +337,5 @@ export function deroule(s: SeanceADerouler, bornes?: number[]): Deroule | undefi
     if (sc === 60) (mn++, (sc = 0));
     etapes[0].repere = `${etapes[0].repere ?? ''} Repère : environ ${mn}:${String(sc).padStart(2, '0')} /km, mais c’est la FC qui commande.`.trim();
   }
-  return { etapes, notes: [...new Set(notes)] };
+  return { etapes, notes: [...new Set(notes)], condition, totalMin: dansLaSortie ? s.durationMin : Math.round(total) };
 }
