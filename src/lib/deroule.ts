@@ -23,6 +23,9 @@ export interface Etape {
   serie?: { n: number; effort: number; recup: number; zEffort: [number, number]; recupQuoi: string };
   /** Précisions du plan sur l'effort (« fort mais relâché, RPE 7… »). */
   precision?: string;
+  /** Effort compris dans la sortie qui précède (« dont 2 × 12' en fin ») ; fin = placé à la fin */
+  inclus?: boolean;
+  fin?: boolean;
 }
 
 export interface Deroule {
@@ -48,7 +51,7 @@ export interface SeanceADerouler {
 const DUREE = `(\\d+)\\s*(?:(['’])\\s*(\\d{2})?|(["”″]|s\\b)|(min))`;
 const secondes = (m: RegExpExecArray, i: number) => (m[i + 1] || m[i + 4] ? +m[i] * 60 + (m[i + 2] ? +m[i + 2] : 0) : +m[i]);
 export const lisible = (s: number) => (s < 60 ? `${s} s` : s % 60 ? `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')}` : `${s / 60} min`);
-const enMin = (n: number) => (n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? String(n % 60).padStart(2, '0') : ''}` : `${n} min`);
+const enMin = (n: number) => (n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? ` ${String(n % 60).padStart(2, '0')}` : ''}` : `${n} min`);
 const maj = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
 const RE_CALME = /^(?:(\d+)\s*h\s*(\d{1,2})?|(\d+)\s*['’]|(\d+)\s*min)\s*(?:d['’])?\s*(EF|footing|endurance|trot|tr[eè]s facile|facile)?\s*(.*)$/i;
@@ -241,6 +244,9 @@ export function deroule(s: SeanceADerouler, bornes?: number[]): Deroule | undefi
         zones: z,
         fc: fcDe(z, bornes),
         repere: `${REPERE[z[1]]} C’est une répétition générale : mange, bois et teste ton matériel comme le jour J.`,
+        serie: { n: b.n, effort: b.effort, recup: 0, zEffort: z, recupQuoi: '' },
+        inclus: i > 0,
+        fin: !!b.fin,
       });
       return;
     }

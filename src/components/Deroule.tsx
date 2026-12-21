@@ -20,13 +20,55 @@ function quoiEffort(e: Etape) {
   if (/lignes? droites/i.test(e.titre)) return 'accélération';
   const compo = /\(([^)]+)\)/.exec(e.titre);
   if (compo) return compo[1].replace(/\s*\b(seuil|mod[ée]r[ée]?|vma)\b/gi, '');
+  if (/^les .* de la fin : /i.test(e.titre)) return e.titre.replace(/^les .* de la fin : /i, '');
   return e.titre.replace(/^(dans la sortie : )?\d+\s*×\s*\d+\s*(s|min)(\s*\d+)?\s*/i, '');
+}
+
+/** Range une consigne du plan par thème et la réécrit en clair. */
+function classer(note: string, dureeMin?: number): { label: string; texte: string } {
+  let t = note
+    .replace(/^nutrition\s*:?\s*/i, '')
+    .replace(/(\d+)\s*['’](?!\d)/g, '$1 min')
+    .replace(/~\s*/g, 'environ ')
+    .replace(/FC\s*>\s*(\d+)/g, 'FC au-dessus de $1')
+    .replace(/FC\s*<\s*(\d+)/g, 'FC sous $1');
+  const gh = /(\d+)\s*g\s*\/\s*h/i.exec(t);
+  if (gh) {
+    t = t.replace(gh[0], `${gh[1]} g de glucides par heure`);
+    if (dureeMin && dureeMin >= 60) {
+      const total = Math.round((+gh[1] * dureeMin) / 60 / 5) * 5;
+      t += `, soit environ ${total} g sur la sortie (≈ ${Math.round(total / 25)} gels ou équivalent)`;
+    }
+  }
+  t = t.charAt(0).toUpperCase() + t.slice(1);
+  const x = t.toLowerCase();
+  if (/^variante/.test(x)) return { label: 'Variante', texte: t.replace(/^variante possible : /i, '') };
+  if (/glucide|boire|bois|gel|manger|mange|ravito|hydrat/.test(x)) return { label: 'Ravito', texte: t };
+  if (/descente/.test(x)) return { label: 'Descentes', texte: t };
+  if (/marche|mont[ée]e/.test(x)) return { label: 'Montées', texte: t };
+  if (/boucle|parcours|\bgr\b|gr\d|vall[ée]e|hamster|sentier|montagnes russes|chemin|plage|for[êe]t/.test(x)) return { label: 'Parcours', texte: t };
+  if (/\bfc\b|cardio/.test(x)) return { label: 'Cardio', texte: t };
+  return { label: 'À retenir', texte: t };
 }
 
 /** Schéma : largeur = durée, hauteur = intensité. */
 function Schema({ etapes }: { etapes: Etape[] }) {
   const barres: { sec: number; z: number }[] = [];
-  for (const e of etapes) {
+  const ENTRE = 300; // 5 min d'endurance entre deux blocs compris dans la sortie
+  for (const [i, e] of etapes.entries()) {
+    if (e.inclus && e.serie) {
+      for (let k = 0; k < e.serie.n; k++) {
+        if (k > 0) barres.push({ sec: ENTRE, z: 2 });
+        barres.push({ sec: e.serie.effort, z: e.serie.zEffort[1] });
+      }
+      continue;
+    }
+    const inclus = etapes.slice(i + 1).filter((x) => x.inclus && x.serie);
+    if (!e.serie && e.secondes && inclus.length) {
+      const dedans = inclus.reduce((t, x) => t + x.serie!.n * x.serie!.effort + (x.serie!.n - 1) * ENTRE, 0);
+      barres.push({ sec: Math.max(e.secondes - dedans, e.secondes / 3), z: niv(e.zones) });
+      continue;
+    }
     if (e.serie)
       for (let i = 0; i < e.serie.n; i++) {
         barres.push({ sec: e.serie.effort, z: e.serie.zEffort[1] });
@@ -60,6 +102,22 @@ function Ligne({ z, label, gros, petit, fc }: { z: number; label: string; gros: 
 }
 
 function Bloc({ e }: { e: Etape }) {
+  if (e.serie && e.inclus) {
+    const ze = e.serie.zEffort;
+    return (
+      <li className={`dr-bloc${e.serie.n > 1 ? ' dr-serie' : ''}`}>
+        <div className="dr-lignes">
+          <Ligne z={ze[1]} label={`${e.fin ? 'En fin de sortie' : 'Dans la sortie'} · ${zTxt(ze)}`} gros={lisible(e.serie.effort)} petit={quoiEffort(e).replace(/^les .* de la fin : /i, '')} fc={e.fc} />
+          {e.serie.n > 1 && <Ligne z={2} label="Entre les blocs" gros="5 min" petit="en endurance" />}
+        </div>
+        {e.serie.n > 1 && (
+          <div className="dr-fois">
+            <b>{e.serie.n}×</b>
+          </div>
+        )}
+      </li>
+    );
+  }
   if (e.serie) {
     const ze = e.serie.zEffort;
     return (
@@ -98,7 +156,7 @@ export function Deroule({ s, zones }: { s: PlannedSession; zones?: number[] }) {
     <section className="card deroule" aria-label="Déroulé de la séance">
       <div className="dr-haut">
         <span className="eyebrow">La séance</span>
-        {d.totalMin ? <span className="dr-total">≈ {d.totalMin} min</span> : null}
+        {d.totalMin ? <span className="dr-total">≈ {d.totalMin >= 60 ? `${Math.floor(d.totalMin / 60)} h${d.totalMin % 60 ? ` ${String(d.totalMin % 60).padStart(2, '0')}` : ''}` : `${d.totalMin} min`}</span> : null}
       </div>
       <Schema etapes={d.etapes} />
       <ol className="dr-blocs">
@@ -106,6 +164,16 @@ export function Deroule({ s, zones }: { s: PlannedSession; zones?: number[] }) {
           <Bloc key={i} e={e} />
         ))}
       </ol>
+      {d.notes.length > 0 && (
+        <ul className="dr-bloc dr-retenir">
+          {d.notes.map((n) => classer(n, s.durationMin)).map((n, i) => (
+            <li key={i}>
+              <span className="dr-label">{n.label}</span>
+              <span>{n.texte}</span>
+            </li>
+          ))}
+        </ul>
+      )}
       {d.condition && (
         <p className="dr-condition">
           Seulement si {d.condition.si}. Sinon : {sinon}.
@@ -118,9 +186,6 @@ export function Deroule({ s, zones }: { s: PlannedSession; zones?: number[] }) {
             <li key={i}>
               <b>{c.titre}</b> · {c.t}
             </li>
-          ))}
-          {d.notes.map((n) => (
-            <li key={n}>{n}</li>
           ))}
         </ul>
         {!zones?.length && <p className="muted">Renseigne ta FC repos et max dans les réglages pour voir tes fréquences cardiaques cibles.</p>}
