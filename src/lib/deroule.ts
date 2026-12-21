@@ -254,7 +254,9 @@ export function deroule(s: SeanceADerouler, bornes?: number[]): Deroule | undefi
       const cote = /c[oô]te|mont[ée]e/i.test(mode);
       const descente = /descente/i.test(mode);
       const libre = mode.replace(/\b(vo2|vma|c[oô]te|mont[ée]e|descente)\b/gi, '').trim();
-      const z = zoneDe(mode) ?? zoneDe(precision ?? '') ?? zoneDe(s.intensity ?? '') ?? (cote ? [5, 5] : [4, 4]);
+      const rpe = Number(/rpe\s*(\d+)/i.exec(b.mode)?.[1] ?? 0);
+      const zPlan = /\bz([1-5])\b/i.exec(s.intensity ?? '');
+      const z: [number, number] = rpe >= 9 ? [5, 5] : rpe >= 7 ? [4, 4] : rpe >= 5 ? [3, 3] : zPlan ? [+zPlan[1], +zPlan[1]] : (zoneDe(mode) ?? zoneDe(precision ?? '') ?? (cote ? [5, 5] : [4, 4]));
       const effort = lisible(b.effort);
       etapes.push({
         genre: 'effort',

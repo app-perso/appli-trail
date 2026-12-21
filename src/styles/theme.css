@@ -3469,33 +3469,29 @@ body {
 .rp-regle { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
 .row-title.wrap { white-space: normal; overflow: visible; line-height: 1.35; }
 
-/* Déroulé d'une séance, façon fiche d'entraînement : schéma + blocs */
-.deroule { gap: 14px; }
-.dr-haut { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.dr-total { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.dr-total small { font-size: 12px; font-weight: 500; color: var(--muted); }
-.dr-condition { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 12px; background: var(--fill); font-size: 14px; line-height: 1.4; }
-.dr-schema { display: flex; align-items: flex-end; gap: 2px; height: 76px; padding: 4px 0; border-bottom: 1px dashed var(--line); }
-.dr-schema span { flex-basis: 0; min-width: 3px; border-radius: 4px 4px 2px 2px; }
+/* Déroulé d'une séance, façon fiche d'entraînement : schéma + blocs courts */
+.deroule { gap: 18px; }
+.dr-haut { display: flex; align-items: baseline; justify-content: space-between; }
+.dr-total { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
+.dr-schema { display: flex; align-items: flex-end; gap: 2px; height: 64px; }
+.dr-schema span { flex-basis: 0; min-width: 3px; border-radius: 3px; }
 .z1 { background: var(--z1); } .z2 { background: var(--z2); } .z3 { background: var(--z3); } .z4 { background: var(--z4); } .z5 { background: var(--z5); }
 :root { --z1: #a9c7b2; --z2: #6f9a7b; --z3: #d1ad5b; --z4: #c48a45; --z5: #b4513a; }
 .dr-blocs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.dr-bloc { border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-.dr-ligne { display: grid; grid-template-columns: 5px minmax(0, 1fr); gap: 12px; }
-.dr-ligne > i { border-radius: 3px; }
-.dr-ligne > div { display: flex; flex-direction: column; gap: 2px; }
-.dr-label { font-size: 13px; font-weight: 600; color: var(--muted); }
-.dr-gros { font-size: 18px; line-height: 1.3; color: var(--muted); }
-.dr-gros b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
-.dr-fc { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.dr-serie { display: grid; grid-template-columns: minmax(0, 1fr) 58px; grid-template-rows: auto auto; gap: 14px 10px; }
-.dr-serie .dr-ligne { grid-column: 1; }
-.dr-fois { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 12px; background: var(--fill); }
-.dr-fois span { font-size: 18px; color: var(--muted); }
-.dr-fois b { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.dr-details { display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.45; padding-left: 17px; }
-.dr-details p { margin: 0; }
-.dr-info { align-self: flex-start; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: var(--fill); }
-.dr-plan { font-size: 13px; color: var(--muted); }
-.dr-plan summary { cursor: pointer; }
-.dr-plan span { display: block; margin-top: 6px; line-height: 1.45; }
+.dr-bloc { background: var(--fill); border-radius: 16px; padding: 16px; }
+.dr-serie { display: flex; align-items: stretch; gap: 14px; }
+.dr-lignes { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.dr-ligne { display: grid; grid-template-columns: 4px minmax(0, 1fr); gap: 14px; }
+.dr-ligne > i { border-radius: 2px; }
+.dr-ligne > div { display: flex; flex-direction: column; gap: 3px; }
+.dr-label { font-size: 13px; color: var(--muted); }
+.dr-gros { font-size: 17px; color: var(--muted); line-height: 1.25; }
+.dr-gros b { font-size: 24px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; margin-right: 4px; }
+.dr-fc { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dr-fois { display: grid; place-items: center; padding-left: 14px; border-left: 1px solid var(--line); }
+.dr-fois b { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dr-condition { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.dr-conseils { font-size: 14px; line-height: 1.5; }
+.dr-conseils summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.dr-conseils ul { margin: 10px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+.dr-conseils p { margin: 10px 0 0; font-size: 13px; }
