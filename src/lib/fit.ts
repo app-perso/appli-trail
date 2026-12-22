@@ -1,6 +1,6 @@
 // Lecture d'un fichier .fit (montre Suunto, Garmin…) directement dans le navigateur, sans serveur.
 // Librairie : fit-file-parser (MIT), chargée seulement au moment de l'import.
-import type { SessionType, Track } from '../db/types';
+import type { SessionType, Tour, Track } from '../db/types.ts';
 
 export interface FitSummary {
   /** Départ exact (ISO UTC) */
@@ -35,6 +35,74 @@ export interface FitSummary {
   climbMin?: number;
   descentMin?: number;
   points: Track['points'];
+  /** Tours de la montre (vide si le fichier n'en a pas ; absent pour l'historique Suunto) */
+  tours?: Tour[];
+}
+
+const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : undefined);
+
+/**
+ * Tours (laps) : durée, distance, D+/D−, allure, vitesse ascensionnelle, FC, cadence.
+ * On ne lit AUCUN champ de position (start_position_lat, end_position_long…).
+ */
+export function extraireTours(laps: Record<string, any>[], recs: { t: number; hr?: number; ele?: number }[], t0: number): Tour[] {
+  const tours: Tour[] = [];
+  for (const l of laps) {
+    const debut = new Date(l.start_time ?? l.timestamp).getTime();
+    const dureeS = num(l.total_timer_time) ?? num(l.total_elapsed_time);
+    if (!Number.isFinite(debut) || !dureeS || dureeS < 1) continue;
+    const debutS = Math.max(0, (debut - t0) / 1000);
+    const finS = debutS + (num(l.total_elapsed_time) ?? dureeS);
+    const dedans = recs.filter((r) => r.t >= debutS && r.t <= finS);
+    const fcs = dedans.filter((r) => r.hr !== undefined).map((r) => r.hr!);
+    // D+ / D− : ceux du tour, sinon calculés sur l'altitude (seuil 3 m contre le bruit)
+    let dplus = num(l.total_ascent);
+    let dmoins = num(l.total_descent);
+    if (dplus === undefined || dmoins === undefined) {
+      let g = 0;
+      let p = 0;
+      let ref: number | undefined;
+      for (const r of dedans) {
+        if (r.ele === undefined) continue;
+        if (ref === undefined) ref = r.ele;
+        else if (r.ele - ref >= 3) (g += r.ele - ref), (ref = r.ele);
+        else if (ref - r.ele >= 3) (p += ref - r.ele), (ref = r.ele);
+      }
+      dplus ??= g;
+      dmoins ??= p;
+    }
+    // Montée fine (au dixième de mètre) sur l'altitude lissée : le D+ du tour est arrondi au mètre,
+    // trop grossier pour une répétition de 30 s
+    const alts = dedans.filter((r) => r.ele !== undefined).map((r) => r.ele!);
+    let monteeFine: number | undefined;
+    if (alts.length >= 5) {
+      const lisse = alts.map((_, i) => {
+        const w = alts.slice(Math.max(0, i - 2), i + 3);
+        return w.reduce((a, b) => a + b, 0) / w.length;
+      });
+      monteeFine = 0;
+      for (let i = 1; i < lisse.length; i++) if (lisse[i] > lisse[i - 1]) monteeFine += lisse[i] - lisse[i - 1];
+    }
+    const distanceM = num(l.total_distance) ?? 0;
+    const cad = num(l.avg_running_cadence) ?? num(l.avg_cadence);
+    tours.push({
+      n: tours.length + 1,
+      debutS: Math.round(debutS),
+      dureeS: Math.round(dureeS * 10) / 10,
+      distanceM: Math.round(distanceM),
+      dplus: Math.round(dplus),
+      dmoins: Math.round(dmoins),
+      allureSKm: distanceM > 20 ? Math.round(dureeS / (distanceM / 1000)) : undefined,
+      vamMH: dureeS >= 10 ? Math.round(((monteeFine ?? dplus) / dureeS) * 3600) : undefined,
+      fcMoy: num(l.avg_heart_rate) ?? (fcs.length ? Math.round(fcs.reduce((a, b) => a + b, 0) / fcs.length) : undefined),
+      fcMax: num(l.max_heart_rate) ?? (fcs.length ? Math.max(...fcs) : undefined),
+      fcFin: fcs.length ? fcs[fcs.length - 1] : undefined,
+      // la montre donne souvent la cadence d'une seule jambe : on la double
+      cadence: cad ? Math.round(cad < 120 ? cad * 2 : cad) : undefined,
+    });
+  }
+  // un seul tour qui couvre toute la séance = pas de vrai découpage
+  return tours.length >= 2 ? tours : [];
 }
 
 type Rec = { t: number; d?: number; ele?: number; hr?: number };
@@ -199,6 +267,7 @@ export function summarizeFit(data: Record<string, any>, zoneBounds: number[]): F
     climbMin: Math.round(upTime / 60),
     descentMin: Math.round(downTime / 60),
     points,
+    tours: extraireTours(data.laps ?? [], recs, t0),
   };
 }
 

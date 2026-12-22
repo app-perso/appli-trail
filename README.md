@@ -69,7 +69,7 @@ Appli personnelle de suivi d'entraînement trail (PWA, 100 % gratuite).
 | Phrase | Commande | Ce qu'elle fait |
 | --- | --- | --- |
 | « synchronise le plan » | `npm run synchronise-plan` | lit le dernier Excel du dossier `~/Desktop/Plan trail Claude`, le convertit, le chiffre, l'envoie et affiche les changements. Format : [FORMAT_EXCEL.md](FORMAT_EXCEL.md) |
-| « récupère ma semaine » | `npm run recupere-semaine` | récupère les séances et check-ins de la semaine, écrit `Semaine_AAAA-MM-JJ.csv`, remplit « Fait ? », « Sensations », « Rotule » dans l'Excel (après une sauvegarde) et affiche le bilan |
+| « récupère ma semaine » | `npm run recupere-semaine` | récupère les séances et check-ins de la semaine, écrit `Semaine_AAAA-MM-JJ.csv` (et `Semaine_AAAA-MM-JJ_tours.csv` : chaque tour des séances de qualité, avec son rôle), remplit « Fait ? », « Sensations », « Rotule » dans l'Excel (après une sauvegarde) et affiche le bilan, avec les indicateurs des séances de qualité (régularité, dérive, FC de récup, comparaison) |
 | « synchro complète » | `npm run synchro-complete` | les deux, dans cet ordre, puis un résumé |
 
 Option : `npm run recupere-semaine -- --semaine 2027-01-04` pour une autre semaine (le lundi).
@@ -97,6 +97,7 @@ Nouveau téléphone, ou appli réinstallée : refais simplement ces 3 étapes. P
 
 - `npm run test-prive` : chiffrement et dépôt (faux GitHub local).
 - `npm run test-mac` : les commandes du Mac sur un Excel **factice**.
+- `npm run test-qualite` : séances de qualité sur un .fit **factice** (tours, découpage, indicateurs, comparaison, aucune coordonnée GPS).
 - `npm run build && npx vite preview --port 4173`, puis `npm run test-e2e` : l'appli dans un iPhone simulé, les deux sens de synchronisation avec des données factices.
 
 ## Pour un développeur

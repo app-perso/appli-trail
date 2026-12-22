@@ -75,18 +75,34 @@ await test('récupère ma semaine : CSV + Excel rempli + sauvegarde, reste intac
   const plan = await c.lire('plan/plan.json.enc');
   const ref = (titre) => plan.semaines[0].seances.find((s) => s.titre === titre).ref;
   const envoi = (date, id, o) => c.ecrire(`realise/seances/${date}_${id}.json.enc`, { format: 'appli-trail-seance', id, date, ...o }, 'test');
-  await envoi('2027-01-05', 'a1', { type: 'Running', prevu: { ref: ref('Côtes factices'), titre: 'Côtes factices' }, fait: true, realise: { duree_min: 47, km: 8.2, dplus: 210, fc_moy: 150 }, ressentis: { plaisir: 7, sensations: 4 }, rotule: 2 });
+  await envoi('2027-01-05', 'a1', { type: 'Running', prevu: { ref: ref('Côtes factices'), titre: 'Côtes factices' }, fait: true, realise: { duree_min: 47, km: 8.2, dplus: 210, fc_moy: 150 }, ressentis: { plaisir: 7, sensations: 4 }, rotule: 2,
+    tours: [
+      { n: 1, role: 'echauffement', role_texte: 'Échauf.', dureeS: 1200, distanceM: 3400, dplus: 20, dmoins: 18, allureSKm: 353, fcMoy: 140, fcMax: 148, fcFin: 146 },
+      { n: 2, role: 'effort', role_texte: 'Effort', dureeS: 45, distanceM: 117, dplus: 12, dmoins: 0, allureSKm: 385, vamMH: 955, fcMoy: 161, fcMax: 168, fcFin: 168, cadence: 172 },
+      { n: 3, role: 'recup', role_texte: 'Récup', dureeS: 60, distanceM: 108, dplus: 0, dmoins: 11, fcMoy: 142, fcMax: 167, fcFin: 128 },
+      { n: 4, role: 'effort', role_texte: 'Effort', dureeS: 46, distanceM: 115, dplus: 12, dmoins: 0, vamMH: 930, fcMoy: 165, fcMax: 172, fcFin: 172 },
+    ],
+    analyse: { mesure: 'vitesse ascensionnelle (m/h)', repetitions: [{ n: 1, prevuS: 45 }, { n: 2, prevuS: 45 }], regularite_pct: 2.6, regularite: 'très régulier', derive_fc_bpm: 4, derive_valeur_pct: -2.6, fc_fin_recup: 128, baisse_fc_recup: 40, comparaison: { date: '2026-12-29', ecartPct: 4, phrase: '+4 % de vitesse ascensionnelle pour la même FC' } },
+  });
+  await envoi('2027-01-07', 'a4', { type: 'Running', prevu: { titre: 'Seuil sans tours' }, fait: true, realise: { duree_min: 40 }, sans_tours: true });
   await envoi('2027-01-06', 'a2', { type: 'Renfo', prevu: { ref: ref('Renfo salle factice'), titre: 'Renfo salle factice' }, fait: true, ressentis: { sensations: 3 }, rotule: 1, renfo: [{ nom: 'Presse unilatérale', reps: '3×8', chargeKg: 9.5 }] });
   await envoi('2027-01-08', 'a3', { type: 'Running', prevu: { ref: ref('Footing factice'), titre: 'Footing factice' }, fait: false });
   await c.ecrire('realise/checkins/2027-01-05.json.enc', { format: 'appli-trail-checkin', date: '2027-01-05', sommeil: { coucher: '22:45', lever: '06:50', qualite: 4 }, rotule: 0 }, 'test');
   const avant = await Classeur.ouvrir(readFileSync(xlsx));
   const r = await npm('recupere-semaine', '--semaine', '2027-01-07');
   assert.equal(r.code, 0, r.sortie);
-  assert.match(r.sortie, /2 séance\(s\) faite\(s\) sur 6 prévue\(s\), 1 sautée/);
+  assert.match(r.sortie, /3 séance\(s\) faite\(s\) sur 6 prévue\(s\), 1 sautée/);
   const csv = readFileSync(join(dossier, 'Semaine_2027-01-04.csv'), 'utf8');
   assert.match(csv, /Côtes factices;.*;Oui;47;8,2;210/);
   assert.match(csv, /Presse unilatérale 3×8 @ 9,5 kg/);
   assert.match(csv, /22:45;06:50;4/);
+  const tours = readFileSync(join(dossier, 'Semaine_2027-01-04_tours.csv'), 'utf8');
+  assert.match(tours, /2027-01-05;Côtes factices;2;Effort;1;45;45;117;12;0;6:25;955;161;168;168;172/);
+  assert.match(tours, /2027-01-05;Côtes factices;3;Récup;;60;/);
+  assert.ok(!/lat|long|position/i.test(tours), 'aucune coordonnée');
+  assert.match(r.sortie, /Séances de qualité :/);
+  assert.match(r.sortie, /« Côtes factices » : 2 efforts · régularité 2,6 % \(très régulier\) · dérive \+4 bpm \/ −2,6 % · FC fin de récup 128 \(−40\) · \+4 % de vitesse ascensionnelle pour la même FC vs 2026-12-29/);
+  assert.match(r.sortie, /« Seuil sans tours » : \.fit sans tours, résumé global seulement/);
   const apres = await Classeur.ouvrir(readFileSync(xlsx));
   const se = apres.feuille('Séances');
   assert.equal(se.valeur('N3'), 'Oui');

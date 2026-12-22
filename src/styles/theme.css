@@ -3497,3 +3497,40 @@ body {
 .dr-conseils p { margin: 10px 0 0; font-size: 13px; }
 .dr-retenir { list-style: none; margin: 0; display: flex; flex-direction: column; gap: 14px; }
 .dr-retenir li { display: flex; flex-direction: column; gap: 2px; font-size: 16px; line-height: 1.35; }
+
+/* Séance de qualité : analyse des répétitions */
+.aq { gap: 16px; }
+.aq-haut { display: flex; align-items: baseline; justify-content: space-between; }
+.aq-total { font-size: 15px; font-weight: 600; color: var(--muted); }
+.aq-msg { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.aq-tuiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.aq-tuile { background: var(--fill); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.aq-tuile b { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.aq-l { font-size: 12px; color: var(--muted); font-weight: 600; }
+.aq-sub { font-size: 12px; color: var(--muted); line-height: 1.3; }
+.aq-graph { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.aq-graph figcaption { font-size: 13px; font-weight: 600; }
+.aq-graph figcaption span { color: var(--muted); font-weight: 500; }
+.aq-graph svg { width: 100%; height: auto; overflow: visible; }
+.aq-graph rect { fill: color-mix(in srgb, var(--accent) 45%, transparent); }
+.aq-graph rect.aq-bout { fill: var(--accent); }
+.aq-moy { stroke: var(--muted); stroke-dasharray: 3 3; stroke-width: 1; opacity: 0.6; }
+.aq-val { font-size: 10px; font-weight: 700; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.aq-num { font-size: 10px; fill: var(--muted); }
+.aq-table { display: flex; flex-direction: column; font-size: 13px; font-variant-numeric: tabular-nums; }
+.aq-ligne { display: grid; grid-template-columns: 22px 1fr 1fr 1fr 1.4fr 1fr; gap: 4px; padding: 7px 0; border-top: 1px solid var(--line); text-align: right; }
+.aq-ligne span:first-child { text-align: left; color: var(--muted); }
+.aq-tete { font-size: 11px; color: var(--muted); font-weight: 600; border-top: 0; }
+.aq-ecart { color: var(--warn); font-weight: 600; }
+.aq-tours summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent); }
+.aq-tours .aq-msg { margin-top: 8px; }
+.aq-tours ol { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.aq-tour { display: grid; grid-template-columns: 66px 20px minmax(0, 1fr) auto; gap: 8px; white-space: nowrap; align-items: center; font-size: 13px; padding: 4px 0; font-variant-numeric: tabular-nums; }
+.aq-role { border: 0; border-radius: 99px; padding: 7px 0; font-size: 12px; font-weight: 700; background: var(--fill); color: var(--muted); }
+.r-effort .aq-role { background: var(--z4); color: #fff; }
+.r-recup .aq-role { background: var(--z1); color: #1b2a21; }
+.r-echauffement .aq-role, .r-calme .aq-role { background: color-mix(in srgb, var(--z2) 30%, transparent); color: var(--ink); }
+.aq-tn { color: var(--muted); text-align: right; }
+.aq-td { overflow: hidden; text-overflow: ellipsis; }
+.aq-tf { color: var(--muted); }
+.aq-alerte { color: var(--warn); font-weight: 600; }

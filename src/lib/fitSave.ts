@@ -3,6 +3,7 @@ import { db, newId } from '../db/db';
 import type { Activity, Feelings, PainEntry, PlannedSession, Source } from '../db/types';
 import type { FitSummary } from './fit';
 import { addDays, mondayOf } from './dates';
+import { associer, effortsPrevus } from './qualite';
 
 /** Séance déjà importée avec la même date et heure de départ (à 2 min près). */
 export async function findDuplicate(s: Pick<FitSummary, 'date' | 'time' | 'startAt'>): Promise<Activity | undefined> {
@@ -97,9 +98,18 @@ export async function saveImported(s: FitSummary, sessionId: string | null, debr
       trainingEffect: keep(s.trainingEffect, 'trainingEffect'),
       vamUp: keep(s.vamUp, 'vamUp'),
       vamDown: keep(s.vamDown, 'vamDown'),
+      tours: s.tours ? (s.tours.length ? s.tours : undefined) : existing?.tours,
+      sansTours: s.tours ? !s.tours.length || undefined : existing?.sansTours,
+      roles: s.tours ? undefined : existing?.roles,
+      rolesManuels: s.tours ? undefined : existing?.rolesManuels,
     };
+    // Tours : découpage automatique selon la séance prévue (échauffement, efforts, récups, calme)
+    if (a.tours?.length && !a.rolesManuels) {
+      const prevue = await db.plannedSessions.get(sid);
+      a.roles = associer(a.tours, effortsPrevus(prevue)).roles;
+    }
     await db.activities.put(a);
-    // Confidentialité : du .fit on ne garde QUE le résumé (pas de trace, et jamais de position GPS)
+    // Confidentialité : du .fit on ne garde QUE le résumé et les tours (chiffres), jamais de trace ni de position GPS
     return { activityId: id, sessionId: sid };
   });
 }

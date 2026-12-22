@@ -6,6 +6,10 @@ import { demarrerFauxGithub } from './faux-github.mjs';
 import { creerFichierCle, texteVersBase64 } from '../../src/lib/prive/chiffre.ts';
 import { Coffre } from '../../src/lib/prive/coffre.ts';
 import { Depot } from '../../src/lib/prive/depot.ts';
+import { fabriquerFit } from './fabrique-fit.mjs';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const { chromium, devices } = createRequire(import.meta.url)('playwright');
 const APPLI = process.env.APPLI ?? 'http://localhost:4173/appli-trail/';
@@ -203,6 +207,57 @@ await etape('check-in du matin envoyé (sommeil)', async () => {
   const c = await coffre.lire(fichiersDepot('realise/checkins')[0]);
   assert.equal(c.format, 'appli-trail-checkin');
   assert.ok('sommeil' in c);
+});
+await etape('séance de qualité : tours du .fit, découpage, analyse, correction, envoi chiffré', async () => {
+  const debut = new Date(Date.now() - 2 * 3600000);
+  const jour = debut.toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+  const dossierFit = mkdtempSync(join(tmpdir(), 'appli-trail-fit-'));
+  writeFileSync(join(dossierFit, 'vma-factice.fit'), fabriquerFit({ debut }));
+  await idb(async (j) => {
+    const r = indexedDB.open('appli-trail');
+    await new Promise((o) => (r.onsuccess = o));
+    const tx = r.result.transaction('plannedSessions', 'readwrite');
+    tx.objectStore('plannedSessions').put({ id: 'vma-factice', date: j, week: 'T', phase: 'Test', type: 'Running', isKey: true, title: 'VMA en côte factice', durationMin: 50, instructions: `20' EF · 10 × 45" côte / 1' · 10' EF` });
+    await new Promise((o) => (tx.oncomplete = o));
+  }, jour);
+  await p.goto(APPLI + '#/import/vma-factice');
+  await p.locator('input[type=file]').setInputFiles(join(dossierFit, 'vma-factice.fit'));
+  await p.getByText('22 tours enregistrés par la montre').waitFor();
+  await p.getByRole('button', { name: /Enregistrer la séance/ }).click();
+  await p.locator('.aq').waitFor();
+  const carte = await p.locator('.aq').innerText();
+  assert.match(carte, /10 efforts/);
+  assert.match(carte, /Régularité/);
+  assert.match(carte, /FC en fin de récup/);
+  await capture('seance-qualite');
+  // correction en un geste : le 1er tour (échauffement) devient « Effort », puis retour à l'automatique
+  await p.locator('.aq-tours summary').click();
+  await p.locator('.aq-role').first().click();
+  await p.getByText('Découpage corrigé à la main.').waitFor();
+  assert.match(await p.locator('.aq').innerText(), /11 efforts/);
+  await p.getByRole('button', { name: 'Revenir au découpage automatique' }).click();
+  await p.getByText(/Découpage reconnu : 10 efforts sur 10 prévus/).waitFor();
+  const a = (await toutes('activities')).find((x) => x.plannedSessionId === 'vma-factice');
+  assert.equal(a.tours.length, 22);
+  assert.equal(a.roles.filter((r) => r === 'effort').length, 10);
+  assert.ok(
+    await attendre(async () => {
+      const f = fichiersDepot('realise/seances').find((x) => x.includes(a.id));
+      return f && (await coffre.lire(f)).analyse?.repetitions?.length === 10 && !(await coffre.lire(f)).tours.some((t) => t.role_corrige);
+    }),
+    'séance envoyée avec tours et analyse',
+  );
+  const c = await coffre.lire(fichiersDepot('realise/seances').find((x) => x.includes(a.id)));
+  assert.equal(c.tours.length, 22);
+  assert.equal(c.tours[1].role, 'effort');
+  assert.ok(c.analyse.regularite_pct >= 0 && c.analyse.fc_fin_recup > 0);
+});
+await etape('.fit sans tours : signalé, résumé global gardé', async () => {
+  const dossierFit = mkdtempSync(join(tmpdir(), 'appli-trail-fit-'));
+  writeFileSync(join(dossierFit, 'sans-tours.fit'), fabriquerFit({ debut: new Date(Date.now() - 5 * 3600000), sansTours: true }));
+  await p.goto(APPLI + '#/import');
+  await p.locator('input[type=file]').setInputFiles(join(dossierFit, 'sans-tours.fit'));
+  await p.getByText(/Ce fichier n’a pas de tours : seul le résumé global sera gardé/).waitFor();
 });
 await etape('aucune coordonnée GPS ni trace dans les envois', async () => {
   for (const f of fichiersDepot('realise/')) {

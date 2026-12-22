@@ -5,6 +5,7 @@ import { Topo } from '../components/Decor';
 import { JaugeZones, zonesCibles } from '../components/Intensite';
 import { db, getSettings, newId } from '../db/db';
 import { Deroule } from '../components/Deroule';
+import { AnalyseQualite } from '../components/AnalyseQualite';
 import { toast } from '../lib/toast';
 import type { Feelings } from '../db/types';
 import { formatLongDate } from '../lib/dates';
@@ -168,6 +169,7 @@ export function SeanceDetail({ id }: { id: string }) {
           {a.note && <span style={{ fontSize: 14, lineHeight: 1.45 }}>« {a.note} »</span>}
         </section>
       )}
+      {done && <AnalyseQualite a={a} s={s} />}
       {a?.skipped && a.note && (
         <section className="card">
           <span className="eyebrow">Pas faite</span>

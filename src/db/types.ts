@@ -156,6 +156,36 @@ export interface Activity {
   /** Vitesse verticale moyenne en montée / en descente (m/h), portions > 300 m/h */
   vamUp?: number;
   vamDown?: number;
+  /** Tours (laps) de la montre : chiffres seulement, jamais de position GPS */
+  tours?: Tour[];
+  /** true = le .fit n'avait pas de tours (seul le résumé global est gardé) */
+  sansTours?: boolean;
+  /** Rôle de chaque tour (même ordre que tours) ; manuel = corrigé à la main */
+  roles?: RoleTour[];
+  rolesManuels?: boolean;
+}
+
+export type RoleTour = 'echauffement' | 'effort' | 'recup' | 'calme' | 'autre';
+
+/** Un tour (lap) enregistré par la montre. */
+export interface Tour {
+  n: number;
+  /** Début, en secondes depuis le départ */
+  debutS: number;
+  dureeS: number;
+  distanceM: number;
+  dplus: number;
+  dmoins: number;
+  /** Allure en secondes par km */
+  allureSKm?: number;
+  /** Vitesse ascensionnelle (m/h), d'après le D+ du tour */
+  vamMH?: number;
+  fcMoy?: number;
+  fcMax?: number;
+  /** FC à la fin du tour (dernière valeur) : sert à juger la récupération */
+  fcFin?: number;
+  /** Pas par minute */
+  cadence?: number;
 }
 
 /** Trace d'une séance, sous-échantillonnée (~10 s) : [secondes depuis le départ, distance m, altitude m, FC]. */

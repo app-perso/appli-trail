@@ -167,6 +167,13 @@ export function ImportSeance({ sessionId }: { sessionId?: string }) {
               {sum.recoveryHours !== undefined && <Stat l="Récup" v={`${sum.recoveryHours} h`} />}
               {sum.trainingEffect !== undefined && <Stat l="Effet entraîn." v={formatNumber(sum.trainingEffect, 1)} />}
             </div>
+            {sum.tours && (
+              <span className={`small ${sum.tours.length ? 'muted' : 'aq-alerte'}`} role={sum.tours.length ? undefined : 'status'}>
+                {sum.tours.length
+                  ? `${sum.tours.length} tours enregistrés par la montre : ils seront associés aux répétitions prévues.`
+                  : '⚠ Ce fichier n’a pas de tours : seul le résumé global sera gardé (pas d’analyse par répétition).'}
+              </span>
+            )}
             {sum.zones && <ZonesBar zones={sum.zones} />}
             {sum.zonesMin && (
               <span className="small muted" style={{ fontSize: 11 }}>

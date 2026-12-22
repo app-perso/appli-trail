@@ -20,7 +20,8 @@
     "recupere-semaine": "node --no-warnings --experimental-strip-types scripts/mac/recupere-semaine.ts",
     "synchro-complete": "node --no-warnings --experimental-strip-types scripts/mac/synchro-complete.ts",
     "changer-mot-de-passe": "node --no-warnings --experimental-strip-types scripts/mac/nouveau-chiffrement.ts",
-    "test-mac": "node --no-warnings --experimental-strip-types scripts/tests/test-mac.mjs"
+    "test-mac": "node --no-warnings --experimental-strip-types scripts/tests/test-mac.mjs",
+    "test-qualite": "node --no-warnings --experimental-strip-types scripts/tests/test-qualite.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.7",

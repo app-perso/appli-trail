@@ -20,6 +20,22 @@ interface SeanceRecue {
   rotule?: number;
   renfo?: { nom: string; reps?: string; chargeKg?: number }[];
   note?: string;
+  sans_tours?: boolean;
+  tours?: { n: number; role?: string; role_texte?: string; dureeS: number; distanceM: number; dplus: number; dmoins: number; allureSKm?: number; vamMH?: number; fcMoy?: number; fcMax?: number; fcFin?: number; cadence?: number }[];
+  analyse?: {
+    mesure: string;
+    decoupage?: string;
+    repetitions: { n: number; prevuS?: number }[];
+    regularite_pct?: number;
+    regularite?: string;
+    derive_fc_bpm?: number;
+    derive_valeur_pct?: number;
+    fc_fin_recup?: number;
+    baisse_fc_recup?: number;
+    valeur_moyenne?: number;
+    fc_moyenne_efforts?: number;
+    comparaison?: { date: string; titre?: string; ecartPct: number; phrase: string };
+  };
 }
 interface CheckinRecu {
   date: string;
@@ -52,6 +68,9 @@ export interface BilanSemaine {
   sommeil?: number;
   alertes: string[];
   csv: string;
+  /** Séances de qualité : une ligne de bilan chacune */
+  qualite: string[];
+  csvTours?: string;
   excel?: string;
   sauvegarde?: string;
   cellules: number;
@@ -135,6 +154,43 @@ export async function recupererSemaine(coffre?: Coffre, lundi = semaineVisee()):
   writeFileSync(csv, '﻿' + [entetes.map(csvCellule), ...rows].map((r) => r.join(';')).join('\r\n') + '\r\n');
   console.log(`✓ ${basename(csv)} écrit dans le dossier du plan.`);
 
+  // ---------- Séances de qualité : tours et indicateurs (pour l'analyse par Claude) ----------
+  const allure = (s?: number) => (s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}` : undefined);
+  const avecTours = seances.filter((x) => x.fait && x.tours?.length).sort((a, b) => a.date.localeCompare(b.date));
+  let csvTours: string | undefined;
+  if (avecTours.length) {
+    const ent = ['Date', 'Séance', 'Tour', 'Rôle', 'Répétition', 'Durée (s)', 'Prévu (s)', 'Distance (m)', 'D+ (m)', 'D− (m)', 'Allure (min/km)', 'Vitesse asc. (m/h)', 'FC moy.', 'FC max', 'FC fin de tour', 'Cadence (pas/min)'];
+    const lignesTours = avecTours.flatMap((x) => {
+      let rep = 0;
+      return x.tours!.map((t) => {
+        const r = t.role === 'effort' ? ++rep : undefined;
+        return [x.date, x.prevu?.titre ?? x.type, t.n, t.role_texte ?? t.role, r, t.dureeS, r ? x.analyse?.repetitions[r - 1]?.prevuS : undefined, t.distanceM, t.dplus, t.dmoins, allure(t.allureSKm), t.vamMH, t.fcMoy, t.fcMax, t.fcFin, t.cadence].map(csvCellule);
+      });
+    });
+    csvTours = join(DOSSIER, `Semaine_${lundi}_tours.csv`);
+    writeFileSync(csvTours, '\ufeff' + [ent.map(csvCellule), ...lignesTours].map((r) => r.join(';')).join('\r\n') + '\r\n');
+    console.log(`✓ ${basename(csvTours)} écrit (${lignesTours.length} tours, ${avecTours.length} séance(s)).`);
+  }
+  const v = (x: number) => String(x).replace('.', ',');
+  const sg = (x: number) => (x > 0 ? `+${v(x)}` : x < 0 ? `−${v(Math.abs(x))}` : '0');
+  const qualite = seances
+    .filter((x) => x.fait && (x.analyse || x.sans_tours))
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .map((x) => {
+      const nom = `${nomJour(x.date)} ${x.date.slice(8, 10)}/${x.date.slice(5, 7)} « ${x.prevu?.titre ?? x.type} »`;
+      const a = x.analyse;
+      if (!a) return `${nom} : .fit sans tours, résumé global seulement`;
+      return [
+        `${nom} : ${a.repetitions.length} efforts`,
+        a.regularite_pct !== undefined && `régularité ${v(a.regularite_pct)} % (${a.regularite})`,
+        a.derive_fc_bpm !== undefined && `dérive ${sg(a.derive_fc_bpm)} bpm${a.derive_valeur_pct !== undefined ? ` / ${sg(a.derive_valeur_pct)} %` : ''}`,
+        a.fc_fin_recup !== undefined && `FC fin de récup ${a.fc_fin_recup}${a.baisse_fc_recup !== undefined ? ` (−${a.baisse_fc_recup})` : ''}`,
+        a.comparaison && `${a.comparaison.phrase} vs ${a.comparaison.date}`,
+      ]
+        .filter(Boolean)
+        .join(' · ');
+    });
+
   // ---------- Excel : Fait ? / Sensations / Rotule ----------
   let excel: string | undefined;
   let sauvegarde: string | undefined;
@@ -197,6 +253,8 @@ export async function recupererSemaine(coffre?: Coffre, lundi = semaineVisee()):
     sommeil: moyenne([...checkins.values()].map((c) => c.sommeil?.qualite)),
     alertes: [],
     csv,
+    qualite,
+    csvTours,
     excel,
     sauvegarde,
     cellules,
@@ -212,6 +270,10 @@ export function afficherBilan(b: BilanSemaine) {
   console.log(`\nSemaine du ${b.lundi} : ${b.faites} séance(s) faite(s) sur ${b.prevues} prévue(s)${b.sautees ? `, ${b.sautees} sautée(s)` : ''}.`);
   console.log(`À pied : ${String(b.km).replace('.', ',')} km, ${b.dplus} m D+.`);
   console.log(`Sensations moyennes : ${b.sensations ?? '—'}/5 · rotule max : ${b.rotuleMax ?? '—'}/10 · sommeil moyen : ${b.sommeil ?? '—'}/5.`);
+  if (b.qualite?.length) {
+    console.log('Séances de qualité :');
+    for (const q of b.qualite) console.log(`  • ${q}`);
+  }
   console.log(b.alertes.length ? `Signal : ALERTE — ${b.alertes.join(' ; ')}` : 'Signal : OK');
 }
 
